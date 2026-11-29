@@ -1601,3 +1601,42 @@ body::before {
 @media (max-width: 860px) { .sk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sk-g__head { grid-template-columns: minmax(0, 1fr); } .sk-g__desc { grid-column: 1; grid-row: auto; margin-top: 6px; } }
 @media (max-width: 520px) { .sk-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) { .sk-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .sk-chips::-webkit-scrollbar { display: none; } .sk-chip { flex: none; } }
+
+/* ── 역량 전용 페이지 ── */
+.sk-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(12px, 1.4vw, 20px); padding: clamp(32px, 4vw, 64px) max(var(--gutter), calc((100% - 1560px) / 2)); }
+.sk-card { display: block; color: var(--fg); text-decoration: none; }
+.sk-card__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #0b130e; }
+.sk-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.sk-card:hover .sk-card__img img { transform: scale(1.04); }
+.sk-card__cap { display: grid; gap: 2px; padding-top: 12px; }
+.sk-card__no { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; color: var(--acc); }
+.sk-card__cap b { font-size: 18px; font-weight: 500; } .sk-card__cap span:not(.sk-card__no) { font-size: 13px; color: var(--muted); }
+.sk-card__cap em { font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--muted); margin-top: 4px; }
+.sk-card:hover b, .sk-card:hover em { color: var(--acc); }
+.sp-b { padding: clamp(40px, 5vw, 88px) max(var(--gutter), calc((100% - 1560px) / 2)) 0; }
+.sp-b--cont { padding-top: clamp(12px, 1.4vw, 20px); }
+.sp-b__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: clamp(24px, 4vw, 80px); align-items: end; margin-bottom: clamp(16px, 2vw, 28px); padding-top: clamp(20px, 2.4vw, 32px); border-top: 1px solid var(--line); }
+.sp-b__proj { grid-column: 1; margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--acc); }
+.sp-b__head h3 { grid-column: 1; margin: 4px 0 0; font-size: clamp(20px, 1.8vw, 26px); font-weight: 500; letter-spacing: -.015em; }
+.sp-b__head > p:not(.sp-b__proj) { grid-column: 2; grid-row: 1 / span 2; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.sp-b__link { grid-column: 2; justify-self: start; margin-top: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--muted); text-decoration: none; }
+.sp-b__link:hover { color: var(--acc); }
+.sp-grid { display: grid; gap: clamp(10px, 1.2vw, 16px); align-items: start; }
+.sp-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sp-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sp-g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sp-full { grid-template-columns: minmax(0, 1fr); }
+.sp-grid figure, .sp-row figure { margin: 0; min-width: 0; }
+.sp-grid img, .sp-row img { display: block; width: 100%; height: auto; background: #0b130e; cursor: zoom-in; }
+.sp-row { display: flex; gap: 0; }
+.sp-scrolls { display: flex; gap: clamp(12px, 1.6vw, 24px); justify-content: center; }
+.sp-scroll { flex: 0 1 460px; height: min(82vh, 980px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); background: #fff; scrollbar-width: thin; }
+.sp-scroll img { display: block; width: 100%; height: auto; }
+.sp-lb { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 56px 24px 24px; background: rgba(2, 8, 5, .94); }
+.sp-lb[hidden] { display: none; }
+.sp-lb img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-out; }
+.sp-lb button { position: absolute; top: 14px; right: 18px; all: unset; position: absolute; top: 16px; right: 20px; cursor: pointer; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--acc); }
+[data-theme="light"] .sk-card__img, [data-theme="light"] .sp-grid img { background: #e9e8e1; }
+@media (max-width: 860px) {
+  .sk-cards, .sp-g3, .sp-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp-b__head { grid-template-columns: minmax(0, 1fr); } .sp-b__head > * { grid-column: 1 !important; grid-row: auto !important; } .sp-b__head > p:not(.sp-b__proj) { margin-top: 6px; }
+  .sp-scrolls { overflow-x: auto; justify-content: flex-start; } .sp-scroll { flex: 0 0 78%; height: 70vh; }
+}
+@media (max-width: 520px) { .sk-cards, .sp-g2 { grid-template-columns: minmax(0, 1fr); } }
