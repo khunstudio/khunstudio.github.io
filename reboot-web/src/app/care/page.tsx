@@ -36,7 +36,7 @@ export default function CarePage() {
           <p className="h3 mt-2">PX에서 관리 제품 고르는 기준</p>
           <p className="mt-2 text-[14px] text-ink-mute">상품 목록이 아니라 고르는 기준을 먼저 정리했어요.</p>
         </Link>
-        <a href="https://relev-beauty.vercel.app/#science" className="card card-link block p-6" target="_blank" rel="noopener">
+        <a href="https://relev.kr/#science" className="card card-link block p-6" target="_blank" rel="noopener">
           <p className="eyebrow">SISTER PROJECT · RE:LEV</p>
           <p className="h3 mt-2">디바이스 · 시술은 원리부터</p>
           <p className="small mt-2">LED · 고주파 · 레이저가 피부에서 어떻게 작용하는지, 상품명이 아니라 기술로 정리한 RE:LEV에서 이어서 보세요. ↗</p>
