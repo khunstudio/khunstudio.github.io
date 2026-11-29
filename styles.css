@@ -1640,3 +1640,4 @@ body::before {
   .sp-scrolls { overflow-x: auto; justify-content: flex-start; } .sp-scroll { flex: 0 0 78%; height: 70vh; }
 }
 @media (max-width: 520px) { .sk-cards, .sp-g2 { grid-template-columns: minmax(0, 1fr); } }
+.sp-scroll--wide { flex-basis: 560px; }
