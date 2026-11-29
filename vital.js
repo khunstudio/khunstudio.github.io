@@ -91,7 +91,7 @@
   else window.addEventListener('scroll', readout, { passive: true });
 
   // 차트 카드: 화면에 들어오면 FLATLINE → REVIVED
-  const cards = document.querySelectorAll('.case, .tile');
+  const cards = document.querySelectorAll('.case, .tile, .cf');
   if (reduce || !('IntersectionObserver' in window)) cards.forEach((c) => c.classList.add('is-alive'));
   else {
     const io = new IntersectionObserver((entries) => {
