@@ -1641,3 +1641,47 @@ body::before {
 }
 @media (max-width: 520px) { .sk-cards, .sp-g2 { grid-template-columns: minmax(0, 1fr); } }
 .sp-scroll--wide { flex-basis: 560px; }
+
+/* RE:BOOT — BLOCK concept */
+.rb-pos { display: grid; gap: 8px; margin-top: 24px; }
+.rb-pos > div { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; }
+.rb-pos span { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--muted); }
+.rb-pos b { font-size: 15px; font-weight: 500; text-align: right; }
+.rb-pos__on { border-color: #ff5a1f !important; background: color-mix(in srgb, #ff5a1f 10%, transparent); }
+.rb-pos__on span, .rb-pos__on b { color: #ff7a45; }
+.rb-units, .rb-px, .rb-harness { display: grid; gap: 12px; margin-top: 16px; }
+.rb-units { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rb-px { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rb-harness { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rb-units > div, .rb-px > div, .rb-harness > div, .rb-kv > div, .rb-state2 > div { border-radius: var(--r, 18px); padding: 20px; background: #111; border: 1px solid #2e2e2c; color: #fff; }
+.rb-units .rb-sq { width: 28px; height: 28px; background: #fff; }
+.rb-units .rb-sq--on { background: #ff5a1f; box-shadow: 0 0 24px rgba(255, 90, 31, .5); }
+:is(.rb-units, .rb-px, .rb-harness, .rb-kv, .rb-state2) span { display: block; margin-top: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: #9b9a95; }
+:is(.rb-units, .rb-px, .rb-kv, .rb-state2) b { display: block; margin-top: 6px; font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+:is(.rb-units, .rb-px, .rb-kv, .rb-state2) p { margin: 6px 0 0 !important; font-size: 13.5px !important; line-height: 1.6; color: #cfcec9 !important; }
+.rb-px__fig, .rb-kv__fig { aspect-ratio: 200 / 130; border-radius: 10px; background: #0b0b0a; }
+.rb-px__fig svg, .rb-kv__fig svg { display: block; width: 100%; height: 100%; }
+.rb-harness > div { text-align: center; }
+.rb-harness span { margin-top: 0; }
+.rb-harness b { display: block; margin-top: 8px; font-family: "Chakra Petch", var(--sans); font-size: clamp(18px, 2vw, 26px); letter-spacing: .08em; color: #ff5a1f; }
+.rb-kv { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.rb-kv > div { padding: 14px; }
+.rb-kv em { display: inline; margin-left: 6px; font-style: normal; font-size: 13px; color: #ff7a45; }
+.rb-kv b { display: inline; font-family: "Chakra Petch", var(--sans); letter-spacing: .06em; }
+.rb-state2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.rb-state2 i { display: block; width: 100%; aspect-ratio: 5 / 2; border-radius: 10px; }
+.rb-state2__w i { background: #fff; }
+.rb-state2__o i { background: #ff5a1f; box-shadow: 0 0 40px rgba(255, 90, 31, .35); }
+.rb-state2__o b { color: #ff7a45; }
+.rb-note { margin: 16px 0 0 !important; max-width: 48em; font-size: 14.5px !important; line-height: 1.75; color: var(--muted) !important; }
+.rb-vs { margin-top: 16px; border: 1px solid #2e2e2c; border-radius: var(--r, 18px); overflow: hidden; background: #111; color: #fff; }
+.rb-vs > div { display: grid; grid-template-columns: 1.1fr 2fr 2fr; gap: 16px; padding: 14px 20px; border-top: 1px solid #2e2e2c; align-items: baseline; }
+.rb-vs > div:first-child { border-top: 0; }
+.rb-vs span { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: #9b9a95; }
+.rb-vs p { margin: 0 !important; font-size: 15px !important; color: #e8e7e3 !important; }
+.rb-vs__h b { font-family: "Chakra Petch", var(--sans); font-size: 18px; letter-spacing: .06em; }
+.rb-vs__lev { color: #b8a6ff; }
+.rb-vs__boot { color: #ff5a1f; }
+.rb-sign { margin: 14px 0 0 !important; font-family: "Chakra Petch", var(--sans); font-size: 13px !important; letter-spacing: .16em; color: #ff7a45 !important; }
+@media (max-width: 900px) { .rb-kv { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rb-units { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .rb-px, .rb-harness, .rb-state2 { grid-template-columns: minmax(0, 1fr); } .rb-vs > div { grid-template-columns: 1fr 1.4fr 1.4fr; gap: 10px; padding: 12px 14px; } .rb-vs p { font-size: 13px !important; } }
