@@ -1688,3 +1688,5 @@ body::before {
 .rb-kvmain { margin: 0 0 16px; }
 .rb-kvmain img { display: block; width: 100%; height: auto; border-radius: var(--r, 18px); border: 1px solid #2e2e2c; }
 .rb-kvmain figcaption { margin-top: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--muted); }
+.rs-devices { margin: 0; }
+.rs-devices img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
