@@ -1721,7 +1721,7 @@ body::before {
 /* RE:LEV loading: colon cells breathe, then link like the app icon */
 .rl-load .rl-cellload { width: 60px; height: auto; color: #c9b9ff; }
 .rlc{overflow:visible}.rlc path{fill:currentColor;fill-rule:evenodd;transform-box:view-box;transform-origin:55px 86px}
-.rlc .a{animation:cla 3.2s cubic-bezier(.5,0,.25,1) infinite}.rlc .b{animation:clb 3.2s cubic-bezier(.5,0,.25,1) infinite}
+.rlc .a{animation:rlca 3.2s cubic-bezier(.5,0,.25,1) infinite}.rlc .b{animation:rlcb 3.2s cubic-bezier(.5,0,.25,1) infinite}
 @keyframes rlca{0%,100%{transform:translate(0,0) scale(1)}18%{transform:translate(0,0) scale(1.14)}32%{transform:translate(0,0) scale(.94)}58%,72%{transform:translate(-5px,22px) rotate(-14deg) scale(1.04)}}
 @keyframes rlcb{0%,100%{transform:translate(0,0) scale(1)}24%{transform:translate(0,0) scale(1.12)}38%{transform:translate(0,0) scale(.94)}58%,72%{transform:translate(5px,-22px) rotate(14deg) scale(1.04)}}
 @media (prefers-reduced-motion: reduce) { .rlc path { animation: none; } }
