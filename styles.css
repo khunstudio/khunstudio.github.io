@@ -1716,3 +1716,10 @@ body::before {
 .cl-sns figure { margin: 0; }
 .cl-sns img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 18px 40px rgba(40,20,110,.35); }
 @media (max-width: 900px) { .cl-out { grid-template-columns: 1fr; } }
+
+/* RE:LEV loading: colon cells pulse (replaces swirl) */
+.rl-load .rl-cellload { width: 56px; height: auto; color: #c9b9ff; overflow: visible; }
+.rl-cp { transform-box: fill-box; transform-origin: center; animation: rl-cell 1.8s cubic-bezier(.45,0,.25,1) infinite; opacity: .45; }
+.rl-cp2 { animation-delay: .45s; }
+@keyframes rl-cell { 0%, 100% { transform: scale(1) rotate(0); opacity: .45; filter: none; } 35% { transform: scale(1.14) rotate(-6deg); opacity: 1; filter: drop-shadow(0 0 10px rgba(167,139,255,.9)); } 60% { transform: scale(1) rotate(0); opacity: .7; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .rl-cp { animation: none; opacity: 1; } }
