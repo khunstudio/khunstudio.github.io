@@ -12,6 +12,13 @@
   --sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   --mono: "Galmuri11", ui-monospace, "SF Mono", Menlo, monospace; /* 픽셀 폰트: 11px 배수에서 가장 또렷합니다 */
   --gutter: clamp(16px, 8vw, 160px);
+  /* DESIGN.md 토큰: 글자 크기 · 간격 · 모서리 */
+  --fs-label: 11px; --fs-caption: 13px; --fs-small: 15px; --fs-body: 16px;
+  --fs-lead: clamp(18px, 1.5vw, 22px); --fs-h3: clamp(24px, 2.1vw, 34px); --fs-h2: clamp(26px, 2.8vw, 42px); --fs-display: clamp(56px, 10vw, 168px);
+  --ls-label: .12em;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --r-0: 0; --r-pill: 999px; --r-card: 16px;
+  --w-text: 1280px; --w-wide: 1560px;
   color-scheme: dark;
 }
 
