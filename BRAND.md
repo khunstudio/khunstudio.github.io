@@ -84,7 +84,7 @@ architecture: "master"
 
 **Anti-References**
 
-- **생성형 포트폴리오 템플릿**: 보라→파랑 그라데이션, 모든 칸에 유리 효과, 똑같은 카드 세 장, 이모지 아이콘.
+- **생성형 포트폴리오 템플릿**: 보라→파랑 그라데이션, 똑같은 카드 세 장, 이모지 아이콘. (유리 효과는 모니터 화면의 질감으로 쓰되, 사진 위에는 얹지 않는다.)
 - **성과 과시형 포트폴리오**: '300% 성장' 같은 출처 없는 숫자, 별점과 % 막대.
 
 ## Promise
@@ -220,8 +220,8 @@ architecture: "master"
 
 | 글꼴 | 역할 | 대체 | 라이선스 |
 |---|---|---|---|
-| Noto Sans KR | 모든 한글, 본문과 한글 제목 | Apple SD Gothic Neo, sans-serif | SIL OFL (Google Fonts 배포) — **이 세션에서 확인하지 않음** |
-| Instrument Serif | 영문 이름 · 영문 부제 전용 | Georgia, serif | SIL OFL (Google Fonts 배포) — **확인하지 않음** |
+| Pretendard | 모든 한글, 본문과 한글 제목 | Apple SD Gothic Neo, sans-serif | SIL OFL 1.1 — 무료 · 상업 사용 가능 (사용자 확인) |
+| Instrument Serif | 영문 이름 · 영문 부제 전용 | Pretendard, sans-serif | SIL OFL (Google Fonts 배포) — **확인하지 않음** |
 | Galmuri11 | 번호 · 라벨 · 상태 표시 (픽셀) | monospace | SIL OFL — **확인하지 않음** |
 
 - 한글에는 세리프 · 이탤릭을 쓰지 않는다.

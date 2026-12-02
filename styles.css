@@ -8,8 +8,8 @@
   --acc: #3dffa2;          /* 바이탈 그린 */
   --acc-soft: rgba(61, 255, 162, .12);
   --alert: #ff4d5e;
-  --serif: "Instrument Serif", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
-  --sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --serif: "Instrument Serif", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   --mono: "Galmuri11", ui-monospace, "SF Mono", Menlo, monospace; /* 픽셀 폰트: 11px 배수에서 가장 또렷합니다 */
   --gutter: clamp(16px, 8vw, 160px);
   /* DESIGN.md 토큰: 글자 크기 · 간격 · 모서리 */
@@ -1566,7 +1566,7 @@ body::before {
 }
 @media (prefers-reduced-motion: reduce) { .ed-kv__img { animation: none; } }
 
-/* 제목 크기 정리: 세리프는 영문만, 한글은 Noto Sans KR로 차분하게 */
+/* 제목 크기 정리: 세리프는 영문만, 한글은 Pretendard로 차분하게 */
 .cf-lead { font-size: clamp(26px, 2.8vw, 42px); font-weight: 300; letter-spacing: -.02em; }
 .cp-out h3, .kw-work h3 { font-size: clamp(24px, 2vw, 32px); letter-spacing: -.015em; }
 .ed .cp-out__info > h3 { font-size: clamp(24px, 2.1vw, 34px); }
