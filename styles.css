@@ -1484,13 +1484,10 @@ body::before {
 /* button under the lead: closer to the lead, more air before the meta row */
 .cp-lead + .rs-go { margin-top: -8px; margin-bottom: clamp(40px, 4vw, 64px); }
 
-/* contribution cards sit on the brief's 4 columns; leftovers stretch to fill the last row */
+/* 기여도 카드: 카드 폭은 항상 같게. 4개면 4칸, 6개면 3칸×2줄 (마지막 줄을 늘리지 않음) */
 @media (min-width: 901px) {
   .cp-meta__scope .scope { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .cp-meta__scope .scope > li:last-child:nth-child(4n+1) { grid-column: span 4; }
-  .cp-meta__scope .scope > li:last-child:nth-child(4n+2),
-  .cp-meta__scope .scope > li:nth-last-child(2):nth-child(4n+1) { grid-column: span 2; }
-  .cp-meta__scope .scope > li:last-child:nth-child(4n+3) { grid-column: span 2; }
+  .cp-meta__scope .scope:has(> li:nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .cp-out .rl-banner { border-radius: 22px; border: 0; }
 .rl-iconreal { display: flex; align-items: center; gap: 20px; }
@@ -1745,3 +1742,30 @@ em { font-style: normal; }
 
 .ed-kv__cap .cp-title em { margin-left: 0; }
 @media (max-width: 700px) { .ed .cp-hero > .cp-kicker { margin: 8px 0 20px; } }
+
+/* 히어로: 이름은 상단 가운데 고정, 하단에 모션 건너뛰기 */
+.hero__corner--tc { top: 84px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: var(--sans); font-size: var(--fs-caption); letter-spacing: 0; color: var(--muted); }
+.hero__corner--tc b { font-weight: 500; color: var(--fg); margin-right: .35em; }
+.hero__skip { position: absolute; left: 50%; bottom: 68px; transform: translateX(-50%); z-index: 3; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--sans); font-size: var(--fs-caption); color: var(--muted); text-decoration: none; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(12px); opacity: calc(1 - var(--reveal) * 3); pointer-events: auto; transition: color .2s, border-color .2s; }
+.hero__skip:hover, .hero__skip:focus-visible { color: var(--acc); border-color: var(--acc); }
+@media (max-width: 760px) {
+  .hero__corner--tl { display: none; }
+  .hero__corner--tc { left: 16px; transform: none; }
+}
+
+/* 공군 BEFORE: 옛 홍보물은 흐리게, 한 줄 같은 높이로 */
+.cp-before { display: block; margin: 0; }
+.cp-before__imgs { display: flex; gap: 12px; align-items: flex-start; }
+.cp-before__imgs img { flex: var(--r) 1 0; min-width: 0; width: 0; height: auto; display: block; border: 1px solid var(--line); filter: grayscale(1) brightness(.7) contrast(.9); opacity: .55; transition: filter .3s, opacity .3s; }
+.cp-before__imgs:hover img { filter: grayscale(.4) brightness(.9); opacity: .85; }
+.cp-before figcaption { margin-top: 14px; font-size: var(--fs-caption); color: var(--muted); }
+.cp-before figcaption span { margin-right: 10px; padding: 2px 8px; border: 1px solid var(--alert); border-radius: 999px; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .12em; color: var(--alert); }
+
+/* 영상 결과: ACT 1 · 2와 같은 2단 그리드, 이미지 높이도 맞춤 */
+.film__out { padding-top: 24px; border-top: 1px solid var(--line); }
+.film__thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; aspect-ratio: 32 / 9; }
+.film__thumbs img, .film__kakao > img { display: block; width: 100%; height: 100%; object-fit: cover; border: 1px solid var(--line); }
+.film__kakao > img { aspect-ratio: 32 / 9; height: auto; object-position: 50% 11%; }
+.film__meta { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 900px) { .film__meta { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .hero__skip { left: auto; right: 16px; transform: none; } }
