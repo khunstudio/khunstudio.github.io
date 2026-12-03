@@ -1720,3 +1720,50 @@ body::before {
 @keyframes rlca{0%,100%{transform:translate(0,0) scale(1)}18%{transform:translate(0,0) scale(1.14)}32%{transform:translate(0,0) scale(.94)}58%,72%{transform:translate(-5px,22px) rotate(-14deg) scale(1.04)}}
 @keyframes rlcb{0%,100%{transform:translate(0,0) scale(1)}24%{transform:translate(0,0) scale(1.12)}38%{transform:translate(0,0) scale(.94)}58%,72%{transform:translate(5px,-22px) rotate(14deg) scale(1.04)}}
 @media (prefers-reduced-motion: reduce) { .rlc path { animation: none; } }
+
+
+/* ── 2026-12 정리: 글자 크기 · 이탤릭 · 공군 KV ── */
+/* 인트로 동안 로고 위에 이름 · 직무를 먼저 보여 주고, 마지막 장면에서 본문 소개로 넘깁니다 */
+.hero__id { position: relative; margin: 0 0 clamp(16px, 3svh, 32px); font-size: clamp(14px, 1.1vw, 18px); letter-spacing: .01em; color: var(--muted); opacity: calc(1 - var(--reveal) * 2); transition: opacity .2s; }
+.hero__id b { color: var(--fg); font-weight: 500; margin-right: .35em; }
+
+/* 기울어진 영문은 So, Revive 한 곳에만. 나머지 영문 이름은 바로 세웁니다 */
+em { font-style: normal; }
+.hero__title em { font-style: italic; }
+.cf__cap b em { font-style: normal; font-size: 17px; }
+.cp-kicker, .ed .cp-hero > .cp-kicker { font-family: var(--sans); font-style: normal; font-weight: 400; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.6; letter-spacing: 0; color: var(--muted); }
+
+/* 공군 KV: 잘리지 않게 원래 비율로, 제목은 차분한 크기로 */
+.ed-kv__img { height: auto; max-height: none; object-fit: contain; }
+.ed-kv__cap .cp-title { font-weight: 400; font-size: clamp(32px, 3.6vw, 60px); line-height: 1.1; letter-spacing: -.025em; }
+.ed-kv__cap .cp-title em { font-size: .5em; margin-left: .3em; }
+.ed .cp-out__info > h3 { font-weight: 400; }
+
+/* 큰 화면에서는 본문을 한 단계 키웁니다 */
+@media (min-width: 1200px) {
+  body { font-size: 17px; }
+  .about__body, .cp-out__info p, .ed .cp-out__info p, .cp-list p, .cp-vitals p, .tile p:last-child, .record dl { font-size: 17.5px; }
+  .cf__cap b { font-size: 18px; }
+  .cf__meta, .sk-g__desc, .vs__proof, .sp-b__head > p:not(.sp-b__proj), .scope b { font-size: 15.5px; }
+  .chips li, .vs-skills a, .sk-chip, .sk-t__cap, .cp-symbols li, .cp-steps ul, .mg-flow li, .kw-svc li, .kw-web li, .mg-use li, .rb-states p, .rb-demo > p, .cp-out .rl-iconreal p, .film__meta dd { font-size: 15px; }
+  .rb-who p, .rb-rules div, .rb-note, .rb-vs p, .rb-pos b { font-size: 15.5px; }
+}
+@media (min-width: 1600px) {
+  body { font-size: 18px; }
+  .about__body, .cp-out__info p, .ed .cp-out__info p, .cp-list p { font-size: 18px; }
+}
+
+/* 휴대폰에서는 제목을 한 단계 줄입니다 */
+@media (max-width: 600px) {
+  .hero__title { font-size: clamp(52px, 16vw, 72px); }
+  .cp-title { font-size: clamp(28px, 8.4vw, 36px); }
+  .ed-kv__cap .cp-title { font-size: clamp(28px, 8vw, 34px); }
+  .cp-lead, .ed .cp-hero > .cp-lead { font-size: 16px; line-height: 1.75; }
+  .cf-lead { font-size: clamp(26px, 7.4vw, 32px); }
+  .cp-out h3, .ed .cp-out__info > h3, .kw-work h3 { font-size: clamp(22px, 6.2vw, 28px); }
+  .section__sub h3, .cp-steps h3 { font-size: clamp(22px, 6.4vw, 28px); }
+  .contact__mail { font-size: clamp(22px, 7vw, 30px); }
+  .hero__id { font-size: 13px; }
+}
+.ed-kv__cap .cp-title em { margin-left: 0; }
+@media (max-width: 700px) { .ed .cp-hero > .cp-kicker { margin: 8px 0 20px; } }
