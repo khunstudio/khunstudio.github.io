@@ -923,9 +923,8 @@ body { padding-bottom: 44px; }
 .mkt figcaption { padding-top: 8px; font-size: var(--fs-label); color: var(--muted); }
 .mkt figcaption span { margin-right: 8px; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .12em; color: var(--acc); }
 .mkt__result { border-block-start: 1px solid var(--line); padding-block: 16px 10px; }
-.mkt__result h4 { margin: 0; font-size: var(--fs-h3); line-height: 1.35; }
-.mkt__result strong { display: block; color: var(--acc); font-size: var(--fs-display); }
-.mkt__result p { margin: 6px 0 0; color: var(--fg); }
+.mkt__result p { margin: 0; color: var(--fg); }
+.mkt__result p + p { margin-top: 6px; }
 .mkt__posts { margin-block: 12px; border-top: 1px solid var(--line); padding-top: 20px; }
 .mkt__posts h4 { margin: 0; font-size: var(--fs-h3); }
 .mkt__posts ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; margin: 14px 0 4px; padding: 0; list-style: none; }
