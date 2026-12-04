@@ -51,6 +51,24 @@
   // ── 2) 나머지 리플렛: 앞뒤 보기
   const list = document.getElementById('leaflets');
   if (!list) return;
+  const dialog = document.getElementById('lf-feature-dialog');
+  const opener = list.querySelector('.lf-list__featured button');
+  if (dialog?.showModal && opener) {
+    const feature = dialog.previousElementSibling;
+    const model = feature.querySelector('.lf');
+    const mobile = window.matchMedia('(max-width: 700px)');
+    dialog.parentElement.classList.add('has-feature-dialog');
+    opener.addEventListener('click', () => {
+      dialog.append(feature);
+      dialog.showModal();
+      if (!model.classList.contains('is-open-left')) model.click();
+    });
+    dialog.addEventListener('close', () => {
+      dialog.before(feature);
+      (mobile.matches ? opener : model).focus({ preventScroll: true });
+    });
+    mobile.addEventListener('change', () => { if (!mobile.matches && dialog.open) dialog.close(); });
+  }
   const base = list.dataset.base;
   const box = document.createElement('div');
   box.className = 'lf-box';
@@ -84,7 +102,7 @@
     box.classList.remove('is-on');
     setTimeout(() => { box.hidden = true; document.documentElement.classList.remove('lf-lock'); lastFocus?.focus({ preventScroll: true }); }, 300);
   }
-  list.addEventListener('click', (e) => { const item = e.target.closest('.lf-item'); if (item) open(item); });
+  list.addEventListener('click', (e) => { const item = e.target.closest('.lf-item[data-id]'); if (item) open(item); });
   box.addEventListener('click', (e) => { if (e.target.closest('.lf-box__close') || e.target === box || e.target.classList.contains('lf-box__body')) close(); });
   document.addEventListener('keydown', (e) => { if (!box.hidden && e.key === 'Escape') close(); });
 })();

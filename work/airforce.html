@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
-  <link rel="stylesheet" href="../styles.css?v=169">
+  <link rel="stylesheet" href="../styles.css?v=170">
 </head>
 <body class="ed">
   <header class="hud">
@@ -147,8 +147,19 @@
             <span class="lf-feature__ctrl"><button type="button" data-act="fold">UNFOLD</button><button type="button" data-act="flip">FLIP — 바깥면</button></span>
           </div>
         </div>
+        <dialog class="lf-feature-dialog" id="lf-feature-dialog" aria-labelledby="lf-feature-dialog-title">
+          <form class="lf-box__bar" method="dialog">
+            <span id="lf-feature-dialog-title" class="lf-box__title">공군모집 종합 리플렛</span>
+            <button class="lf-box__close" type="submit" autofocus>닫기</button>
+          </form>
+        </dialog>
         <p class="lf-hint" aria-hidden="true"><span>CLICK ✦ 리플렛을 누르면 바깥면과 안쪽면을 크게 볼 수 있습니다 &nbsp;&nbsp;&nbsp; CLICK ✦ 리플렛을 누르면 바깥면과 안쪽면을 크게 볼 수 있습니다 &nbsp;&nbsp;&nbsp; CLICK ✦ 리플렛을 누르면 바깥면과 안쪽면을 크게 볼 수 있습니다 &nbsp;&nbsp;&nbsp; CLICK ✦ 리플렛을 누르면 바깥면과 안쪽면을 크게 볼 수 있습니다 &nbsp;&nbsp;&nbsp; </span><span>CLICK ✦ 리플렛을 누르면 바깥면과 안쪽면을 크게 볼 수 있습니다 &nbsp;&nbsp;&nbsp; CLICK ✦ 리플렛을 누르면 바깥면과 안쪽면을 크게 볼 수 있습니다 &nbsp;&nbsp;&nbsp; CLICK ✦ 리플렛을 누르면 바깥면과 안쪽면을 크게 볼 수 있습니다 &nbsp;&nbsp;&nbsp; CLICK ✦ 리플렛을 누르면 바깥면과 안쪽면을 크게 볼 수 있습니다 &nbsp;&nbsp;&nbsp; </span></p>
         <ul class="lf-list" id="leaflets" data-base="../assets/work/airforce/leaflets/">
+          <li class="lf-list__featured"><button type="button" class="lf-item" aria-haspopup="dialog" aria-controls="lf-feature-dialog">
+            <span class="lf-item__cover"><img decoding="async" src="../assets/work/airforce/leaflets/g-ro.webp" alt="" loading="lazy"></span>
+            <span class="lf-item__tag">종합 · 3D 보기</span>
+            <h4>공군모집 종합</h4>
+          </button></li>
           <li><button type="button" class="lf-item" data-id="l1">
             <span class="lf-item__cover"><img decoding="async" src="../assets/work/airforce/leaflets/l1-out.webp" alt="학사사관후보생 리플렛 표지" loading="lazy"></span>
             <span class="lf-item__tag">장교 · 157기</span>
@@ -521,7 +532,7 @@
       }, 750);
     })();
   </script>
-  <script src="../leaflet.js?v=8" defer></script>
+  <script src="../leaflet.js?v=9" defer></script>
   <script type="module" src="../mockups.js?v=10"></script>
 </body>
 </html>
