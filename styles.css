@@ -630,8 +630,10 @@ body { padding-bottom: 44px; }
 .cp-type__main img { display: block; width: min(100%, 980px); margin: 0 auto; }
 .cp-type figure:not(.cp-type__main):not(.cp-type__apply) img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: contain; padding: clamp(12px, 1.6vw, 22px); background: #fff; border: 1px solid var(--line); } /* 투명 PNG라 어느 화면에서든 흰 바탕 위에 */
 .cp-type figcaption { padding-top: var(--s-3); }
-.cp-type__apply { grid-column: 1 / -1; }
-.cp-type__apply figcaption { padding: 0 0 var(--grid-gap); max-width: var(--measure); }
+.cp-type__construction { grid-column: 1 / -1; margin-bottom: calc(var(--grid-gap) - var(--row-gap)); }
+.cp-type__apply { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: var(--row-gap); }
+.cp-type__apply > figcaption { padding: 0 0 var(--grid-gap); }
+.cp-type__apply > figcaption > p { max-width: var(--measure); }
 .cp-type__apply ul { list-style: none; display: grid; gap: clamp(12px, 1.6vw, 20px); margin: 0; padding: 0; }
 .cp-type__apply li { font-size: var(--fs-caption); color: var(--muted); }
 .cp-type__apply li span { display: block; margin-top: 10px; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .12em; color: var(--acc); }
@@ -687,7 +689,7 @@ body { padding-bottom: 44px; }
 [data-theme="dark"] .cp-type__main { background: var(--panel); }
 [data-theme="dark"] .cp-type figure:not(.cp-type__main):not(.cp-type__apply) img { background: transparent; } /* 반전 필터가 바탕까지 뒤집지 않게 */
 [data-theme="dark"] .cp-type__main img, [data-theme="dark"] .cp-type figure:not(.cp-type__main):not(.cp-type__apply) img { filter: invert(1) hue-rotate(180deg); }
-.cp-type figcaption span { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .14em; color: var(--acc); }
+.cp-type :is(figcaption span, .cp-type__construction) { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .14em; color: var(--acc); }
 .cp-type h4 { margin: 8px 0 10px; font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.01em; }
 .cp-type figcaption p { margin: 0; color: #b9d6c5; font-weight: 300; line-height: 1.8; }
 
@@ -1603,7 +1605,10 @@ body::before {
     align-content: start;
     max-width: none;
   }
-  .campaign-intro, .ed .cp-out--wide .cp-out__info { grid-template-columns: var(--grid-2); }
+  .campaign-intro, .ed .cp-out--wide .cp-out__info, .cp-type__apply > figcaption { grid-template-columns: var(--grid-2); }
+  .cp-type__apply > figcaption { display: grid; column-gap: var(--grid-gap); align-items: start; }
+  .cp-type__apply > figcaption > h4 { grid-area: 2 / 1; margin-bottom: 0; }
+  .cp-type__apply > figcaption > p { grid-area: 1 / 2 / span 2; }
   .cp-out--wide .cp-out__info > * { grid-column: 2; }
   .cp-out--wide .cp-out__info > .cp-out__no { grid-area: 1 / 1; }
   .cp-out--wide .cp-out__info > h3 { grid-area: 2 / 1 / span 2; align-self: start; }
