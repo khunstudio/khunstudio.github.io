@@ -1581,10 +1581,10 @@ body::before {
 .ed .cp-hero > :is(.cp-kicker, .cp-lead) { margin: 0; line-height: 1.6; }
 .ed .cp-hero > .cp-meta, .ed .cp-hero > .cp-brief { grid-column: 1 / -1; }
 .ed .cp-hero > .cp-brief { margin: var(--grid-gap) 0; }
-.ed .cp-meta { grid-template-columns: var(--overview-grid); gap: var(--grid-gap); padding: var(--grid-gap) 0 0; border-bottom: 0; }
-.ed .cp-meta__scope { margin-top: 0; padding-top: 0; border-top: 0; }
-.ed .cp-meta > div:not(.cp-meta__scope) dd { font-size: var(--fs-small); line-height: var(--lh-body); }
-.ed .cp-meta__tools span { display: inline-flex; align-items: center; gap: 5px; font-size: inherit; line-height: 1.4; white-space: nowrap; }
+:is(.ed, .chart) .cp-meta { grid-template-columns: var(--overview-grid); gap: var(--grid-gap); padding: var(--grid-gap) 0 0; border-bottom: 0; }
+:is(.ed, .chart) .cp-meta__scope { margin-top: 0; padding-top: 0; border-top: 0; }
+:is(.ed, .chart) .cp-meta > div:not(.cp-meta__scope) dd { font-size: var(--fs-small); line-height: var(--lh-body); }
+:is(.ed, .chart) .cp-meta__tools span { display: inline-flex; align-items: center; gap: 5px; font-size: inherit; line-height: 1.4; white-space: nowrap; }
 .ed .cp-meta__tools .tool-mark { color: var(--muted); font: 700 9px/1 var(--sans); }
 .ed .cp-meta .scope li { background: none; box-shadow: none; backdrop-filter: none; }
 .ed .cp-meta .scope li + li b::before { content: "· "; margin-right: .15em; color: var(--muted); }
@@ -1594,9 +1594,30 @@ body::before {
 .ed .scope { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .ed .scope li b { font-weight: 400; color: var(--fg); }
 .ed .scope li + li b::before { content: ""; }
-.ed .cp-out { border-top: 0; }
-.ed .cp-out + .cp-out { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+:is(.ed, .chart) .cp-out { border-top: 0; }
+:is(.ed, .chart) .cp-out + .cp-out { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
 .ed .cp-out__info .bars { display: none; }
+.chart :is(.chart-intro, .cp-cols) { display: grid; grid-template-columns: var(--grid-1); gap: var(--grid-gap); align-items: start; }
+.chart .chart-intro .cp-no { margin: 0 0 var(--s-2); }
+.chart .chart-intro .cp-lead, .chart .cp-body p:last-child { margin: 0; }
+.chart .chart-intro .rs-go { margin: var(--grid-gap) 0 0; }
+.chart .chart-intro { margin-top: var(--heading-space); }
+.chart .cp-hero > :is(.cp-cover, .cp-mark) { margin-top: var(--row-gap); border-radius: 0; }
+.chart .cp-brief { margin: var(--row-gap) 0; }
+.chart .cp-body { max-width: var(--measure); font-size: var(--fs-body); line-height: var(--lh-body); }
+.chart .cp-cols > :is(.cp-list, .cp-origin) { grid-column: 1 / -1; }
+.chart .cp-cols > .cp-origin { margin-inline: auto; width: min(100%, 680px); }
+.chart :is(.cp-list, .kw-svc, .kw-web) { gap: var(--grid-gap); }
+.chart .cp-list li { display: block; }
+.chart .cp-list span { display: block; margin-bottom: var(--s-2); padding: 0; }
+.chart :is(.cp-list, .kw-svc, .kw-web) > li { border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; backdrop-filter: none; background: none; padding: var(--s-3) 0 0; }
+.chart .scope { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+.chart .scope li { display: flex; gap: var(--s-1); border: 0; padding: 0; background: none; box-shadow: none; backdrop-filter: none; }
+.chart .scope :is(.scope__bar, .ic), .chart .bars i { display: none; }
+.chart .scope li b { font-size: var(--fs-small); font-weight: 400; }
+.chart .bars { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--grid-gap); }
+.chart .bars div { display: flex; gap: var(--s-2); }
+.chart .bars dd { color: var(--muted); }
 @media (min-width: 768px) {
   .cp-out--wide .cp-out__info {
     display: grid;
@@ -1605,7 +1626,8 @@ body::before {
     align-content: start;
     max-width: none;
   }
-  .campaign-intro, .ed .cp-out--wide .cp-out__info, .cp-type__apply > figcaption { grid-template-columns: var(--grid-2); }
+  .campaign-intro, :is(.ed, .chart) .cp-out--wide .cp-out__info, .cp-type__apply > figcaption, .chart :is(.chart-intro, .cp-cols) { grid-template-columns: var(--grid-2); }
+  .chart .cp-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cp-type__apply > figcaption { display: grid; column-gap: var(--grid-gap); align-items: start; }
   .cp-type__apply > figcaption > h4 { grid-area: 2 / 1; margin-bottom: 0; }
   .cp-type__apply > figcaption > p { grid-area: 1 / 2 / span 2; }
