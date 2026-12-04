@@ -786,9 +786,7 @@ body { padding-bottom: 44px; }
 @media (max-width: 700px) {
   .skywall { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .lf-list { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
-  /* 휴대폰: 7종을 옆으로 밀어 보는 한 줄 */
-  .kv .lf-list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 12px 4px 8px; }
-  .kv .lf-list li { flex: 0 0 38%; scroll-snap-align: start; }
+  .kv .lf-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .skycard:nth-child(n) { animation-delay: 0s; }
   .skycard:nth-child(even) { animation-delay: -2.8s; }
 }
