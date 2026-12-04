@@ -451,7 +451,7 @@ em { font-style: italic; }
 .kv__poster { margin: 0; }
 .kv__poster figcaption { margin-top: 12px; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .12em; color: var(--muted); }
 .kv__poster figcaption b { margin-right: 8px; color: var(--acc); font-weight: 400; }
-.kv__poster img { display: block; width: 100%; box-shadow: 0 24px 50px rgba(0, 0, 0, .5); }
+.kv__poster img { display: block; width: 100%; height: auto; box-shadow: 0 24px 50px rgba(0, 0, 0, .5); }
 .kv__label { margin: 0 0 12px; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .14em; color: var(--acc); }
 .kv .lf-feature { margin-top: 0; }
 .kv .lf-list { grid-template-columns: repeat(7, 1fr); gap: 24px 12px; margin-top: 28px; }
@@ -790,6 +790,7 @@ body { padding-bottom: 44px; }
 }
 
 @media (max-width: 700px) {
+  .kv__posters { grid-template-columns: var(--grid-1); gap: var(--row-gap); }
   .skywall { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .lf-list { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
   .kv .lf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--grid-gap); }
