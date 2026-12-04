@@ -922,6 +922,13 @@ body { padding-bottom: 44px; }
 .cp-out .mkt img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
 .mkt figcaption { padding-top: 8px; font-size: var(--fs-label); color: var(--muted); }
 .mkt figcaption span { margin-right: 8px; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .12em; color: var(--acc); }
+.mkt__posts { margin-block: 12px; border-top: 1px solid var(--line); padding-top: 20px; }
+.mkt__posts h4 { margin: 0; font-size: var(--fs-h3); }
+.mkt__posts ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; margin: 14px 0 4px; padding: 0; list-style: none; }
+.mkt__posts li { color: var(--fg); line-height: 1.6; }
+.mkt__posts strong { display: block; }
+.mkt__posts a { display: inline-flex; align-items: center; min-height: 44px; color: var(--acc); text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 700px) { .mkt__posts ul { grid-template-columns: 1fr; } }
 .mkt__tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .mkt__tools li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border: 1px solid var(--line); font-size: var(--fs-label); color: var(--fg); background: var(--panel); }
 .ico { display: inline-block; width: 14px; height: 14px; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
