@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
-  <link rel="stylesheet" href="../styles.css?v=172">
+  <link rel="stylesheet" href="../styles.css?v=173">
 </head>
 <body class="chart">
   <header class="hud">
@@ -303,6 +303,27 @@
           </dl>
         </div>
         <div class="mkt">
+          <section class="mkt__row mkt__row--g jump" id="jump-carousel" aria-labelledby="jump-title">
+            <div class="jump__copy">
+              <h4 id="jump-title">블랙핑크 ‘뛰어’로 배우는 영어 표현</h4>
+              <p>곡 속 영어 표현이 일상에서 어떻게 쓰이는지 예문과 함께 카드뉴스로 풀었습니다. 인스타그램 캐러셀과 네이버 블로그 게시글로 발행했습니다.</p>
+            </div>
+            <div class="jump__viewer">
+              <div class="jump__track" id="jump-cards" role="region" aria-label="카드뉴스 6장, 가로로 넘겨 보기" tabindex="0">
+                <img src="../assets/work/wingspeaking/channel/jump-27.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="표지: 블랙핑크 ‘뛰어’, 노래 가사 속 영어 표현 해석">
+                <img src="../assets/work/wingspeaking/channel/jump-28.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Easy to tame: 다루기 쉽다는 뜻. 부정형으로는 쉽게 휘둘리지 않는다는 의미">
+                <img src="../assets/work/wingspeaking/channel/jump-29.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Walk the talk: 말한 것을 행동으로 보여주다">
+                <img src="../assets/work/wingspeaking/channel/jump-30.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="All gas no brakes: 멈추지 않고 전속력으로 밀어붙이다">
+                <img src="../assets/work/wingspeaking/channel/jump-31.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Are you not entertained? 멋지게 보여준 뒤 ‘어때, 재미있지?’ 하고 되묻는 표현">
+                <img src="../assets/work/wingspeaking/channel/jump-32.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Spice up: 무언가를 더 흥미롭고 활기차게 만들다">
+              </div>
+              <div class="jump__controls lf-feature__ctrl" hidden>
+                <button type="button" aria-controls="jump-cards" aria-label="이전 카드">←</button>
+                <output aria-live="polite">1 / 6</output>
+                <button type="button" aria-controls="jump-cards" aria-label="다음 카드">→</button>
+              </div>
+            </div>
+          </section>
           <div class="mkt__row mkt__row--d">
             <figure><img decoding="async" src="../assets/work/wingspeaking/channel/blog-laptop.webp" alt="노트북 화면 속 윙스피킹 네이버 블로그" loading="lazy"><figcaption><span>BLOG</span>네이버 블로그 콘텐츠</figcaption></figure>
             <figure><img decoding="async" src="../assets/work/wingspeaking/channel/insta-phone.webp" alt="휴대폰 화면 속 윙스피킹 인스타그램 피드" loading="lazy"><figcaption><span>INSTAGRAM</span>피드 · 프로필</figcaption></figure>
@@ -336,6 +357,7 @@
   </footer>
   <script src="../vital.js?v=5" defer></script>
   <script src="../leaflet.js?v=8" defer></script>
+  <script src="wingspeaking-carousel.js" defer></script>
   <script type="module" src="../mockups.js?v=10"></script>
 </body>
 </html>
