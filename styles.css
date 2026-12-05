@@ -979,17 +979,17 @@ body { padding-bottom: 44px; }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .yts__cap { margin: -4px 0 0 !important; font-size: var(--fs-label); color: var(--muted) !important; }
 .yts__cap span { margin-right: 8px; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .12em; color: var(--acc); }
-.jump { gap: 16px; margin-bottom: 18px; }
-.jump__copy h4 { margin: 0 0 8px; font-size: inherit; font-weight: 500; }
-.jump__copy p { margin: 0; }
-.jump__viewer { width: 100%; min-width: 0; max-width: 450px; }
-.jump__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; }
-.cp-out .jump__track img { flex: 0 0 100%; scroll-snap-align: start; }
-.jump__controls { align-items: center; justify-content: center; margin-top: 8px; }
-.jump__controls[hidden] { display: none; }
-.jump__controls button { min-width: 44px; min-height: 44px; }
-.jump__controls button[aria-disabled="true"] { opacity: .5; cursor: default; }
-.jump__controls output { min-width: 5ch; text-align: center; font-variant-numeric: tabular-nums; font-size: var(--fs-label); }
+.social-cases { gap: 24px 16px; margin-bottom: 18px; }
+.social-carousel { min-width: 0; max-width: 520px; }
+.social-carousel h4 { margin: 0 0 6px; font-size: inherit; font-weight: 500; }
+.social-carousel p { margin: 0 0 12px; }
+.social-carousel__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; }
+.cp-out .social-carousel__track img { flex: 0 0 100%; scroll-snap-align: start; }
+.social-carousel__controls { align-items: center; justify-content: center; margin-top: 8px; }
+.social-carousel__controls[hidden] { display: none; }
+.social-carousel__controls button { min-width: 44px; min-height: 44px; }
+.social-carousel__controls button[aria-disabled="true"] { opacity: .5; cursor: default; }
+.social-carousel__controls output { min-width: 5ch; text-align: center; font-variant-numeric: tabular-nums; font-size: var(--fs-label); }
 @media (max-width: 700px) { .web__pages, .yts { grid-template-columns: 1fr; } .mkt__row--f { grid-template-columns: 1fr 1fr; } .mkt__row--f figure:first-child { grid-row: span 2; } }
 /* KHUN studio 원형 심볼: 숨 쉬듯 뛰고, 겉으로 진동이 퍼져 나갑니다 */
 .origin-mark { position: relative; display: grid; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--line); background: #f4efe8; }
