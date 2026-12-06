@@ -1898,3 +1898,18 @@ em { font-style: normal; }
   .lf-list:has(> .lf-list__featured):has(> :nth-child(8):last-child) > * { grid-column: span 3 !important; }
   .lf-list:has(> .lf-list__featured):has(> :nth-child(8):last-child) > :nth-child(n+6) { grid-column: span 4 !important; }
 }
+
+/* 윙스피킹 캐러셀: 인스타그램처럼 이미지 위에 화살표 · 장수 · 점 */
+.social-carousel__stage { position: relative; order: -2; margin-bottom: 16px; }
+.social-carousel__stage .social-carousel__controls { position: absolute; inset: 0; margin: 0; padding: 0 12px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.social-carousel__stage .social-carousel__controls[hidden] { display: none; }
+.social-carousel__stage .social-carousel__controls button { pointer-events: auto; width: 40px; height: 40px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; font-size: 16px; letter-spacing: 0; backdrop-filter: blur(8px); opacity: 0; transition: opacity .2s, background .2s; }
+.social-carousel__stage:hover .social-carousel__controls button, .social-carousel__stage:focus-within .social-carousel__controls button { opacity: 1; }
+.social-carousel__stage .social-carousel__controls button:hover { background: var(--acc); color: #000; }
+.social-carousel__stage .social-carousel__controls button[aria-disabled="true"] { opacity: 0 !important; pointer-events: none; }
+.social-carousel__stage output { position: absolute; top: 12px; right: 12px; min-width: 0; padding: 3px 9px; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .06em; }
+.social-carousel__dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 5px; pointer-events: none; }
+.social-carousel__dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .45); transition: background .2s, transform .2s; }
+.social-carousel__dots i.is-on { background: #fff; transform: scale(1.15); }
+@media (hover: none) { .social-carousel__stage .social-carousel__controls button { display: none; } }
+.social-carousel__dots { filter: drop-shadow(0 0 2px rgba(0, 0, 0, .6)); }
