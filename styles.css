@@ -1922,15 +1922,8 @@ em { font-style: normal; }
 .hud__wm { display: block; height: 18px; width: auto; color: var(--fg); }
 .hud__id .hud__studio { color: var(--muted); font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .12em; }
 
-/* 구석에서 도는 KHUN 심볼 */
-.corner-mark { position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: 60px; z-index: 40; width: 60px; height: 60px; perspective: 500px; pointer-events: none; opacity: 0; transition: opacity .5s; }
-.corner-mark.is-on { opacity: 1; }
-.corner-mark__spin { position: absolute; inset: 0; transform-style: preserve-3d; animation: cm-spin 7s linear infinite; }
-.corner-mark__spin > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.corner-mark__edge { filter: invert(1) brightness(.2); }
-.corner-mark__face { transform: translateZ(.5px); }
-.corner-mark__flat { filter: invert(1); }
-[data-theme="light"] .corner-mark__edge { filter: brightness(.9) opacity(.8); }
-@keyframes cm-spin { to { transform: rotateY(360deg); } }
-@media (prefers-reduced-motion: reduce) { .corner-mark__spin { animation: none; } }
-@media (max-width: 767px) { .corner-mark { width: 42px; height: 42px; bottom: 56px; right: 14px; } }
+/* 구석에서 도는 KHUN 심볼 (corner-mark.js가 3D로 그립니다) */
+.corner-mark { position: fixed; right: clamp(12px, 2vw, 28px); bottom: 56px; z-index: 40; width: 92px; height: 92px; pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity .6s, transform .6s; }
+.corner-mark.is-on { opacity: 1; transform: none; }
+.corner-mark canvas, .corner-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 767px) { .corner-mark { width: 60px; height: 60px; bottom: 52px; right: 8px; } }
