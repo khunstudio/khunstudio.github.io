@@ -181,6 +181,16 @@ function mountEcg() {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     if (!visible) return;
+    // 로고가 움직여도 선이 로고 한가운데를 지나가게 매 프레임 맞춥니다
+    {
+      const m = mark.getBoundingClientRect(), c = canvas.getBoundingClientRect();
+      const d = Math.round(m.top - c.top + m.height / 2 - base);
+      if (d) { // 이미 그린 선을 통째로 같이 옮깁니다
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'copy';
+        ctx.drawImage(canvas, 0, d * canvas.width / (w || 1)); ctx.restore();
+        base += d; prevY += d;
+      }
+    }
 
     // 살아나기 전엔 평평한 선, 살아나면 박동이 서서히 커집니다.
     amp += ((vital.alive ? 1 : 0) - amp) * Math.min(1, dt * 2.5);

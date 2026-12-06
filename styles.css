@@ -1877,7 +1877,7 @@ em { font-style: normal; }
 }
 .film__meta { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 767px) { .film__meta { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 767px) { .hero__skip { left: auto; right: 16px; transform: none; } }
+@media (max-width: 767px) { .hero__log { bottom: 178px; } .hero__skip { bottom: 124px; white-space: nowrap; padding: 7px 12px; } }
 
 /* 태블릿(768–1199): 배치는 PC와 같고, 4칸 이상 목록만 줄을 꽉 채워 나눕니다.
    4개 → 2+2 · 5개 → 3+2 · 6개 → 3+3 · 7개 → 4+3 (마지막 줄에 하나만 남는 일 없음) */
@@ -1913,3 +1913,6 @@ em { font-style: normal; }
 .social-carousel__dots i.is-on { background: #fff; transform: scale(1.15); }
 @media (hover: none) { .social-carousel__stage .social-carousel__controls button { display: none; } }
 .social-carousel__dots { filter: drop-shadow(0 0 2px rgba(0, 0, 0, .6)); }
+
+/* 인트로 동안엔 아직 안 보이는 타이틀 문단이 자리를 차지하지 않게 접어 두고, 로고를 화면 가운데에 둡니다 */
+.hero__text { max-height: calc(var(--reveal) * 40rem); }
