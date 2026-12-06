@@ -1916,3 +1916,14 @@ em { font-style: normal; }
 
 /* 인트로 동안엔 아직 안 보이는 타이틀 문단이 자리를 차지하지 않게 접어 두고, 로고를 화면 가운데에 둡니다 */
 .hero__text { max-height: calc(var(--reveal) * 40rem); }
+
+/* GNB 워드마크: 라이트 · 다크에 맞춰 글자색을 따라갑니다 */
+.hud__id { display: inline-flex; align-items: center; gap: 8px; }
+.hud__wm { display: block; height: 18px; width: auto; color: var(--fg); }
+.hud__id .hud__studio { color: var(--muted); font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .12em; }
+
+/* 구석에서 도는 KHUN 심볼 (corner-mark.js가 3D로 그립니다) */
+.corner-mark { position: fixed; right: clamp(12px, 2vw, 28px); bottom: 56px; z-index: 40; width: 92px; height: 92px; pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity .6s, transform .6s; }
+.corner-mark.is-on { opacity: 1; transform: none; }
+.corner-mark canvas, .corner-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 767px) { .corner-mark { width: 60px; height: 60px; bottom: 52px; right: 8px; } }
