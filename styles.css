@@ -1916,3 +1916,21 @@ em { font-style: normal; }
 
 /* 인트로 동안엔 아직 안 보이는 타이틀 문단이 자리를 차지하지 않게 접어 두고, 로고를 화면 가운데에 둡니다 */
 .hero__text { max-height: calc(var(--reveal) * 40rem); }
+
+/* GNB 워드마크: 라이트 · 다크에 맞춰 글자색을 따라갑니다 */
+.hud__id { display: inline-flex; align-items: center; gap: 8px; }
+.hud__wm { display: block; height: 18px; width: auto; color: var(--fg); }
+.hud__id .hud__studio { color: var(--muted); font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .12em; }
+
+/* 구석에서 도는 KHUN 심볼 */
+.corner-mark { position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: 60px; z-index: 40; width: 60px; height: 60px; perspective: 500px; pointer-events: none; opacity: 0; transition: opacity .5s; }
+.corner-mark.is-on { opacity: 1; }
+.corner-mark__spin { position: absolute; inset: 0; transform-style: preserve-3d; animation: cm-spin 7s linear infinite; }
+.corner-mark__spin > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.corner-mark__edge { filter: invert(1) brightness(.2); }
+.corner-mark__face { transform: translateZ(.5px); }
+.corner-mark__flat { filter: invert(1); }
+[data-theme="light"] .corner-mark__edge { filter: brightness(.9) opacity(.8); }
+@keyframes cm-spin { to { transform: rotateY(360deg); } }
+@media (prefers-reduced-motion: reduce) { .corner-mark__spin { animation: none; } }
+@media (max-width: 767px) { .corner-mark { width: 42px; height: 42px; bottom: 56px; right: 14px; } }
