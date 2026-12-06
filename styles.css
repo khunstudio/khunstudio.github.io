@@ -979,13 +979,15 @@ body { padding-bottom: 44px; }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .yts__cap { margin: -4px 0 0 !important; font-size: var(--fs-label); color: var(--muted) !important; }
 .yts__cap span { margin-right: 8px; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .12em; color: var(--acc); }
-.social-cases { gap: 24px 16px; margin-bottom: 18px; }
-.social-carousel { min-width: 0; max-width: 520px; }
+.social-cases { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 10px; margin-bottom: 18px; }
+@media (max-width: 700px) { .social-cases { grid-template-columns: 1fr; } }
+.social-carousel { display: flex; flex-direction: column; min-width: 0; }
 .social-carousel h4 { margin: 0 0 6px; font-size: inherit; font-weight: 500; }
-.social-carousel p { margin: 0 0 12px; }
-.social-carousel__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; }
+.social-carousel p { margin: 0; }
+.social-carousel__track { order: -2; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-width: none; }
+.social-carousel__track::-webkit-scrollbar { display: none; }
 .cp-out .social-carousel__track img { flex: 0 0 100%; scroll-snap-align: start; }
-.social-carousel__controls { align-items: center; justify-content: center; margin-top: 8px; }
+.social-carousel__controls { order: -1; align-items: center; justify-content: center; margin: 8px 0; }
 .social-carousel__controls[hidden] { display: none; }
 .social-carousel__controls button { min-width: 44px; min-height: 44px; }
 .social-carousel__controls button[aria-disabled="true"] { opacity: .5; cursor: default; }
