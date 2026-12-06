@@ -56,7 +56,7 @@
   if (dialog?.showModal && opener) {
     const feature = dialog.previousElementSibling;
     const model = feature.querySelector('.lf');
-    const mobile = window.matchMedia('(max-width: 700px)');
+    const mobile = window.matchMedia('(max-width: 767px)');
     dialog.parentElement.classList.add('has-feature-dialog');
     opener.addEventListener('click', () => {
       dialog.append(feature);
