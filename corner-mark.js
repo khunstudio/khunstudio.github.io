@@ -51,6 +51,10 @@ idle(async () => {
       bevelEnabled: true, bevelThickness: 16, bevelSize: 7, bevelSegments: 8,
     });
     geo.scale(1, -1, 1); // SVG는 y가 아래로 커집니다
+    { // 뒤집으면서 바뀐 면 방향을 되돌립니다 (안 그러면 안쪽 면이 보입니다)
+      const a = geo.attributes.position.array;
+      for (let i = 0; i < a.length; i += 9) for (let j = 0; j < 3; j++) { const t = a[i + j]; a[i + j] = a[i + 6 + j]; a[i + 6 + j] = t; }
+    }
     geo.computeBoundingBox();
     const box = geo.boundingBox, size = new THREE.Vector3(), mid = new THREE.Vector3();
     box.getSize(size); box.getCenter(mid);
