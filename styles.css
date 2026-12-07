@@ -1927,3 +1927,7 @@ em { font-style: normal; }
 .corner-mark.is-on { opacity: 1; transform: none; }
 .corner-mark canvas, .corner-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
 @media (max-width: 767px) { .corner-mark { width: 60px; height: 60px; bottom: 52px; right: 8px; } }
+
+/* Wingspeaking — 스마트스토어 상세페이지 (3:4 페이지를 과하게 키우지 않게 폭 제한) */
+.mkt__row--detail { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+.mkt__row--detail img { aspect-ratio: 3 / 4; object-fit: cover; }
