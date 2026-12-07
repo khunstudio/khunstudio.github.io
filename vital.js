@@ -100,3 +100,11 @@
     cards.forEach((c) => io.observe(c));
   }
 })();
+
+// 사용 영상: 화면에 보일 때만 재생, 움직임 줄이기 설정이면 포스터만
+(() => {
+  const vids = document.querySelectorAll('video[data-autoplay]');
+  if (!vids.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.4 });
+  vids.forEach((v) => io.observe(v));
+})();
