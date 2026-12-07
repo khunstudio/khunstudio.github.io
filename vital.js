@@ -108,3 +108,19 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.4 });
   vids.forEach((v) => io.observe(v));
 })();
+
+// 케이스 페이지 작업물 등장: 화면에 들어올 때 스캔하듯 열리고, 같은 줄은 차례로
+(() => {
+  if (!location.pathname.includes('/work/') || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  // 자체 움직임(뒤집기·캐러셀·궤도)이 있는 곳은 건드리지 않음
+  const skip = '.skycard, .social-carousel, .lf-item, [class*="kg-"], .tile, .hud, .vitalbar';
+  const els = [...document.querySelectorAll('main img, main video')].filter((e) => !e.closest(skip));
+  document.documentElement.classList.add('rv');
+  // 잘린(clip-path) 이미지는 교차 판정이 안 되므로 감싼 부모를 지켜봄
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.querySelectorAll(':scope > .rv-i').forEach((i) => i.classList.add('is-in')); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+  els.forEach((e) => {
+    const sib = [...e.parentElement.parentElement.children].indexOf(e.parentElement);
+    e.style.transitionDelay = `${Math.max(0, sib) % 6 * 90}ms`;
+    e.classList.add('rv-i'); io.observe(e.parentElement);
+  });
+})();

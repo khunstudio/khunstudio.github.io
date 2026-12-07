@@ -1935,3 +1935,7 @@ em { font-style: normal; }
 /* 서비스 행의 실제 사용 영상: 옆 폰 캡처와 같은 모양 */
 .rs-phones .rs-video { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 40px rgba(0, 0, 0, .28); background: #fff; }
 @media (max-width: 767px) { .rs-phones .rs-video { border-radius: 14px; } }
+
+/* 작업물 등장: 화면에 들어오면 위에서 아래로 스캔하듯 열림 (vital.js가 .rv-i를 붙임) */
+.rv .rv-i { clip-path: inset(-80px -80px 100% -80px); opacity: .001; transition: clip-path 1s cubic-bezier(.2, .7, .1, 1), opacity .6s ease; }
+.rv .rv-i.is-in { clip-path: inset(-80px -80px -80px -80px); opacity: 1; }
