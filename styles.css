@@ -1939,3 +1939,15 @@ em { font-style: normal; }
 /* 작업물 등장: 화면에 들어오면 위에서 아래로 스캔하듯 열림 (vital.js가 .rv-i를 붙임) */
 .rv .rv-i { clip-path: inset(-80px -80px 100% -80px); opacity: .001; transition: clip-path 1s cubic-bezier(.2, .7, .1, 1), opacity .6s ease; }
 .rv .rv-i.is-in { clip-path: inset(-80px -80px -80px -80px); opacity: 1; }
+
+/* 비주얼 먼저(시범: RE:BOOT): 키비주얼은 화면 가득, 대표 장면은 제목 바로 아래 크게 */
+.vf .cp-hero { padding-top: 64px; }
+.vf .cp-hero > .cp-cover { width: 100vw; max-width: none; height: calc(100svh - 64px); margin: var(--s-2, 12px) calc(50% - 50vw) 0; object-fit: cover; object-position: top; border: 0; }
+.vf-show { display: grid; gap: var(--grid-gap); align-items: center; margin: var(--section-space) 0; }
+.vf-show figure { margin: 0; }
+.vf-show img, .vf-show .rs-video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 18px; }
+.vf-show .rs-video { aspect-ratio: 390 / 844; object-fit: cover; object-position: top; background: #fff; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+.vf-show figcaption { margin-top: var(--s-2, 12px); font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .12em; color: var(--muted); }
+.vf-show__phone { width: min(100%, 360px); justify-self: center; }
+@media (min-width: 768px) { .vf-show { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); } .vf-show__phone { width: 100%; } }
+@media (max-width: 767px) { .vf .cp-hero > .cp-cover { height: auto; } } /* 모바일은 자르지 않고 원본 비율 그대로 */
