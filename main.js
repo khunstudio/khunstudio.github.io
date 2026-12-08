@@ -416,7 +416,18 @@ function mountIntro(img) {
   }
 
   const ctx = canvas.getContext('2d');
-  intro.classList.add('is-scrolly');
+  // 스크롤 없이 시간으로 재생: 첫 방문에만 1~6단계를 DUR 동안 보여 주고, 다음부터는 완성된 화면
+  const DUR = 4600;
+  const SEEN = 'khun-intro-seen';
+  let start = -1, skip = false;
+  try { skip = localStorage.getItem(SEEN) === '1'; localStorage.setItem(SEEN, '1'); } catch {}
+  if (window.scrollY > 40) skip = true; // 아래에서 새로고침한 경우
+  intro.classList.add('is-auto');
+  const finish = () => { skip = true; };
+  ['wheel', 'touchmove', 'keydown'].forEach((t) => window.addEventListener(t, finish, { passive: true, once: true }));
+  window.addEventListener('scroll', () => { if (window.scrollY > 10) finish(); }, { passive: true });
+  // 로고를 누르면 처음부터 다시
+  mark.addEventListener('click', () => { skip = false; start = -1; });
   let size = 0, lastP = -1, lastTick = -1, last = 0, visible = true, cleared = false, logText = '', stepNow = -1;
   const pointer = { x: 0, y: 0, seen: false };
 
@@ -439,7 +450,7 @@ function mountIntro(img) {
 
   function setStep(n, spin) {
     const s = STEPS[n];
-    const log = n === 0 && lastP < 0.01 ? '> SCROLL TO REVIVE ↓' : n === 4 ? `${s.log} ${String(Math.round(spin * 100)).padStart(3, '0')}%` : s.log;
+    const log = n === 4 ? `${s.log} ${String(Math.round(spin * 100)).padStart(3, '0')}%` : s.log;
     if (logEl && log !== logText) { logText = log; logEl.textContent = log; }
     if (n === stepNow) return;
     stepNow = n;
@@ -475,7 +486,9 @@ function mountIntro(img) {
     vital.flash *= Math.exp(-dt * 3);
     if (vital.flash < 0.01) vital.flash = 0;
 
-    const p = clamp01(-intro.getBoundingClientRect().top / (intro.offsetHeight - window.innerHeight));
+    if (start < 0) start = now;
+    const p = skip ? 1 : clamp01((now - start) / DUR);
+    hero.classList.toggle('is-done', p >= 1);
     const tick = Math.floor(now / 80);
     const done = p >= INTRO.resolve[1];
     if (done && cleared && p === lastP) return; // 끝난 뒤엔 쉬게 둡니다

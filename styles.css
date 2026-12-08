@@ -1951,3 +1951,23 @@ em { font-style: normal; }
 .vf-show__phone { width: min(100%, 360px); justify-self: center; }
 @media (min-width: 768px) { .vf-show { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); } .vf-show__phone { width: 100%; } }
 @media (max-width: 767px) { .vf .cp-hero > .cp-cover { height: auto; } } /* 모바일은 자르지 않고 원본 비율 그대로 */
+
+/* 오프닝 자동 재생(main.js가 .is-auto를 붙임): 한 화면보다 조금 짧게 해서 아래 작업물 첫 줄이 살짝 보이게 */
+/* PC만: 모바일은 캡션 · 버튼 자리가 빠듯해 원래 높이 유지 */
+@media (min-width: 768px) { .intro.is-auto .hero { height: 88svh; min-height: 560px; } .intro.is-auto + #work { padding-top: 40px; } }
+.intro.is-auto .hero__mark { cursor: pointer; } /* 로고를 누르면 다시 재생 */
+/* 재생이 끝나면 로고가 심장박동처럼 두 번씩 은은하게 빛남 */
+.hero.is-done .hero__logo { animation: khun-beat 2.4s ease-in-out infinite; }
+@keyframes khun-beat {
+  0%, 40%, 100% { filter: drop-shadow(0 0 0 rgba(61, 255, 162, 0)); }
+  10% { filter: drop-shadow(0 0 22px rgba(61, 255, 162, .55)); }
+  20% { filter: drop-shadow(0 0 4px rgba(61, 255, 162, .15)); }
+  28% { filter: drop-shadow(0 0 14px rgba(61, 255, 162, .38)); }
+}
+[data-theme="light"] .hero.is-done .hero__logo { animation-name: khun-beat-light; }
+@keyframes khun-beat-light {
+  0%, 40%, 100% { filter: drop-shadow(0 0 0 rgba(10, 143, 85, 0)); }
+  10% { filter: drop-shadow(0 0 18px rgba(10, 143, 85, .45)); }
+  28% { filter: drop-shadow(0 0 10px rgba(10, 143, 85, .3)); }
+}
+@media (prefers-reduced-motion: reduce) { .hero.is-done .hero__logo { animation: none; } }
