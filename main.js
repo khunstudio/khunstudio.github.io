@@ -515,3 +515,30 @@ if (document.getElementById('intro')) {
 }
 
 export { INTRO, STAGE, paintFrame, buildLogoField, mountLogo, loadImage };
+
+// 작업물 카드 썸네일: 화면에 보이는 동안 data-frames의 이미지들이 천천히 확대되며 차례로 넘어감
+(() => {
+  const cards = document.querySelectorAll('.cf__img[data-frames]');
+  if (!cards.length || reduceMotion.matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const box = e.target;
+    if (!e.isIntersecting) { clearInterval(box._t); box._t = 0; return; }
+    if (!box._f) {
+      const first = box.querySelector('img');
+      box._f = [first];
+      for (const src of box.dataset.frames.split(' ')) {
+        const img = new Image(); img.decoding = 'async'; img.alt = ''; img.src = src;
+        box._f.at(-1).after(img); box._f.push(img);
+      }
+      box._f.forEach((img) => img.classList.add('cf__f'));
+      box._i = 0; first.classList.add('is-on');
+    }
+    if (box._t) return;
+    box._t = setInterval(() => {
+      box._f[box._i].classList.remove('is-on');
+      box._i = (box._i + 1) % box._f.length;
+      box._f[box._i].classList.add('is-on');
+    }, 2800);
+  }), { threshold: 0.35 });
+  cards.forEach((c) => io.observe(c));
+})();
