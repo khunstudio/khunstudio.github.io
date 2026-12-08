@@ -124,3 +124,52 @@
     e.classList.add('rv-i'); io.observe(e.parentElement);
   });
 })();
+
+// 전체 메뉴(상단 ≡ 버튼) + 케이스 페이지 아래 이전·다음 작업 카드. 썸네일로 골라 갈 수 있게
+(() => {
+  const BASE = (document.currentScript?.getAttribute('src') || '').replace(/vital\.js.*$/, '');
+  const CASES = [
+    ['airforce', 'CHART 01', '대한민국 공군'], ['wingspeaking', 'CHART 02', '윙스피킹'], ['relev', 'CHART 03', 'RE:LEV'],
+    ['reboot', 'CHART 04', 'RE:BOOT'], ['mogak', 'CHART 05', '모각'], ['studiokhun', 'CHART 06', 'KHUN studio'],
+  ];
+  const thumb = (k) => `${BASE}assets/cards/t-${k}.webp`;
+  const hud = document.querySelector('.hud');
+
+  if (hud) {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'menu-btn';
+    btn.setAttribute('aria-label', '전체 메뉴'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'site-menu');
+    btn.innerHTML = '<i></i><i></i><i></i>';
+    const menu = document.createElement('nav');
+    menu.id = 'site-menu'; menu.className = 'site-menu'; menu.hidden = true; menu.setAttribute('aria-label', '전체 메뉴');
+    menu.innerHTML = `<p class="site-menu__k">CASE FILES</p><div class="site-menu__cases">${CASES.map(([k, no, name]) =>
+      `<a href="${BASE}work/${k}.html"><img src="${thumb(k)}" alt="" loading="lazy"><span>${no}</span><b>${name}</b></a>`).join('')}</div>
+      <div class="site-menu__links"><a href="${BASE}index.html">Home</a><a href="${BASE}index.html#work">Case Files</a><a href="${BASE}index.html#skills">Vital Signs</a><a href="${BASE}work/skills.html">역량별 보기</a><a href="${BASE}index.html#about">Operator</a><a href="${BASE}index.html#contact">Contact</a></div>`;
+    const set = (open) => {
+      menu.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? '메뉴 닫기' : '전체 메뉴');
+      document.documentElement.classList.toggle('menu-open', open);
+      if (open) menu.querySelector('a').focus(); else btn.focus();
+    };
+    btn.addEventListener('click', () => set(menu.hidden));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) set(false); });
+    // 밝게 보기 버튼과 한 묶음으로 오른쪽 끝에
+    const end = document.createElement('div'); end.className = 'hud__end';
+    const theme = hud.querySelector('.theme-btn');
+    if (theme) end.append(theme);
+    end.append(btn); hud.append(end);
+    document.body.append(menu);
+  }
+
+  // 케이스 페이지: RE:LEV와 RE:BOOT는 서로를 이전·다음으로 걸지 않음
+  const key = (location.pathname.match(/\/work\/([a-z]+)\.html$/) || [])[1];
+  const i = CASES.findIndex(([k]) => k === key);
+  const nav = document.querySelector('.cp-next');
+  if (i < 0 || !nav) return;
+  const pair = { relev: 'reboot', reboot: 'relev' };
+  const step = (d) => { let j = i; do j = (j + d + CASES.length) % CASES.length; while (CASES[j][0] === pair[key]); return CASES[j]; };
+  const card = ([k, no, name], dir) => `<a class="cpn cpn--${dir}" href="${k}.html"><img src="${thumb(k)}" alt="" loading="lazy"><span><em>${dir === 'prev' ? '← PREV' : 'NEXT →'} · ${no}</em><b>${name}</b></span></a>`;
+  nav.classList.add('cp-next--cards');
+  nav.innerHTML = card(step(-1), 'prev') + `<a class="cpn-all" href="../index.html#work">ALL CASE FILES</a>` + card(step(1), 'next');
+})();
