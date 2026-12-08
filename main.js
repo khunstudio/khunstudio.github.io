@@ -416,12 +416,9 @@ function mountIntro(img) {
   }
 
   const ctx = canvas.getContext('2d');
-  // 스크롤 없이 시간으로 재생: 첫 방문에만 1~6단계를 DUR 동안 보여 주고, 다음부터는 완성된 화면
+  // 스크롤 없이 시간으로 재생: 들어올 때마다 1~6단계를 DUR 동안 보여 줌
   const DUR = 4600;
-  const SEEN = 'khun-intro-seen';
-  let start = -1, skip = false;
-  try { skip = localStorage.getItem(SEEN) === '1'; localStorage.setItem(SEEN, '1'); } catch {}
-  if (window.scrollY > 40) skip = true; // 아래에서 새로고침한 경우
+  let start = -1, skip = window.scrollY > 40; // 아래에서 새로고침한 경우엔 바로 완성 화면
   intro.classList.add('is-auto');
   const finish = () => { skip = true; };
   ['wheel', 'touchmove', 'keydown'].forEach((t) => window.addEventListener(t, finish, { passive: true, once: true }));
