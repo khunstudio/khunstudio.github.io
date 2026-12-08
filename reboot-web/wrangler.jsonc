@@ -4,8 +4,9 @@
   "name": "reboot",
   "compatibility_date": "2026-11-01",
   "main": "./worker/index.ts",
-  // 5일마다 03:17 UTC에 Supabase 깨우기 (매달 1·6·11·16·21·26·31일)
-  "triggers": { "crons": ["17 3 */5 * *"] },
+  // 매일 03:17 UTC(한국 12:17)에 Supabase 깨우기. 결과는 Workers 로그에 남는다
+  "triggers": { "crons": ["17 3 * * *"] },
+  "observability": { "enabled": true },
   "workers_dev": true,
   "routes": [
     { "pattern": "re-boot.kr", "custom_domain": true },
