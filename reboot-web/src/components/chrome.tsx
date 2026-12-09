@@ -113,6 +113,7 @@ export function Footer() {
           <li><Link className="hover:text-white" href="/select/">SELECT</Link></li>
           <li><Link className="hover:text-white" href="/about/">소개 · 운영 원칙</Link></li>
           <li><Link className="hover:text-white" href="/partnership/">협업 문의</Link></li>
+          <li><Link className="hover:text-white" href="/app/">앱으로 설치</Link></li>
           <li><a className="hover:text-white" href="/brand/">BRAND BOOK</a></li>
         </ul>
         <ul className="grid content-start gap-2.5 text-[14px] text-ink-mute">

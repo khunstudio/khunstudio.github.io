@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 
 const BASE = "https://re-boot.kr";
 // 공개 페이지만 담는다 (로그인 · 글쓰기 · 개인 기록 화면 제외)
-const PAGES = ["/", "/care/", "/skin/", "/ingredients/", "/check/", "/start/", "/routine/", "/goals/", "/crew/", "/select/", "/brand/", "/about/", "/partnership/", "/legal/privacy/", "/legal/terms/", "/legal/community/", "/legal/advertising/"];
+const PAGES = ["/", "/care/", "/skin/", "/ingredients/", "/check/", "/start/", "/routine/", "/goals/", "/crew/", "/select/", "/brand/", "/app/", "/about/", "/partnership/", "/legal/privacy/", "/legal/terms/", "/legal/community/", "/legal/advertising/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
