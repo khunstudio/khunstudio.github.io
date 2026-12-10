@@ -2037,3 +2037,28 @@ em { font-style: normal; }
 }
 .hud__end { display: flex; align-items: center; gap: 10px; }
 .ws-cons--img { max-width: 640px; border: 0; border-radius: 14px; }
+
+/* Wingspeaking T-01 — 아이덴티티 벤토 (로고 · 적용 · 구조 · 모션을 한 화면에) */
+.ws-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(2, clamp(130px, 12vw, 220px)) auto; gap: 10px; }
+.ws-b { position: relative; margin: 0; min-width: 0; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); display: grid; place-items: center; }
+.ws-b > img, .ws-b > video { display: block; border: 0 !important; }
+.ws-b figcaption { position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(0, 0, 0, .5); color: #fff; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .1em; backdrop-filter: blur(6px); pointer-events: none; }
+.ws-b--navy { grid-column: 1 / 6; grid-row: 1; background: #031465; }
+.ws-b--white { grid-column: 1 / 6; grid-row: 2; background: #fff; }
+.ws-b--navy img, .ws-b--white img { width: 54%; max-height: 58%; object-fit: contain; }
+.ws-b--profile { grid-column: 6 / 8; grid-row: 1; background: #1d3b66; }
+.ws-b--stacked { grid-column: 6 / 8; grid-row: 2; background: #fff; }
+.ws-b--profile img, .ws-b--grid img { width: 100%; height: 100%; object-fit: cover; }
+.ws-b--stacked img { width: 100%; height: 100%; object-fit: contain; padding: 6% 8% 30%; }
+.ws-b--grid { grid-column: 8 / 13; grid-row: 1 / 3; background: #000; }
+.ws-b--motion { grid-column: 1 / -1; grid-row: 3; aspect-ratio: 3 / 1; background: #0b2a8a; }
+.ws-b--motion video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ws-bento + .guide__label { margin-top: 28px !important; }
+@media (max-width: 767px) {
+  .ws-bento { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .ws-b { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .ws-b--navy, .ws-b--white { aspect-ratio: 2 / 1; }
+  .ws-b--profile, .ws-b--stacked { grid-column: auto !important; aspect-ratio: 1; }
+  .ws-b--grid { aspect-ratio: 481 / 353; }
+  .ws-b--motion { aspect-ratio: 1200 / 630; }
+}
