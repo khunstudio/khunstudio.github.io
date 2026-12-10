@@ -420,9 +420,7 @@ function mountIntro(img) {
   const DUR = 4600;
   let start = -1, skip = window.scrollY > 40; // 아래에서 새로고침한 경우엔 바로 완성 화면
   intro.classList.add('is-auto');
-  const finish = () => { skip = true; };
-  // 터치 · 클릭 · 살짝 굴림으로는 넘기지 않고, 실제로 화면을 내려 읽기 시작했을 때만 완성 화면으로
-  window.addEventListener('scroll', () => { if (window.scrollY > 160) finish(); }, { passive: true });
+  // 터치나 스크롤로 끊지 않고 끝까지 알아서 재생합니다(건너뛰기는 하단 버튼으로)
   // 로고를 누르면 처음부터 다시
   mark.addEventListener('click', () => { skip = false; start = -1; });
   let size = 0, lastP = -1, lastTick = -1, last = 0, visible = true, cleared = false, logText = '', stepNow = -1;
