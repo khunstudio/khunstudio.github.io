@@ -200,7 +200,7 @@ em { font-style: italic; }
   margin: 0;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(64px, 12vw, 208px);
+  font-size: clamp(54px, 9vw, 156px);
   line-height: .95;
   letter-spacing: -0.03em;
   text-shadow: 0 0 60px rgba(61, 255, 162, .18);
