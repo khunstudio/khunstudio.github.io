@@ -5,20 +5,8 @@ const tpl = await figma.getNodeByIdAsync('37:708');
 if (!tpl || tpl.type !== 'FRAME') throw new Error('템플릿 프레임(37:708)을 찾을 수 없어요');
 const F = { b:{family:'Noto Sans KR',style:'Bold'}, r:{family:'Noto Sans KR',style:'Regular'}, s:{family:'Noto Sans KR',style:'Medium'}, d:{family:'DotGothic16',style:'Regular'} };
 const fontList = [F.b, F.r, F.s, F.d];
-for (let fi = 0; fi < fontList.length; fi++) {
-  await figma.loadFontAsync(fontList[fi]);
-}
-const tplKids = tpl.children;
-for (let ti = 0; ti < tplKids.length; ti++) {
-  const c = tplKids[ti];
-  if (c.type === 'TEXT' && typeof c.fontName === 'object' && c.fontName.family) {
-    try {
-      await figma.loadFontAsync(c.fontName);
-    } catch (e) {
-      console.log('font skip');
-    }
-  }
-}
+tpl.children.forEach(function(c){ if (c.type === 'TEXT' && typeof c.fontName === 'object' && c.fontName.family) fontList.push(c.fontName); });
+const fontResults = await Promise.all(fontList.map(function(f){ return figma.loadFontAsync(f).then(function(){ return 1; }, function(){ return 0; }); }));
 function C(r,g,b){ return {r:r/255,g:g/255,b:b/255}; }
 const COL = { fg:C(244,242,236), body:C(216,220,211), muted:C(160,187,170), green:C(10,143,85), acc:C(0,186,105), line:C(40,58,46), panel:C(10,24,15), orange:C(255,90,31) };
 function T(parent, str, o){
@@ -162,13 +150,12 @@ const PH={radius:14,stroke:true};
 }
 
 // 이미지 불러오기
-for (let ji = 0; ji < jobs.length; ji++) {
-  const r = jobs[ji].r, file = jobs[ji].file;
-  try { const res = await fetch(BASE+file); if(!res.ok) throw new Error(res.status);
-    const img = figma.createImage(new Uint8Array(await res.arrayBuffer()));
-    r.fills=[{type:'IMAGE',scaleMode:'FILL',imageHash:img.hash}];
-  } catch(e){ fails.push(file); }
-}
+const imgResults = await Promise.all(jobs.map(function(job){
+  return fetch(BASE + job.file)
+    .then(function(res){ if (!res.ok) throw new Error('http ' + res.status); return res.arrayBuffer(); })
+    .then(function(buf){ const img = figma.createImage(new Uint8Array(buf)); job.r.fills = [{type:'IMAGE', scaleMode:'FILL', imageHash:img.hash}]; return 1; })
+    .catch(function(){ fails.push(job.file); return 0; });
+}));
 figma.viewport.scrollAndZoomIntoView(pages);
 figma.notify('RE:BOOT '+pages.length+'페이지 완료'+(fails.length?(' · 이미지 실패 '+fails.length+'개: '+fails.join(', ')):' · 이미지 전부 OK'), {timeout:10000});
 } catch (e) { figma.notify('오류: '+e.message, {error:true, timeout:15000}); console.error(e); } })();
