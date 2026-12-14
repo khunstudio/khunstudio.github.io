@@ -18,7 +18,7 @@
   .grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:24px; }
   .grid li { border:1px solid var(--line); }
   .grid video { display:block; width:100%; aspect-ratio:1; object-fit:cover; background:#000; }
-  .grid .wide video { aspect-ratio:16/9; }
+  .grid .wide video { object-fit:contain; }
   .meta { padding:14px 16px 16px; }
   .meta span { display:block; font:11px var(--mono); letter-spacing:.14em; color:var(--acc); }
   .meta b { display:block; font-size:16px; margin:2px 0 4px; }
