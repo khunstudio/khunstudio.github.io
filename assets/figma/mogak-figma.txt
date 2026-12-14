@@ -25,7 +25,7 @@ function IMG(fr, file, x,y,w,h, opt={}){
   const r=figma.createRectangle(); fr.appendChild(r); r.resize(w,h); r.x=x; r.y=y; r.name='img/'+file; r.fills=[{type:'SOLID',color:COL.panel}]; r.cornerRadius=(opt.radius===undefined?6:opt.radius);
   if (opt.stroke){ r.strokes=[{type:'SOLID',color:C(60,80,66)}]; r.strokeWeight=1; }
   if (opt.cap) T(fr,opt.cap,{font:F.d,size:10,color:COL.muted,x,y:y+h+10});
-  jobs.push({r,file}); return r;
+  jobs.push({r:r,file:file,mode:'FILL'}); return r;
 }
 // 세로로 쌓기: 영역(W×H)에 비율 그대로 맞춤
 function STACK(fr, items, x0=554, y0=121, W=958, H=709, gap=14){
@@ -45,7 +45,7 @@ function leftCol(fr, no, title, hl, paras){
 }
 const pageKids = Array.from(figma.currentPage.children);
 for (let pi = 0; pi < pageKids.length; pi++) {
-  if (/ — MOGAK v2 — /.test(pageKids[pi].name)) {
+  if (pageKids[pi].name.indexOf('MOGAK v2') >= 0) {
     pageKids[pi].remove();
   }
 }
@@ -66,7 +66,7 @@ const PH={radius:14,stroke:true};
 
 const IVORY = C(241,234,224);
 function panel(fr,x,y,w,h){ const p=figma.createRectangle(); fr.appendChild(p); p.resize(w,h); p.x=x; p.y=y; p.fills=[{type:'SOLID',color:IVORY}]; p.cornerRadius=8; p.name='ivory'; return p; }
-function LOGO(fr,file,x,y,w,h,pad,cap){ panel(fr,x,y,w,h); const r=IMG(fr,file,x+pad,y+pad,w-pad*2,h-pad*2,{radius:0}); r.fills=[]; jobs[jobs.length-1].fit=true; if(cap) T(fr,cap,{font:F.d,size:10,color:COL.muted,x:x,y:y+h+10}); return r; }
+function LOGO(fr,file,x,y,w,h,pad,cap){ panel(fr,x,y,w,h); const r=IMG(fr,file,x+pad,y+pad,w-pad*2,h-pad*2,{radius:0}); r.fills=[]; jobs[jobs.length-1].mode='FIT'; if(cap) T(fr,cap,{font:F.d,size:10,color:COL.muted,x:x,y:y+h+10}); return r; }
 
 // 36 Title
 { const fr=makePage('36 — MOGAK v2 — Title');
@@ -81,7 +81,7 @@ function LOGO(fr,file,x,y,w,h,pad,cap){ panel(fr,x,y,w,h); const r=IMG(fr,file,x
   const meta=[['CLIENT','모각 MOGAK'],['ROLE','Brand Identity · Package · Detail Page'],['CONTRIBUTION','로고 · BI 가이드 · 패키지 · 리플렛 · 상세페이지 기획 · 디자인 100%'],['TOOLS','Illustrator · Photoshop · InDesign · Figma']];
   let y=668; meta.forEach(function(m){ T(fr,m[0],{font:F.d,size:10,color:COL.muted,x:88,y:y+5}); const t=T(fr,m[1],{size:13,color:COL.body,x:296,y:y,w:441,lh:160}); y+=Math.max(30,t.height+9); });
   const boxes=[['01','문제','약과는 **제사상 · 명절 과자**라는 인상이 강해, 30년 연구가의 정성과 새로운 약과샌드가 선물로 읽히기 어려웠습니다.'],['02','판단','모양은 달라도 온기로 인도하는 **한국의 문**을 핵심 이미지로, ‘정성을 깨닫는 한 조각’을 브랜드 문장으로 세웠습니다.'],['03','실행','문살과 문고리에서 로고를 도출하고, 보자기 · 박스 · 리플렛 · 상세페이지를 **같은 문살 프레임**으로 엮었습니다.'],['04','결과','전통약과 4종과 약과샌드 8종이 **한 세트의 선물 경험**으로 읽히는 상세페이지와 패키지 체계를 완성했습니다.']];
-  boxes.forEach(function(d,i){ const x=i%2===0?925:1239, yy=i<2?121:289;
+  boxes.forEach(function(d,i){ const x=[925,1239][i%2], yy=[121,121,289,289][i];
     T(fr,d[0],{font:F.d,size:10,color:COL.acc,x:x,y:yy}); T(fr,d[1],{font:F.s,size:14,color:COL.body,x:x,y:yy+22}); T(fr,d[2],{size:12.5,color:COL.body,x:x,y:yy+50,w:250,lh:165}); });
   IMG(fr,'cover.jpg',925,464,587,366);
 }
@@ -101,7 +101,7 @@ function LOGO(fr,file,x,y,w,h,pad,cap){ panel(fr,x,y,w,h); const r=IMG(fr,file,x
 // 39 Leaflet
 { const fr=makePage('39 — MOGAK v2 — Leaflet');
   leftCol(fr,'T-02','Leaflet —\n장롱 접지',null,['안내문은 장롱처럼 양쪽 문을 여는 **대문 접지**로 만들었습니다. 닫혀 있을 때는 두 문에 반씩 나뉜 MOGAK 워드마크와 문살 엠블럼, **모 · 각 인장**이 가운데서 하나로 맞춰집니다.','문을 열면 브랜드 문장과 세트 구성, 보관법과 즐기는 법이 펼쳐집니다. 박스를 여는 경험을 안내문에서 **한 번 더 반복**했습니다. InDesign으로 조판했습니다.']);
-  function row(prefix,y,cap){ const h=310; let x=554; [['l',0.352],['c',0.702],['r',0.352]].forEach(function(p){ const w=Math.round(h*p[1]); IMG(fr,'lf-'+prefix+'-'+p[0]+'.jpg',x,y,w,h,{radius:2}); x+=w+4; }); T(fr,cap,{font:F.d,size:10,color:COL.muted,x:554,y:y+h+10}); }
+  const row = function(prefix,y,cap){ const h=310; let x=554; [['l',0.352],['c',0.702],['r',0.352]].forEach(function(p){ const w=Math.round(h*p[1]); IMG(fr,'lf-'+prefix+'-'+p[0]+'.jpg',x,y,w,h,{radius:2}); x+=w+4; }); T(fr,cap,{font:F.d,size:10,color:COL.muted,x:554,y:y+h+10}); };
   row('out',121,'CLOSED — 닫힌 장롱 문'); row('in',481,'OPEN — 펼친 안쪽');
   IMG(fr,'leaflet.jpg',1040,121,472,336,{radius:8,cap:'LEAFLET · 실물'});
   box(fr,1040,481,472,310);
@@ -111,9 +111,9 @@ function LOGO(fr,file,x,y,w,h,pad,cap){ panel(fr,x,y,w,h); const r=IMG(fr,file,x
 // 40 Detail overview
 { const fr=makePage('40 — MOGAK v2 — Detail Page');
   leftCol(fr,'T-03','Detail Page —\n사기로 마음먹는 순서',null,['상세페이지는 고객이 **사기로 마음먹는 순서**대로 설계했습니다. 브랜드의 태도를 먼저 보여 주고, 맛을 상상하게 한 다음, **재료와 시간과 사람**으로 믿음을 쌓고, 마지막에 구매 전 궁금한 점을 정리합니다.','맛이 열두 가지나 되는 제품이라 한눈에 비교되는 **맛 지도**를 따로 만들었습니다. 기획 100% · 디자인 100%.']);
-  for (let i=1;i<=6;i++){ IMG(fr,'full-'+i+'.jpg',554+(i-1)*161.2,121,152,618,{radius:4}); }
+  [1,2,3,4,5,6].forEach(function(i){ IMG(fr,'full-'+i+'.jpg',554+(i-1)*161.2,121,152,618,{radius:4}); });
   T(fr,'FULL PAGE · 약 13,000px를 6단으로 펼침',{font:F.d,size:10,color:COL.muted,x:554,y:752});
-  [['01','브랜드'],['02—04','제품 · 맛'],['05—07','신뢰'],['08','구매 안내']].forEach(function(d,i){ const x=554+i*242; T(fr,d[0],{font:F.d,size:10,color:COL.acc,x:x,y:784}); T(fr,d[1],{size:13,color:COL.body,x:x+(d[0].length>2?54:26),y:780}); });
+  [['01','브랜드',26],['02—04','제품 · 맛',54],['05—07','신뢰',54],['08','구매 안내',26]].forEach(function(d,i){ const x=554+i*242; T(fr,d[0],{font:F.d,size:10,color:COL.acc,x:x,y:784}); T(fr,d[1],{size:13,color:COL.body,x:x+d[2],y:780}); });
 }
 // 41 Detail flow
 { const fr=makePage('41 — MOGAK v2 — Detail Flow');
@@ -155,7 +155,7 @@ function LOGO(fr,file,x,y,w,h,pad,cap){ panel(fr,x,y,w,h); const r=IMG(fr,file,x
 const imgResults = await Promise.all(jobs.map(function(job){
   return fetch(BASE + job.file)
     .then(function(res){ if (!res.ok) throw new Error('http ' + res.status); return res.arrayBuffer(); })
-    .then(function(buf){ const img = figma.createImage(new Uint8Array(buf)); job.r.fills = [{type:'IMAGE', scaleMode: job.fit ? 'FIT' : 'FILL', imageHash:img.hash}]; return 1; })
+    .then(function(buf){ const img = figma.createImage(new Uint8Array(buf)); job.r.fills = [{type:'IMAGE', scaleMode: job.mode, imageHash:img.hash}]; return 1; })
     .catch(function(){ fails.push(job.file); return 0; });
 }));
 figma.viewport.scrollAndZoomIntoView(pages);
