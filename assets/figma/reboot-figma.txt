@@ -1,0 +1,174 @@
+// RE:BOOT 포트폴리오 12페이지 — Figma > Plugins > Scripter 에 붙여넣고 ▶ Run
+(async () => { try {
+const BASE = 'https://khunstudio.github.io/assets/figma/reboot/';
+const tpl = await figma.getNodeByIdAsync('37:708');
+if (!tpl || tpl.type !== 'FRAME') throw new Error('템플릿 프레임(37:708)을 찾을 수 없어요');
+const F = { b:{family:'Noto Sans KR',style:'Bold'}, r:{family:'Noto Sans KR',style:'Regular'}, s:{family:'Noto Sans KR',style:'Medium'}, d:{family:'DotGothic16',style:'Regular'} };
+const fontList = [F.b, F.r, F.s, F.d];
+for (let fi = 0; fi < fontList.length; fi++) {
+  await figma.loadFontAsync(fontList[fi]);
+}
+const tplKids = tpl.children;
+for (let ti = 0; ti < tplKids.length; ti++) {
+  const c = tplKids[ti];
+  if (c.type === 'TEXT' && typeof c.fontName === 'object' && c.fontName.family) {
+    try {
+      await figma.loadFontAsync(c.fontName);
+    } catch (e) {
+      console.log('font skip');
+    }
+  }
+}
+function C(r,g,b){ return {r:r/255,g:g/255,b:b/255}; }
+const COL = { fg:C(244,242,236), body:C(216,220,211), muted:C(160,187,170), green:C(10,143,85), acc:C(0,186,105), line:C(40,58,46), panel:C(10,24,15), orange:C(255,90,31) };
+function T(parent, str, o){
+  const t = figma.createText(); parent.appendChild(t);
+  t.fontName = o.font||F.r; t.characters = str.replace(/\*\*/g,''); t.fontSize = o.size||14;
+  t.fills=[{type:'SOLID',color:o.color||COL.fg}];
+  if (o.lh) t.lineHeight={unit:'PERCENT',value:o.lh};
+  if (o.w){ t.textAutoResize='HEIGHT'; t.resize(o.w, t.height); }
+  let i=0, pos=0; for (const p of str.split('**')){ if (i%2===1 && p.length){ t.setRangeFontName(pos,pos+p.length,F.b); t.setRangeFills(pos,pos+p.length,[{type:'SOLID',color:COL.fg}]);} pos+=p.length; i++; }
+  if (o.x!=null){ t.x=o.x; t.y=o.y; }
+  return t;
+}
+function VCOL(parent){ const f=figma.createFrame(); parent.appendChild(f); f.name='text'; f.layoutMode='VERTICAL'; f.primaryAxisSizingMode='AUTO'; f.counterAxisSizingMode='AUTO'; f.itemSpacing=0; f.fills=[]; f.clipsContent=false; return f; }
+const jobs = [], fails = [];
+function IMG(fr, file, x,y,w,h, opt={}){
+  const r=figma.createRectangle(); fr.appendChild(r); r.resize(w,h); r.x=x; r.y=y; r.name='img/'+file; r.fills=[{type:'SOLID',color:COL.panel}]; r.cornerRadius=(opt.radius===undefined?6:opt.radius);
+  if (opt.stroke){ r.strokes=[{type:'SOLID',color:C(60,80,66)}]; r.strokeWeight=1; }
+  if (opt.cap) T(fr,opt.cap,{font:F.d,size:10,color:COL.muted,x,y:y+h+10});
+  jobs.push({r,file}); return r;
+}
+// 세로로 쌓기: 영역(W×H)에 비율 그대로 맞춤
+function STACK(fr, items, x0=554, y0=121, W=958, H=709, gap=14){
+  const inv = items.reduce(function(s,it){ return s+1/it[1]; },0);
+  const w = Math.min(W, (H - gap*(items.length-1))/inv);
+  let y=y0; for (const it of items){ const file=it[0], ratio=it[1], cap=it[2]; const h=w/ratio; IMG(fr,file,x0,y,w,h,{radius:8}); if(cap) T(fr,cap,{font:F.d,size:10,color:COL.muted,x:x0+w+16,y}); y+=h+gap; }
+}
+function box(fr,x,y,w,h){ const b=figma.createRectangle(); fr.appendChild(b); b.resize(w,h); b.x=x; b.y=y; b.fills=[]; b.strokes=[{type:'SOLID',color:COL.line}]; b.cornerRadius=6; b.name='box'; return b; }
+function leftCol(fr, no, title, hl, paras){
+  const col = VCOL(fr); col.x=88; col.y=82; col.fills=[];
+  const sp=function(h){const s=figma.createFrame(); col.appendChild(s); s.resize(10,h); s.fills=[]; s.name='gap';};
+  T(col,no,{font:F.d,size:11,color:COL.green});
+  sp(6); T(col,title,{font:F.b,size:28,color:COL.fg,lh:122,w:384});
+  if (hl){ sp(12); T(col,hl,{font:F.s,size:15,color:COL.acc,w:384,lh:150}); }
+  for (const p of paras){ sp(16); T(col,p,{size:14,color:COL.body,w:384,lh:175}); }
+  return col;
+}
+const pageKids = Array.from(figma.currentPage.children);
+for (let pi = 0; pi < pageKids.length; pi++) {
+  if (/^\d+ — RE:BOOT — /.test(pageKids[pi].name)) {
+    pageKids[pi].remove();
+  }
+}
+const START=24, Y=17000, pages=[]; let page=START;
+function makePage(name){
+  const fr = tpl.clone(); figma.currentPage.appendChild(fr);
+  fr.name=name; fr.x=9741+(page-START)*1800; fr.y=Y;
+  const keep=new Set(['bg-grid','● CHART 01 — WINGSPEAKING','KHUN studio // RVB','CHART 01 · WINGSPEAKING','05']);
+  for (const c of [...fr.children]) if(!keep.has(c.name)) c.remove();
+  for (const c of fr.children){ if(c.type!=='TEXT') continue;
+    if(c.name==='● CHART 01 — WINGSPEAKING'){ c.characters='● CHART 04 — RE:BOOT'; c.name=c.characters; c.x=1512-c.width; }
+    else if(c.name==='CHART 01 · WINGSPEAKING'){ c.characters='CHART 04 · RE:BOOT'; c.name=c.characters; }
+    else if(c.name==='05'){ c.characters=String(page); c.name=String(page); c.x=1512-c.width; } }
+  pages.push(fr); page++; return fr;
+}
+const PH={radius:14,stroke:true};
+
+// 24 Title
+{ const fr=makePage('24 — RE:BOOT — Title');
+  const col=VCOL(fr); col.x=88; col.y=82; col.fills=[];
+  const sp=function(h){const s=figma.createFrame(); col.appendChild(s); s.resize(10,h); s.fills=[]; s.name='gap';};
+  T(col,'CHART 04 — SERVICE APP',{font:F.d,size:11,color:COL.green}); sp(10);
+  T(col,'RE:BOOT',{font:F.b,size:44,color:COL.fg}); sp(4);
+  T(col,"Yesterday : Next — Men's Self-care Service App",{size:18,color:COL.acc}); sp(28);
+  T(col,'남성 자기관리의 **정보 격차와 실천의 어려움**을 해소하기 위해 기획한 라이프스타일 플랫폼. 군 복무 중 동기와 후임들에게 피부 · 면도 · 그루밍을 자주 질문받은 경험에서 시작해, **브랜드북부터 30초 체크 · 루틴 · 기록까지** 만들었습니다.',{size:14,color:COL.body,w:600,lh:175}); sp(16);
+  T(col,'바꾸라고 말하기보다 **오늘 할 순서**를 주고, 남은 날 대신 **쌓인 날**을 세는 관리. 입대 준비 · 복무 중 · 전역 후 · 일반 자기관리 네 시기를 하나의 흐름으로 잇습니다.',{size:14,color:COL.body,w:600,lh:175});
+  const ln=figma.createRectangle(); fr.appendChild(ln); ln.resize(649,1); ln.x=88; ln.y=643; ln.fills=[{type:'SOLID',color:COL.line}]; ln.name='line';
+  const meta=[['PERIOD','2026'],['ROLE','Planning · Brand · UX · Web · Contents'],['CONTRIBUTION','서비스 기획 · 브랜드북 · UX · 웹 구현 · 관리 콘텐츠 100%'],['SITE','re-boot.kr']];
+  let y=668; for (const m of meta){ const k=m[0], v=m[1]; T(fr,k,{font:F.d,size:10,color:COL.muted,x:88,y:y+5}); const t=T(fr,v,{size:13,color:COL.body,x:296,y,w:441,lh:160}); y+=Math.max(30,t.height+9); }
+  const boxes=[['01','문제','관리 경험이 없는 20대 남성은 무엇부터 할지 몰랐고, 정보는 **외모 평가나 과장된 광고**로 시작했습니다. 생활이 바뀔 때마다 습관도 끊겼습니다.'],['02','판단','어제의 나를 부정하지 않고 다음의 나를 **‘켜는’ 관리**. 오늘 할 순서를 주고, 남은 날 대신 **쌓인 날**을 세게 하자고 정했습니다.'],['03','실행','콜론 하나에 이야기를 담은 브랜드북 **YESTERDAY : NEXT**, 30초 체크 → 오늘의 루틴 → D+ 기록 흐름과 CARE 가이드를 설계 · 구현했습니다.'],['04','결과','**re-boot.kr 공개**. 입대 준비 · 복무 중 · 전역 후 · 일반 자기관리 네 시기를 하나의 흐름으로 잇습니다.']];
+  boxes.forEach(function(d,i){ const n=d[0], h=d[1], b=d[2]; const x=i%2===0?925:1239, yy=i<2?121:289;
+    T(fr,n,{font:F.d,size:10,color:COL.acc,x,y:yy}); T(fr,h,{font:F.s,size:14,color:COL.body,x,y:yy+22}); T(fr,b,{size:12.5,color:COL.body,x,y:yy+50,w:250,lh:165}); });
+  IMG(fr,'kv.jpg',925,464,587,366);
+}
+// 25 Why
+{ const fr=makePage('25 — RE:BOOT — Why');
+  leftCol(fr,'[ 01 ] WHY','타고난 건 그대로 두고,\n오늘의 나를 다시 켜요',null,['군 복무 중, 관리가 낯선 20대 동기와 후임들에게 피부 · 면도 · 그루밍을 자주 질문받았습니다. 입대 전에는 무엇을 준비할지, 복무 중에는 무엇이 맞는지 몰랐고, **전역하면 쌓아 온 습관이 끊기기 쉬웠습니다.**','그런데 남성 관리 정보는 **‘잘생겨지기’ 같은 외모 평가나 과장된 광고**로 시작하는 경우가 많았습니다. 그래서 바꾸라고 말하기보다 오늘 할 순서를 알려 주는 서비스를 기획했습니다.']);
+  const pos=[['BEAUTY PLATFORM','제품 탐색 · 구매',false],['MILITARY PLATFORM','복무 기간의 편의',false],['RE:BOOT','입대 전 → 전역 이후,\n자기관리의 연속성',true]];
+  pos.forEach(function(d,i){ const k=d[0], v=d[1], on=d[2]; const x=554+i*323, b=box(fr,x,121,311,180); if(on) b.strokes=[{type:'SOLID',color:COL.acc}];
+    T(fr,k,{font:F.d,size:11,color:on?COL.acc:COL.muted,x:x+24,y:145}); T(fr,v,{font:F.b,size:20,color:on?COL.fg:COL.body,x:x+24,y:190,w:263,lh:140}); });
+  const ds=[['D-01','기본값이 되는 관리','선크림 · 보습 · 성분을 따지는 건 성별이 아니라 **태도의 문제**로 봅니다.'],['D-02','불안 대신 기준','외모를 서열화하거나 불안을 자극하지 않고, **성분과 근거 수준, 사용 순서**로 말합니다.'],['D-03','네 시기, 하나의 흐름','입대 준비 · 복무 중 · 전역 후 · 일반 자기관리. 어느 시기든 **같은 RE:BOOT**로 이어집니다.']];
+  ds.forEach(function(d,i){ const n=d[0], h=d[1], b=d[2]; const x=554+i*323; const ln=figma.createRectangle(); fr.appendChild(ln); ln.resize(311,1); ln.x=x; ln.y=345; ln.fills=[{type:'SOLID',color:COL.line}];
+    T(fr,n,{font:F.d,size:10,color:COL.acc,x,y:365}); T(fr,h,{font:F.s,size:15,color:COL.fg,x,y:387}); T(fr,b,{size:13,color:COL.body,x,y:420,w:300,lh:165}); });
+  T(fr,'기존 뷰티 플랫폼이 제품 탐색과 구매에, 군생활 플랫폼이 복무 기간의 편의에 집중한다면, RE:BOOT는 **입대 전부터 전역 이후까지 이어지는 자기관리의 연속성**에 주목합니다. 피부를 중심으로 개인화된 루틴, 성분 기반 탐색, 목표 관리, 경험 공유를 하나의 서비스로 연결합니다.',{size:14,color:COL.body,x:554,y:560,w:940,lh:175});
+  T(fr,'남은 날이 아니라, 쌓인 날을 셉니다.',{font:F.b,size:26,color:COL.fg,x:554,y:760});
+}
+// 26 S-01
+{ const fr=makePage('26 — RE:BOOT — Check · Routine · Record');
+  leftCol(fr,'S-01','30초 체크 →\n오늘의 루틴 → D+ 기록',null,['질문 7개로 지금의 시기 · 관심 영역 · 쓸 수 있는 시간을 확인하고, 세안 · 보습 · 자외선 차단처럼 **오늘 할 일만 순서대로** 줍니다. 야외활동 · 면도 · 수면 부족 같은 **오늘 컨디션**을 켜면 그날 루틴이 맞춰집니다.','기록은 남은 날이 아니라 **쌓인 날**을 셉니다. 시작한 날이 D+1이고, D+7 적응 · D+30 습관 · D+100 리부트 완료로 이어집니다. **Goals**에 전역일 같은 날짜를 정하면 남은 기간에 맞춰 지금 할 것을 추천합니다.','로그인 없이 쓰고 기록은 내 브라우저에 저장되며, 원하면 계정에 백업합니다.']);
+  [['routine.jpg','ROUTINE · 오늘의 루틴'],['my.jpg','MY · D+ 기록'],['goals.jpg','GOALS · 시즌 목표']].forEach(function(d,i){ const f=d[0], c=d[1]; IMG(fr,f,554+i*327,121,303,656,Object.assign({},PH,{radius:18,cap:c})); });
+}
+// 27 S-02
+{ const fr=makePage('27 — RE:BOOT — Service Flow');
+  leftCol(fr,'S-02 · S-04','네 시기,\n하나의 흐름',null,['입대 준비 · 복무 중 · 전역 후 · 일반 자기관리 중 어디서 시작해도 같은 흐름으로 이어집니다. **Today**에서 시작해 **Check**로 지금의 시기를 고르고, **Care**에서 피부 · 운동 · 스타일 · 생활 가이드를, **Ingredients**에서 성분 사전을 봅니다.','**Select**는 PX와 일상의 제품을 성분 기준으로 고르고, **Crew**는 경험을 물려주는 커뮤니티입니다. 모바일을 중심으로 설계 · 개발해 **태블릿과 PC(re-boot.kr)**에서도 같은 구조로 이어집니다.']);
+  [['flow.jpg','CHECK'],['home.jpg','TODAY'],['care.jpg','CARE'],['ingredients.jpg','INGREDIENTS'],['select.jpg','SELECT'],['crew.jpg','CREW']].forEach(function(d,i){ const f=d[0], c=d[1]; IMG(fr,f,554+i*161.6,121,150,325,Object.assign({},PH,{cap:c})); });
+  IMG(fr,'devices.jpg',554,500,587,330,{radius:8});
+  box(fr,1153,500,359,330);
+  T(fr,'FOUR STAGES',{font:F.d,size:10,color:COL.acc,x:1177,y:524});
+  [['입대 준비','무엇을 챙길지'],['복무 중','지금 맞는 관리'],['전역 후','습관 이어 가기'],['일반 자기관리','언제든 다시 켜기']].forEach(function(d,i){ const k=d[0], v=d[1]; const y=562+i*62; T(fr,'0'+(i+1),{font:F.d,size:10,color:COL.muted,x:1177,y:y+4}); T(fr,k,{font:F.s,size:15,color:COL.fg,x:1213,y}); T(fr,v,{size:12.5,color:COL.muted,x:1213,y:y+24}); });
+}
+// 28 S-03
+{ const fr=makePage('28 — RE:BOOT — Detail');
+  leftCol(fr,'S-03','성분은 근거로,\n고르는 건 내 피부로',null,['성분 상세는 **난이도와 근거 수준**을 먼저 보여 주고, 무엇인지 · 피부에서 어떻게 작용하는지 · 어떤 피부 타입과 고민에 맞는지 · 주의할 점 순서로 씁니다.','**피부 타입 셀프 체크**는 진단이 아니라 고르는 기준으로 이어지고, **‘이 성분, 지금 사도 될까?’**는 성분명이나 초성으로 찾으면 내 피부 타입과 지금 루틴을 기준으로 맞는지, 겹치지 않는지 먼저 알려 줍니다.']);
+  [['detail.jpg','DETAIL · 성분 상세'],['skin.jpg','SKIN TYPE · 셀프 체크'],['buy.jpg','BUY CHECK · 사도 될까']].forEach(function(d,i){ const f=d[0], c=d[1]; IMG(fr,f,554+i*327,121,303,656,Object.assign({},PH,{radius:18,cap:c})); });
+}
+// 29 Principles
+{ const fr=makePage('29 — RE:BOOT — Principles');
+  leftCol(fr,'[ 03 ] PRINCIPLES','믿을 수 있는 서비스는\n하지 않는 것부터',null,['관리 정보는 쉽게 진단이나 광고로 넘어갑니다. 그래서 서비스를 열기 전에 **운영 원칙**을 먼저 정했습니다. 가이드마다 작성일과 검수 상태를 표시하고, 의학 정보가 필요한 부분은 **피부과 상담**으로 연결합니다.']);
+  [['about.jpg','ABOUT · 운영 원칙'],['partnership.jpg','PARTNERSHIP · 협업 기준'],['advertising.jpg','AD POLICY · 광고 표시'],['community.jpg','COMMUNITY · 운영원칙']].forEach(function(d,i){ const f=d[0], c=d[1]; IMG(fr,f,554+i*243.5,121,227.5,492,Object.assign({},PH,{cap:c})); });
+  [['진단 · 처방을 하지 않아요','치료 효과 예측, ‘치료 · 완치’ 같은 말을 쓰지 않습니다.'],['불안을 팔지 않아요','외모를 서열화하거나 불안을 자극하지 않습니다.'],['없는 숫자를 쓰지 않아요','이용자 수 · 제휴 · 성과는 실제로 생긴 뒤에만.'],['군 정보를 묻지 않아요','소속 · 위치 · 일정을 수집하지 않는 독립 프로젝트.']].forEach(function(d,i){ const h=d[0], b=d[1]; const x=554+i*243.5; const ln=figma.createRectangle(); fr.appendChild(ln); ln.resize(227.5,1); ln.x=x; ln.y=672; ln.fills=[{type:'SOLID',color:COL.line}];
+    T(fr,'NO',{font:F.d,size:10,color:COL.orange,x,y:688}); T(fr,h,{font:F.s,size:14,color:COL.fg,x,y:708,w:227}); T(fr,b,{size:12.5,color:COL.muted,x,y:738,w:220,lh:160}); });
+}
+// 30 Brand — YESTERDAY : NEXT
+{ const fr=makePage('30 — RE:BOOT — Brand · Yesterday : Next');
+  leftCol(fr,'B-01 · B-02','YESTERDAY : NEXT','두 사각형은 두 사람, 둘 다 나',['RE:BOOT의 콜론은 두 개의 사각형입니다. **흰 사각형은 지금까지 쌓아 온 어제의 나, 오렌지 사각형은 되고 싶은 다음의 나.** 흩어진 두 큐브가 평면이 되고, 쌓였다가, 정면을 보는 순간 콜론이 완성되며 다음의 색이 어제로 번집니다.','흰 사각형은 지워지거나 교체되지 않고 다음의 색으로 물들 뿐이라, 브랜드의 기본 동사를 ‘바꾸다’가 아니라 **‘켜다’**로 정했습니다.']);
+  STACK(fr,[['b-01.jpg',2016/983],['b-02.jpg',2016/577]]);
+}
+// 31 Brand — BLOCK / Pixel→Voxel
+{ const fr=makePage('31 — RE:BOOT — Brand · Block');
+  leftCol(fr,'B-03 · B-04','BLOCK —\nThe Unit of Action','하나의 행동이 루틴을 만들고, 루틴이 일상을 구성한다.',['콜론을 이루는 정사각형은 자기관리의 가장 작은 행동 단위, **BLOCK**입니다. 세안하기, 보습제 바르기, 자외선 차단제 챙기기 — 자기관리는 이런 작은 행동이 쌓여서 됩니다.','평면의 정사각형이 정육면체로 확장되는 **Pixel → Voxel → System**은 계획이 실천으로, 생각이 행동으로 전환되는 순간을 상징합니다.']);
+  STACK(fr,[['b-03.jpg',2016/509],['b-04.jpg',2016/596]]);
+}
+// 32 Brand — Color / Wordmark
+{ const fr=makePage('32 — RE:BOOT — Brand · Color is a State');
+  leftCol(fr,'B-05 · B-07','Color is a State',null,['컬러는 **행동의 상태**를 나타냅니다. 흰색은 이미 있는 나, 모든 행동이 시작되는 바탕이고, **오렌지는 그 위에 더하는 행동** — 전원 표시등이나 엔진 점화 같은 IGNITION입니다.','블록은 형태를 바꾸지 않고 색만 켜집니다. 루틴을 마치면 두 사각형이 모두 오렌지로 켜집니다. 워드마크는 계기판 각인 같은 **Chakra Petch**에 사각형 콜론을 얹었습니다.']);
+  STACK(fr,[['b-05.jpg',2016/790],['b-07.jpg',2016/558]]);
+}
+// 33 Brand — Mark & States
+{ const fr=makePage('33 — RE:BOOT — Brand · Mark & States');
+  leftCol(fr,'B-06','The Mark & States',null,['콜론은 문장부호 대신 정사각형 두 개로 그리고, 모든 치수를 **사각형 한 변(m)**에서 정했습니다. 간격 0.7m, 오렌지(다음)가 위 · 어제가 아래, 16px 아래에서는 둘 다 오렌지로 단순화합니다.','공식 로고는 언제나 완성 상태(BOOTED)이고, UI에서는 같은 콜론이 **YESTERDAY · IN PROGRESS · BOOTED** 세 상태를 말합니다. 상태는 색만이 아니라 글자와 개수로도 함께 표시합니다.']);
+  STACK(fr,[['b-06.jpg',2016/1222]]);
+}
+// 34 Brand — Color & Type / Voice
+{ const fr=makePage('34 — RE:BOOT — Brand · Type & Voice');
+  leftCol(fr,'B-08 · B-09','Color, Type\n& Voice','‘옆자리 선임처럼, 기준을 말해요.’',['화면의 90%는 잉크와 흰색, 오렌지는 다음의 나 · 행동 · 완료에만 **3% 이하**로 씁니다. 영문은 각진 **Chakra Petch**, 한글은 단단하지만 차갑지 않은 **IBM Plex Sans KR**.','해요체로 짧게, 겁주지 않고, 없는 숫자는 쓰지 않습니다. 체크박스 · D-day 막대 · 진행 표시까지 **같은 콜론의 은유**를 씁니다.']);
+  STACK(fr,[['b-08.jpg',2016/892],['b-09.jpg',2016/983]]);
+}
+// 35 KV
+{ const fr=makePage('35 — RE:BOOT — Build Yourself');
+  leftCol(fr,'B-10','Build Yourself —\nKey Visual',null,['BLOCK이 **점등되고, 연결되고, 쌓이는 장면**으로 이미지 시스템을 세웠습니다. 소재는 무광 세라믹 · 반투명 아크릴 · 브러시드 메탈 · 오렌지 발광체로, 게임이나 사이버펑크 · 밀리터리처럼 보이지 않게 절제합니다.','IGNITION · BUILD · SYSTEM · CONNECT · SELF — 다섯 장면이 온보딩부터 루틴, 커뮤니티, 나 자신까지 서비스의 흐름과 겹칩니다.']);
+  STACK(fr,[['b-10.jpg',2016/1120]]);
+}
+
+// 이미지 불러오기
+for (let ji = 0; ji < jobs.length; ji++) {
+  const r = jobs[ji].r, file = jobs[ji].file;
+  try { const res = await fetch(BASE+file); if(!res.ok) throw new Error(res.status);
+    const img = figma.createImage(new Uint8Array(await res.arrayBuffer()));
+    r.fills=[{type:'IMAGE',scaleMode:'FILL',imageHash:img.hash}];
+  } catch(e){ fails.push(file); }
+}
+figma.viewport.scrollAndZoomIntoView(pages);
+figma.notify('RE:BOOT '+pages.length+'페이지 완료'+(fails.length?(' · 이미지 실패 '+fails.length+'개: '+fails.join(', ')):' · 이미지 전부 OK'), {timeout:10000});
+} catch (e) { figma.notify('오류: '+e.message, {error:true, timeout:15000}); console.error(e); } })();
