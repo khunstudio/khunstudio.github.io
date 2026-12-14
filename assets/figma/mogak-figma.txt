@@ -1,0 +1,163 @@
+// MOGAK 포트폴리오 10페이지 — Figma > Plugins > Scripter 에 붙여넣고 ▶ Run
+(async () => { try {
+const BASE = 'https://khunstudio.github.io/assets/figma/mogak/';
+const tpl = await figma.getNodeByIdAsync('37:708');
+if (!tpl || tpl.type !== 'FRAME') throw new Error('템플릿 프레임(37:708)을 찾을 수 없어요');
+const F = { b:{family:'Noto Sans KR',style:'Bold'}, r:{family:'Noto Sans KR',style:'Regular'}, s:{family:'Noto Sans KR',style:'Medium'}, d:{family:'DotGothic16',style:'Regular'} };
+const fontList = [F.b, F.r, F.s, F.d];
+tpl.children.forEach(function(c){ if (c.type === 'TEXT' && typeof c.fontName === 'object' && c.fontName.family) fontList.push(c.fontName); });
+const fontResults = await Promise.all(fontList.map(function(f){ return figma.loadFontAsync(f).then(function(){ return 1; }, function(){ return 0; }); }));
+function C(r,g,b){ return {r:r/255,g:g/255,b:b/255}; }
+const COL = { fg:C(244,242,236), body:C(216,220,211), muted:C(160,187,170), green:C(10,143,85), acc:C(0,186,105), line:C(40,58,46), panel:C(10,24,15), orange:C(255,90,31) };
+function T(parent, str, o){
+  const t = figma.createText(); parent.appendChild(t);
+  t.fontName = o.font||F.r; t.characters = str.replace(/\*\*/g,''); t.fontSize = o.size||14;
+  t.fills=[{type:'SOLID',color:o.color||COL.fg}];
+  if (o.lh) t.lineHeight={unit:'PERCENT',value:o.lh};
+  if (o.w){ t.textAutoResize='HEIGHT'; t.resize(o.w, t.height); }
+  let i=0, pos=0; for (const p of str.split('**')){ if (i%2===1 && p.length){ t.setRangeFontName(pos,pos+p.length,F.b); t.setRangeFills(pos,pos+p.length,[{type:'SOLID',color:COL.fg}]);} pos+=p.length; i++; }
+  if (o.x!=null){ t.x=o.x; t.y=o.y; }
+  return t;
+}
+function VCOL(parent){ const f=figma.createFrame(); parent.appendChild(f); f.name='text'; f.layoutMode='VERTICAL'; f.primaryAxisSizingMode='AUTO'; f.counterAxisSizingMode='AUTO'; f.itemSpacing=0; f.fills=[]; f.clipsContent=false; return f; }
+const jobs = [], fails = [];
+function IMG(fr, file, x,y,w,h, opt={}){
+  const r=figma.createRectangle(); fr.appendChild(r); r.resize(w,h); r.x=x; r.y=y; r.name='img/'+file; r.fills=[{type:'SOLID',color:COL.panel}]; r.cornerRadius=(opt.radius===undefined?6:opt.radius);
+  if (opt.stroke){ r.strokes=[{type:'SOLID',color:C(60,80,66)}]; r.strokeWeight=1; }
+  if (opt.cap) T(fr,opt.cap,{font:F.d,size:10,color:COL.muted,x,y:y+h+10});
+  jobs.push({r,file}); return r;
+}
+// 세로로 쌓기: 영역(W×H)에 비율 그대로 맞춤
+function STACK(fr, items, x0=554, y0=121, W=958, H=709, gap=14){
+  const inv = items.reduce(function(s,it){ return s+1/it[1]; },0);
+  const w = Math.min(W, (H - gap*(items.length-1))/inv);
+  let y=y0; for (const it of items){ const file=it[0], ratio=it[1], cap=it[2]; const h=w/ratio; IMG(fr,file,x0,y,w,h,{radius:8}); if(cap) T(fr,cap,{font:F.d,size:10,color:COL.muted,x:x0+w+16,y}); y+=h+gap; }
+}
+function box(fr,x,y,w,h){ const b=figma.createRectangle(); fr.appendChild(b); b.resize(w,h); b.x=x; b.y=y; b.fills=[]; b.strokes=[{type:'SOLID',color:COL.line}]; b.cornerRadius=6; b.name='box'; return b; }
+function leftCol(fr, no, title, hl, paras){
+  const col = VCOL(fr); col.x=88; col.y=82; col.fills=[];
+  const sp=function(h){const s=figma.createFrame(); col.appendChild(s); s.resize(10,h); s.fills=[]; s.name='gap';};
+  T(col,no,{font:F.d,size:11,color:COL.green});
+  sp(6); T(col,title,{font:F.b,size:28,color:COL.fg,lh:122,w:384});
+  if (hl){ sp(12); T(col,hl,{font:F.s,size:15,color:COL.acc,w:384,lh:150}); }
+  for (const p of paras){ sp(16); T(col,p,{size:14,color:COL.body,w:384,lh:175}); }
+  return col;
+}
+const pageKids = Array.from(figma.currentPage.children);
+for (let pi = 0; pi < pageKids.length; pi++) {
+  if (/ — MOGAK v2 — /.test(pageKids[pi].name)) {
+    pageKids[pi].remove();
+  }
+}
+const START=36, Y=18200, pages=[]; let page=START;
+function makePage(name){
+  const fr = tpl.clone(); figma.currentPage.appendChild(fr);
+  fr.name=name; fr.x=9741+(page-START)*1800; fr.y=Y;
+  const keep=new Set(['bg-grid','● CHART 01 — WINGSPEAKING','KHUN studio // RVB','CHART 01 · WINGSPEAKING','05']);
+  for (const c of [...fr.children]) if(!keep.has(c.name)) c.remove();
+  for (const c of fr.children){ if(c.type!=='TEXT') continue;
+    if(c.name==='● CHART 01 — WINGSPEAKING'){ c.characters='● CHART 05 — MOGAK'; c.name=c.characters; c.x=1512-c.width; }
+    else if(c.name==='CHART 01 · WINGSPEAKING'){ c.characters='CHART 05 · MOGAK'; c.name=c.characters; }
+    else if(c.name==='05'){ c.characters=String(page); c.name=String(page); c.x=1512-c.width; } }
+  pages.push(fr); page++; return fr;
+}
+const PH={radius:14,stroke:true};
+
+
+const IVORY = C(241,234,224);
+function panel(fr,x,y,w,h){ const p=figma.createRectangle(); fr.appendChild(p); p.resize(w,h); p.x=x; p.y=y; p.fills=[{type:'SOLID',color:IVORY}]; p.cornerRadius=8; p.name='ivory'; return p; }
+function LOGO(fr,file,x,y,w,h,pad,cap){ panel(fr,x,y,w,h); const r=IMG(fr,file,x+pad,y+pad,w-pad*2,h-pad*2,{radius:0}); r.fills=[]; jobs[jobs.length-1].fit=true; if(cap) T(fr,cap,{font:F.d,size:10,color:COL.muted,x:x,y:y+h+10}); return r; }
+
+// 36 Title
+{ const fr=makePage('36 — MOGAK v2 — Title');
+  const col=VCOL(fr); col.x=88; col.y=82;
+  const sp=function(h){const s=figma.createFrame(); col.appendChild(s); s.resize(10,h); s.fills=[]; s.name='gap';};
+  T(col,'CHART 05 — MAIN',{font:F.d,size:11,color:COL.green}); sp(10);
+  T(col,'모각 MOGAK',{font:F.b,size:44,color:COL.fg}); sp(4);
+  T(col,'Devotion, in a Piece',{size:18,color:COL.acc}); sp(28);
+  T(col,'30년 한국음식 연구가의 손에서 나온 **프리미엄 수제 개성약과 브랜드**. 네이밍 이후의 로고와 아이덴티티, 패키지, 리플렛, 상세페이지까지 **하나의 결**로 만들었습니다.',{size:14,color:COL.body,w:600,lh:175}); sp(16);
+  T(col,'제사상의 과자가 아니라 **건네고 싶은 선물**로 보이도록, 전통의 선은 살리고 색과 여백은 현대적으로 정리했습니다.',{size:14,color:COL.body,w:600,lh:175});
+  const ln=figma.createRectangle(); fr.appendChild(ln); ln.resize(649,1); ln.x=88; ln.y=643; ln.fills=[{type:'SOLID',color:COL.line}]; ln.name='line';
+  const meta=[['CLIENT','모각 MOGAK'],['ROLE','Brand Identity · Package · Detail Page'],['CONTRIBUTION','로고 · BI 가이드 · 패키지 · 리플렛 · 상세페이지 기획 · 디자인 100%'],['TOOLS','Illustrator · Photoshop · InDesign · Figma']];
+  let y=668; meta.forEach(function(m){ T(fr,m[0],{font:F.d,size:10,color:COL.muted,x:88,y:y+5}); const t=T(fr,m[1],{size:13,color:COL.body,x:296,y:y,w:441,lh:160}); y+=Math.max(30,t.height+9); });
+  const boxes=[['01','문제','약과는 **제사상 · 명절 과자**라는 인상이 강해, 30년 연구가의 정성과 새로운 약과샌드가 선물로 읽히기 어려웠습니다.'],['02','판단','모양은 달라도 온기로 인도하는 **한국의 문**을 핵심 이미지로, ‘정성을 깨닫는 한 조각’을 브랜드 문장으로 세웠습니다.'],['03','실행','문살과 문고리에서 로고를 도출하고, 보자기 · 박스 · 리플렛 · 상세페이지를 **같은 문살 프레임**으로 엮었습니다.'],['04','결과','전통약과 4종과 약과샌드 8종이 **한 세트의 선물 경험**으로 읽히는 상세페이지와 패키지 체계를 완성했습니다.']];
+  boxes.forEach(function(d,i){ const x=i%2===0?925:1239, yy=i<2?121:289;
+    T(fr,d[0],{font:F.d,size:10,color:COL.acc,x:x,y:yy}); T(fr,d[1],{font:F.s,size:14,color:COL.body,x:x,y:yy+22}); T(fr,d[2],{size:12.5,color:COL.body,x:x,y:yy+50,w:250,lh:165}); });
+  IMG(fr,'cover.jpg',925,464,587,366);
+}
+// 37 Direction
+{ const fr=makePage('37 — MOGAK v2 — Direction');
+  leftCol(fr,'[ 01 ] RE:VIBE','모양은 달라도,\n온기로 인도하는 문처럼','정성을 깨닫는 한 조각',['각각의 모양은 달라도 온기로 인도하는 한국의 문처럼, **전통과 현대를 이어** 모각의 따뜻한 정성을 전합니다.','브랜드 문장 ‘정성을 깨닫는 한 조각’을 로고와 패키지, 상세페이지에 **같은 결로** 옮겼습니다. 제사상의 과자가 아니라 건네고 싶은 선물로 보이도록 색과 여백을 정리했습니다.']);
+  IMG(fr,'tradition.jpg',554,121,535,709,{radius:8});
+  [['D-01','약식동원 藥食同源','음식과 약이 같은 뿌리에서 나온다는 뜻. 음식이 약이 될 수 있다는 철학이 약과의 ‘약’에 담겨 있습니다.'],['D-02','100시간의 정성','전통 방식을 고수해 **기름을 빼는 데에만 100시간**이 걸립니다.'],['D-03','좋은 재료','국내산 쌀로 만든 조청, 매일 저민 생강과 계피로 만드는 **즙청**.']].forEach(function(d,i){
+    const y=121+i*236; const ln=figma.createRectangle(); fr.appendChild(ln); ln.resize(399,1); ln.x=1113; ln.y=y; ln.fills=[{type:'SOLID',color:COL.line}];
+    T(fr,d[0],{font:F.d,size:10,color:COL.acc,x:1113,y:y+18}); T(fr,d[1],{font:F.b,size:20,color:COL.fg,x:1113,y:y+42}); T(fr,d[2],{size:13,color:COL.body,x:1113,y:y+80,w:390,lh:170}); });
+}
+// 38 Package
+{ const fr=makePage('38 — MOGAK v2 — Package');
+  leftCol(fr,'T-01','Package\n& Gift Wrap',null,['**노방 보자기와 박스 패키지**로 건네는 순간을 설계했습니다. 박스는 꽃살 창 모양 라벨과 **문살 프레임**으로 열기 전부터 문을 여는 경험을 만들고, 안쪽 뚜껑에는 즐기는 법과 보관 안내를 담았습니다.','보자기 택에는 인장을 두고, 함께 들어가는 안내 리플렛까지 **같은 프레임** 안에 정리했습니다.']);
+  [['box-1.jpg','BOX · 문살 프레임'],['box-6.jpg','BOX · 안쪽 뚜껑 안내'],['gift-wrap.jpg','GIFT WRAP · 노방 보자기'],['box-3.jpg','BOX · 구성']].forEach(function(d,i){ IMG(fr,d[0],554+(i%2)*485,121+Math.floor(i/2)*372,473,340,{radius:8,cap:d[1]}); });
+}
+// 39 Leaflet
+{ const fr=makePage('39 — MOGAK v2 — Leaflet');
+  leftCol(fr,'T-02','Leaflet —\n장롱 접지',null,['안내문은 장롱처럼 양쪽 문을 여는 **대문 접지**로 만들었습니다. 닫혀 있을 때는 두 문에 반씩 나뉜 MOGAK 워드마크와 문살 엠블럼, **모 · 각 인장**이 가운데서 하나로 맞춰집니다.','문을 열면 브랜드 문장과 세트 구성, 보관법과 즐기는 법이 펼쳐집니다. 박스를 여는 경험을 안내문에서 **한 번 더 반복**했습니다. InDesign으로 조판했습니다.']);
+  function row(prefix,y,cap){ const h=310; let x=554; [['l',0.352],['c',0.702],['r',0.352]].forEach(function(p){ const w=Math.round(h*p[1]); IMG(fr,'lf-'+prefix+'-'+p[0]+'.jpg',x,y,w,h,{radius:2}); x+=w+4; }); T(fr,cap,{font:F.d,size:10,color:COL.muted,x:554,y:y+h+10}); }
+  row('out',121,'CLOSED — 닫힌 장롱 문'); row('in',481,'OPEN — 펼친 안쪽');
+  IMG(fr,'leaflet.jpg',1040,121,472,336,{radius:8,cap:'LEAFLET · 실물'});
+  box(fr,1040,481,472,310);
+  T(fr,'FOLD',{font:F.d,size:10,color:COL.acc,x:1064,y:505});
+  T(fr,'닫힌 문 → 가운데서 맞춰지는 인장 → 문을 열면 펼쳐지는 브랜드 문장 · 구성 · 보관법 · 즐기는 법.',{size:13,color:COL.body,x:1064,y:535,w:424,lh:170});
+}
+// 40 Detail overview
+{ const fr=makePage('40 — MOGAK v2 — Detail Page');
+  leftCol(fr,'T-03','Detail Page —\n사기로 마음먹는 순서',null,['상세페이지는 고객이 **사기로 마음먹는 순서**대로 설계했습니다. 브랜드의 태도를 먼저 보여 주고, 맛을 상상하게 한 다음, **재료와 시간과 사람**으로 믿음을 쌓고, 마지막에 구매 전 궁금한 점을 정리합니다.','맛이 열두 가지나 되는 제품이라 한눈에 비교되는 **맛 지도**를 따로 만들었습니다. 기획 100% · 디자인 100%.']);
+  for (let i=1;i<=6;i++){ IMG(fr,'full-'+i+'.jpg',554+(i-1)*161.2,121,152,618,{radius:4}); }
+  T(fr,'FULL PAGE · 약 13,000px를 6단으로 펼침',{font:F.d,size:10,color:COL.muted,x:554,y:752});
+  [['01','브랜드'],['02—04','제품 · 맛'],['05—07','신뢰'],['08','구매 안내']].forEach(function(d,i){ const x=554+i*242; T(fr,d[0],{font:F.d,size:10,color:COL.acc,x:x,y:784}); T(fr,d[1],{size:13,color:COL.body,x:x+(d[0].length>2?54:26),y:780}); });
+}
+// 41 Detail flow
+{ const fr=makePage('41 — MOGAK v2 — Detail Flow');
+  leftCol(fr,'T-03 · FLOW','브랜드 → 맛 →\n신뢰 → 구매',null,['여덟 장면은 각각 하나의 역할만 합니다. **문살 문과 로고**로 태도를 보여 주고, 결 따라 베어지는 단면으로 식감을 떠올리게 하고, 열두 가지 맛을 한 탑으로 쌓아 고르는 즐거움을 전합니다.','약식동원 · **100시간** · 30년 연구가의 손으로 믿음을 쌓고, 마지막 장에서 보관 · 배송 · 교환 · 단체 구매를 아이콘으로 정리해 **구매 직전의 질문**에 미리 답합니다.']);
+  [['01','OPENING'],['02','FIRST BITE'],['03','12 FLAVORS'],['04','FLAVOR MAP'],['05','藥食同源'],['06','100 HOURS'],['07','FROM HER HANDS'],['08','NOTICE']].forEach(function(d,i){
+    const x=554+(i%4)*243.5, y=121+Math.floor(i/4)*352; IMG(fr,'step-'+(i+1)+'.jpg',x,y,230,290,{radius:6,cap:d[0]+' · '+d[1]}); });
+}
+// 42 Key cuts & lines
+{ const fr=makePage('42 — MOGAK v2 — Key Cuts & Lines');
+  leftCol(fr,'T-03 · KEY CUTS','한 장면,\n세 갈래의 상품',null,['키 컷은 전통 방식 · 수제 · 열두 가지 맛 · 약식동원을 **한 장면에 하나씩** 맡겼습니다.','같은 문살 프레임 · 브라운 톤 위에서 **제품별 상세페이지 3종**(샘플러 · 전통약과 · 약과샌드)을 이어 만들었습니다. 각각 **구성 → 고르는 법 → 맛 소개** 순서로 정리해, 어느 상품 페이지에 들어와도 같은 흐름으로 고를 수 있게 했습니다.']);
+  [['handcrafted','HANDCRAFTED'],['tradition','TRADITION'],['flavors','12 FLAVORS'],['yaksik','藥食同源']].forEach(function(d,i){ IMG(fr,'key-'+d[0]+'.jpg',554+i*243.5,121,230,300,{radius:6,cap:'KEY CUT · '+d[1]}); });
+  [['sampler','샘플러 · 4 전통약과 + 2 샌드'],['traditional','전통약과 · 모둠 6입 / 한 맛 6입'],['sand','약과샌드 · 8가지 맛']].forEach(function(d,i){ IMG(fr,'line-'+d[0]+'.jpg',554+i*323.5,470,311,330,{radius:6,cap:d[1]}); });
+}
+// 43 Logo & BI
+{ const fr=makePage('43 — MOGAK v2 — Logo & BI');
+  leftCol(fr,'T-04','Logo &\nBrand Identity',null,['워드마크의 O 위에 **문고리**를 달아 문을 여는 순간을 그렸고, 한글 ‘모각’은 **문살처럼 곧은 획**으로 짜서 네모난 인장 안에 담았습니다.','인장과 문살 프레임, 문고리 엠블럼은 박스 · 스티커 · 택 · 상세페이지에 **같은 규칙**으로 쓰입니다.']);
+  LOGO(fr,'wordmark.png',554,121,958,170,40,'PRIMARY LOGO');
+  [['seal.png','SEAL · 대표 인장'],['door.png','DOOR EMBLEM · 문살 + 문고리'],['frame-corner.png','LATTICE FRAME · 박스 · 안내지'],['frame-double.png','DOUBLE FRAME · 택 · 각인']].forEach(function(d,i){ LOGO(fr,d[0],554+i*243.5,327,230,230,34,d[1]); });
+  [['PRIMARY','#40210D',64,33,13],['WOOD','#8A5A3B',138,90,59],['ACCENT','#C9A46A',201,164,106],['FABRIC','#DCC3B0',220,195,176],['BASE','#F1EAE0',241,234,224],['PRODUCT','#D9762B',217,118,43]].forEach(function(c,i){
+    const x=554+i*161.6; const sw=figma.createRectangle(); fr.appendChild(sw); sw.resize(150,120); sw.x=x; sw.y=612; sw.cornerRadius=6; sw.fills=[{type:'SOLID',color:C(c[2],c[3],c[4])}]; sw.name='swatch '+c[0];
+    T(fr,c[0],{font:F.d,size:10,color:COL.acc,x:x,y:744}); T(fr,c[1],{font:F.s,size:13,color:COL.fg,x:x,y:762}); T(fr,'RGB '+c[2]+' '+c[3]+' '+c[4],{size:11,color:COL.muted,x:x,y:784}); });
+}
+// 44 Logo in use
+{ const fr=makePage('44 — MOGAK v2 — Logo in Use');
+  leftCol(fr,'T-05','Logo in Use',null,['로고가 선물을 받는 **모든 순간에 같은 얼굴**로 보이도록 했습니다.','박스 뚜껑에는 **금박 워드마크**, 보자기 택에는 **음각 문살 엠블럼**, 하나씩 꺼내 먹는 **개별 포장**에도 워드마크를 올려, 포장을 풀수록 브랜드를 한 번 더 만나게 됩니다.']);
+  IMG(fr,'use-foil.jpg',554,121,320,480,{radius:8,cap:'GOLD FOIL · 박스 뚜껑'});
+  IMG(fr,'use-sleeve.jpg',886,121,320,480,{radius:8,cap:'SLEEVE · 꽃살 창 라벨'});
+  IMG(fr,'use-tag.jpg',1206,121,306,204,{radius:8,cap:'HANG TAG · 음각 문살'});
+  IMG(fr,'use-pouch.jpg',1206,365,306,204,{radius:8,cap:'POUCH · 개별 포장'});
+}
+// 45 Photo direction
+{ const fr=makePage('45 — MOGAK v2 — Photo Direction');
+  leftCol(fr,'T-06','Photo Direction',null,['브랜딩 스토리에 맞는 제품 사진이 나오도록 **촬영 콘셉트와 컷 구성**(단독 컷 · 세트 컷 · 홈카페 장면)을 기획했습니다.','Photography · 업체 측 촬영 담당자']);
+  IMG(fr,'photo-homecafe.jpg',554,121,472,709,{radius:8});
+  IMG(fr,'photo-sand.jpg',1038,121,474,316,{radius:8,cap:'SET CUT · 약과샌드'});
+  IMG(fr,'photo-yakgwa.jpg',1038,481,474,316,{radius:8,cap:'SINGLE CUT · 전통약과'});
+}
+
+const imgResults = await Promise.all(jobs.map(function(job){
+  return fetch(BASE + job.file)
+    .then(function(res){ if (!res.ok) throw new Error('http ' + res.status); return res.arrayBuffer(); })
+    .then(function(buf){ const img = figma.createImage(new Uint8Array(buf)); job.r.fills = [{type:'IMAGE', scaleMode: job.fit ? 'FIT' : 'FILL', imageHash:img.hash}]; return 1; })
+    .catch(function(){ fails.push(job.file); return 0; });
+}));
+figma.viewport.scrollAndZoomIntoView(pages);
+figma.notify('MOGAK '+pages.length+'페이지 완료'+(fails.length?(' · 이미지 실패 '+fails.length+'개: '+fails.join(', ')):' · 이미지 전부 OK'), {timeout:10000});
+} catch (e) { figma.notify('오류: '+e.message, {error:true, timeout:15000}); console.error(e); } })();
