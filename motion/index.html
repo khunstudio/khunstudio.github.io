@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KHUN studio — Motion Kit</title>
+<style>
+  :root { --bg:#020A06; --fg:#F4F2EC; --muted:#A0BBAA; --acc:#3DFFA2; --line:#1E2E24; --mono:"JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.7 "Pretendard", "Noto Sans KR", system-ui, sans-serif; }
+  main { max-width:1200px; margin:0 auto; padding:56px 16px 96px; }
+  .eyebrow { font:12px var(--mono); letter-spacing:.2em; color:var(--acc); margin:0 0 12px; }
+  h1 { font-size:clamp(28px,4vw,44px); line-height:1.2; margin:0 0 12px; }
+  .lead { color:var(--muted); max-width:640px; margin:0 0 40px; }
+  .reel { border:1px solid var(--line); margin:0 0 48px; }
+  .reel video { display:block; width:100%; height:auto; background:#000; }
+  .grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:24px; }
+  .grid li { border:1px solid var(--line); }
+  .grid video { display:block; width:100%; aspect-ratio:1; object-fit:cover; background:#000; }
+  .grid .wide video { aspect-ratio:16/9; }
+  .meta { padding:14px 16px 16px; }
+  .meta span { display:block; font:11px var(--mono); letter-spacing:.14em; color:var(--acc); }
+  .meta b { display:block; font-size:16px; margin:2px 0 4px; }
+  .meta p { margin:0 0 12px; font-size:13px; color:var(--muted); }
+  .dl { display:flex; flex-wrap:wrap; gap:8px; }
+  .dl a, .reel-dl a { font:12px var(--mono); color:var(--fg); text-decoration:none; border:1px solid var(--line); padding:6px 10px; }
+  .dl a:hover, .reel-dl a:hover { border-color:var(--acc); color:var(--acc); }
+  .reel-dl { display:flex; gap:8px; padding:14px 16px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .reel-dl span { font:12px var(--mono); color:var(--muted); }
+  .note { margin-top:48px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:20px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">KHUN STUDIO // RVB — MOTION KIT</p>
+  <h1>Brand Symbol Motion</h1>
+  <p class="lead">웹에서 실시간으로 그려지는 KHUN studio 심볼 모션을 영상 파일로 옮긴 것입니다. MP4는 편집 · 발표 · SNS용, GIF는 피그마 · 문서용, PNG는 정지 컷입니다.</p>
+
+  <figure class="reel" style="margin:0 0 48px">
+    <video src="../assets/studiokhun/motion/khun-motion-reel.mp4" poster="../assets/studiokhun/motion/core.png" controls playsinline preload="metadata"></video>
+    <div class="reel-dl"><span>FULL REEL · 1920×1080 · 30fps</span><a href="../assets/studiokhun/motion/khun-motion-reel.mp4" download>MP4 다운로드</a></div>
+  </figure>
+
+  <ul class="grid" id="grid"></ul>
+  <p class="note">모든 모션은 같은 코드를 프레임 단위로 렌더링해 끊김 없이 만들었습니다. 반복(loop) 길이에 맞춰 잘라 두어 이어 붙여도 자연스럽게 이어집니다(코어 · 심볼 3D 제외).</p>
+</main>
+<script>
+  const items = [
+    ['core', '01 — FLATLINE · CORE', '코어', '멈춘 0의 상태에서 깨어나는 심볼', '1920×1080 · 12s', 1],
+    ['eyes', '02 — EYES OPEN', '두 눈', '두 고리가 풀려 두 개의 눈으로', '1080×1080 · 11s loop'],
+    ['revibe', '03 — RE:VIBE', '진동', '여러 겹으로 요동치는 윤곽', '1080×1080 · 10s'],
+    ['full', '04 — REVIVED', '소생', '코어와 진동이 함께 도는 완성형', '1080×1080 · 12s'],
+    ['chrome', '05 — CHROME MARK', '크롬 로고', '빛이 흐르는 크롬 심볼', '1080×1080 · 10s'],
+    ['cons', '06 — CONSTRUCTION', '구조', '타원 낙서 → 외곽선 → 심볼', '1920×1064 · 16s loop', 1],
+    ['wheel', '07 — SIGHT', '시선', '궤도를 따라 도는 두 눈', '1080×1080 · 8.8s loop'],
+    ['vib', '08 — VIBRATION', '진동선', '바이탈 선이 심볼을 그리고 떨림', '1080×1080 · 9.2s loop'],
+    ['khun', '09 — KHUN', '쿤', '손글씨 → 필획 → 심볼', '1080×1080 · 15s loop'],
+  ];
+  const A = '../assets/studiokhun/motion/';
+  document.getElementById('grid').innerHTML = items.map(([n, no, t, d, spec, wide]) => `
+    <li class="${wide ? 'wide' : ''}"><video src="${A}${n}.mp4" poster="${A}${n}.png" muted loop playsinline autoplay preload="metadata"></video>
+    <div class="meta"><span>${no}</span><b>${t}</b><p>${d} · ${spec}</p>
+    <div class="dl"><a href="${A}${n}.mp4" download>MP4</a><a href="${A}${n}.gif" download>GIF</a><a href="${A}${n}.png" download>PNG</a></div></div></li>`).join('');
+</script>
+</body>
+</html>
