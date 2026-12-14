@@ -2098,3 +2098,16 @@ em { font-style: normal; }
   .why-map span { grid-row: auto; padding: 0 0 var(--s-2); }
 }
 @media (min-width: 1200px) { .chart .why-blk > .cp-cols { grid-template-columns: var(--grid-asymmetric); gap: var(--grid-gap) var(--s-8); } }
+
+/* Hero hierarchy v2 — 로고 가독성 · 이름 중복 제거 */
+.hud__id { gap: 12px; }
+.hud__wm { height: 30px; }
+.hud__id .hud__studio { display: none; padding-left: 12px; border-left: 1px solid var(--line); font-size: var(--fs-label); letter-spacing: .18em; color: var(--muted); }
+@media (min-width: 768px) { .hud__id .hud__studio { display: inline-block; } }
+@media (max-width: 767px) { .hud__wm { height: 24px; } }
+.hero__corner--tc { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .32em; text-transform: uppercase; color: var(--acc); }
+.hero__def { font-size: var(--fs-small); margin-bottom: 14px; }
+.hero__def b { font-weight: 400; color: var(--fg); }
+.hero__role { margin-top: 36px; font-size: var(--fs-h3); letter-spacing: -0.01em; }
+.hero__role b { font-weight: 600; color: var(--fg); }
+.hero__pos { margin-top: 10px; font-size: var(--fs-body); }
