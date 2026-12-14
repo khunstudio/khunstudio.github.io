@@ -1845,8 +1845,6 @@ em { font-style: normal; }
 /* 히어로: 이름은 상단 가운데 고정, 하단에 모션 건너뛰기 */
 .hero__corner--tc { top: 84px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: var(--sans); font-size: var(--fs-caption); letter-spacing: 0; color: var(--muted); }
 .hero__corner--tc b { font-weight: 500; color: var(--fg); margin-right: .35em; }
-.hero__skip { position: absolute; left: 50%; bottom: 68px; transform: translateX(-50%); z-index: 3; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--sans); font-size: var(--fs-caption); color: var(--muted); text-decoration: none; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(12px); opacity: calc(1 - var(--reveal) * 3); pointer-events: auto; transition: color .2s, border-color .2s; }
-.hero__skip:hover, .hero__skip:focus-visible { color: var(--acc); border-color: var(--acc); }
 @media (max-width: 767px) {
   .hero__corner--tl { display: none; }
   .hero__corner--tc { left: 16px; transform: none; }
@@ -1877,7 +1875,7 @@ em { font-style: normal; }
 }
 .film__meta { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 767px) { .film__meta { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 767px) { .hero__log { bottom: 178px; } .hero__skip { bottom: 124px; white-space: nowrap; padding: 7px 12px; } }
+@media (max-width: 767px) { .hero__log { bottom: 178px; } }
 
 /* 태블릿(768–1199): 배치는 PC와 같고, 4칸 이상 목록만 줄을 꽉 채워 나눕니다.
    4개 → 2+2 · 5개 → 3+2 · 6개 → 3+3 · 7개 → 4+3 (마지막 줄에 하나만 남는 일 없음) */
