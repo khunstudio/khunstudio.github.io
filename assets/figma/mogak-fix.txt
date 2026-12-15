@@ -1,0 +1,40 @@
+// MOGAK 이미지 다시 채우기 — 회색으로 비어 있는 'img/…' 칸만 찾아서 사진을 넣습니다
+(async () => { try {
+const BASE = 'https://khunstudio.github.io/assets/figma/mogak/';
+const targets = [];
+figma.currentPage.children.forEach(function(fr){
+  if (fr.name.indexOf('MOGAK v2') < 0 || fr.type !== 'FRAME') return;
+  fr.findAll(function(n){ return n.name.indexOf('img/') === 0; }).forEach(function(n){
+    const f = n.fills;
+    const empty = !Array.isArray(f) || f.length === 0 || f[0].type !== 'IMAGE';
+    if (empty) targets.push(n);
+  });
+});
+if (targets.length === 0) { figma.notify('비어 있는 이미지 칸이 없어요. 화면을 확대하면 사진이 보일 거예요.', {timeout:8000}); return; }
+figma.notify('이미지 ' + targets.length + '개 채우는 중…', {timeout:4000});
+const fails = [];
+let done = 0;
+function loadOne(node, tries){
+  const file = node.name.slice(4);
+  return fetch(BASE + file + '?r=' + tries)
+    .then(function(res){ if (!res.ok) throw new Error('http ' + res.status); return res.arrayBuffer(); })
+    .then(function(buf){
+      const img = figma.createImage(new Uint8Array(buf));
+      const isLogo = file.indexOf('.png') > 0;
+      node.fills = [{type:'IMAGE', scaleMode: isLogo ? 'FIT' : 'FILL', imageHash: img.hash}];
+      done = done + 1;
+      return 1;
+    })
+    .catch(function(){
+      if (tries < 3) return loadOne(node, tries + 1);
+      fails.push(file); return 0;
+    });
+}
+function batch(i){
+  if (i >= targets.length) return Promise.resolve(1);
+  const group = targets.slice(i, i + 4);
+  return Promise.all(group.map(function(n){ return loadOne(n, 1); })).then(function(){ return batch(i + 4); });
+}
+const ok = await batch(0);
+figma.notify('MOGAK 이미지 ' + done + '개 채움' + (fails.length ? (' · 실패 ' + fails.length + '개: ' + fails.join(', ')) : ' · 전부 OK'), {timeout:12000});
+} catch (e) { figma.notify('오류: ' + e.message, {error:true, timeout:15000}); console.error(e); } })();

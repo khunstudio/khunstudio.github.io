@@ -152,12 +152,17 @@ function LOGO(fr,file,x,y,w,h,pad,cap){ panel(fr,x,y,w,h); const r=IMG(fr,file,x
   IMG(fr,'photo-yakgwa.jpg',1038,481,474,316,{radius:8,cap:'SINGLE CUT · 전통약과'});
 }
 
-const imgResults = await Promise.all(jobs.map(function(job){
-  return fetch(BASE + job.file)
+function loadJob(job, tries){
+  return fetch(BASE + job.file + '?r=' + tries)
     .then(function(res){ if (!res.ok) throw new Error('http ' + res.status); return res.arrayBuffer(); })
     .then(function(buf){ const img = figma.createImage(new Uint8Array(buf)); job.r.fills = [{type:'IMAGE', scaleMode: job.mode, imageHash:img.hash}]; return 1; })
-    .catch(function(){ fails.push(job.file); return 0; });
-}));
+    .catch(function(){ if (tries < 3) return loadJob(job, tries + 1); fails.push(job.file); return 0; });
+}
+function batchJobs(i){
+  if (i >= jobs.length) return Promise.resolve(1);
+  return Promise.all(jobs.slice(i, i + 4).map(function(j){ return loadJob(j, 1); })).then(function(){ return batchJobs(i + 4); });
+}
+const imgResults = await batchJobs(0);
 figma.viewport.scrollAndZoomIntoView(pages);
 figma.notify('MOGAK '+pages.length+'페이지 완료'+(fails.length?(' · 이미지 실패 '+fails.length+'개: '+fails.join(', ')):' · 이미지 전부 OK'), {timeout:10000});
 } catch (e) { figma.notify('오류: '+e.message, {error:true, timeout:15000}); console.error(e); } })();
