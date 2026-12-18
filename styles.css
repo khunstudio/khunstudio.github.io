@@ -454,7 +454,7 @@ em { font-style: italic; }
 .kv__poster img { display: block; width: 100%; height: auto; box-shadow: 0 24px 50px rgba(0, 0, 0, .5); }
 .kv__label { margin: 0 0 12px; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .14em; color: var(--acc); }
 .kv .lf-feature { margin-top: 0; }
-.kv .lf-list { grid-template-columns: repeat(7, 1fr); gap: 24px 12px; margin-top: 28px; }
+.kv .lf-list { grid-template-columns: repeat(8, 1fr); gap: 24px 12px; margin-top: 28px; }
 .kv .lf-item h4 { font-size: var(--fs-label); }
 .kv__label--banners { margin-top: 48px !important; }
 .kv__banners { display: grid; gap: 10px; }
@@ -1890,9 +1890,6 @@ em { font-style: normal; }
   }
 }
 @media (min-width: 768px) and (max-width: 1199px) {
-  .lf-list:has(> .lf-list__featured):has(> :nth-child(8):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
-  .lf-list:has(> .lf-list__featured):has(> :nth-child(8):last-child) > * { grid-column: span 3 !important; }
-  .lf-list:has(> .lf-list__featured):has(> :nth-child(8):last-child) > :nth-child(n+6) { grid-column: span 4 !important; }
 }
 
 /* 윙스피킹 캐러셀: 인스타그램처럼 이미지 위에 화살표 · 장수 · 점 */
