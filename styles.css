@@ -2118,7 +2118,13 @@ em { font-style: normal; }
 .hud__nav a[data-ko]:focus-visible::after { transform: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .hud__nav a[data-ko] > span, .hud__nav a[data-ko]::after { transition: none; } }
 
-/* ── 히어로 차트 라벨: 병원 차트처럼 영문 옆에 한글을 흐리게 병기 ── */
-.hero__corner.readout { grid-template-columns: auto 1fr; column-gap: 12px; }
-.hero__corner.readout div { display: contents; }
-.hero__corner.readout dt .ko { margin-left: .6em; letter-spacing: 0; opacity: .55; }
+/* ── 히어로 차트 라벨: 마우스를 올리면 상단 메뉴처럼 한글로 바뀝니다 (STATUS 값은 인트로 스크립트가 바꾸므로 제외) ── */
+.hero__corner.readout [data-ko] { display: grid; overflow: hidden; justify-items: start; }
+.hero__corner.readout [data-ko] > span,
+.hero__corner.readout [data-ko]::after { grid-area: 1 / 1; transition: transform .45s cubic-bezier(.7, 0, .2, 1), opacity .45s; }
+.hero__corner.readout [data-ko]::after { content: attr(data-ko); content: attr(data-ko) / ""; letter-spacing: .02em; transform: translateY(105%); opacity: 0; }
+.hero__corner.readout:hover [data-ko] > span { transform: translateY(-105%); opacity: 0; }
+.hero__corner.readout:hover [data-ko]::after { transform: none; opacity: 1; }
+.hero__corner.readout div:nth-child(2) [data-ko] > span,
+.hero__corner.readout div:nth-child(2) [data-ko]::after { transition-delay: .06s; }
+@media (prefers-reduced-motion: reduce) { .hero__corner.readout [data-ko] > span, .hero__corner.readout [data-ko]::after { transition: none; } }
