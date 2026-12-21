@@ -1,0 +1,51 @@
+// 공군 Key Visual — 하늘색 팔레트 (그리드 폭 588px) — Figma > Plugins > Scripter 에 붙여넣고 ▶ Run
+// 만들어진 프레임을 그리드 바로 위로 드래그해서 폭을 그리드에 맞추세요. 색 HEX는 스크린샷 추정값이니 스포이드로 바꿔주세요.
+(async () => { try {
+const F = { b:{family:'Noto Sans KR',style:'Bold'}, m:{family:'Noto Sans KR',style:'Medium'}, r:{family:'Noto Sans KR',style:'Regular'} };
+await Promise.all([F.b, F.m, F.r].map(function(f){ return figma.loadFontAsync(f); }));
+function C(h){ return {r:parseInt(h.slice(1,3),16)/255, g:parseInt(h.slice(3,5),16)/255, b:parseInt(h.slice(5,7),16)/255}; }
+function CA(h){ const c=C(h); return {r:c.r, g:c.g, b:c.b, a:1}; }
+
+// 그리드 열 순서대로 (왼쪽 → 오른쪽)
+const SKIES=[
+  {name:'CLEAR',  ko:'한낮',  hex:'#7FB2E8'},
+  {name:'AQUA',   ko:'오전',  hex:'#6FB3D6'},
+  {name:'SUNSET', ko:'노을',  hex:'#E98A8A'},
+  {name:'NIGHT',  ko:'밤',    hex:'#1E4E9C'},
+  {name:'DAWN',   ko:'새벽',  hex:'#D9B8D6'}
+];
+const W=588, CW=113, GAP=(W-CW*5)/4;
+
+const fr=figma.createFrame(); fr.name='KV · Sky Color System'; fr.resize(W,190); fr.fills=[]; fr.clipsContent=false;
+const vc=figma.viewport.center; fr.x=Math.round(vc.x-W/2); fr.y=Math.round(vc.y-95);
+
+function T(str,o){
+  const t=figma.createText(); fr.appendChild(t);
+  t.fontName=o.font||F.r; t.characters=str; t.fontSize=o.size||12;
+  t.fills=[{type:'SOLID',color:C(o.color||'#FFFFFF'),opacity:(o.op||1)}];
+  if (o.ls) t.letterSpacing={unit:'PERCENT',value:o.ls};
+  t.x=o.x; t.y=o.y; t.name=o.name||str; return t;
+}
+
+T('SKY COLOR SYSTEM',{font:F.m,size:11,ls:12,op:0.55,x:0,y:0});
+T('하루의 모든 하늘색',{font:F.b,size:22,x:0,y:20});
+
+// 그라데이션 바: 각 열 가운데에 색이 오도록
+const bar=figma.createRectangle(); fr.appendChild(bar); bar.resize(W,48); bar.x=0; bar.y=74; bar.name='spectrum-bar';
+bar.fills=[{type:'GRADIENT_LINEAR', gradientTransform:[[1,0,0],[0,1,0]], gradientStops:SKIES.map(function(s,i){ return {position:(i*(CW+GAP)+CW/2)/W, color:CA(s.hex)}; })}];
+
+// MAIN 표시 (CLEAR 위)
+const pill=figma.createRectangle(); fr.appendChild(pill); pill.resize(46,20); pill.x=10; pill.y=88; pill.cornerRadius=10; pill.fills=[{type:'SOLID',color:C('#FFFFFF')}]; pill.name='main-pill';
+const mt=T('MAIN',{font:F.b,size:10,ls:8,color:'#0E284F',x:10,y:90}); mt.textAlignHorizontal='CENTER'; mt.textAutoResize='NONE'; mt.resize(46,16);
+
+// 열별 이름 · HEX
+SKIES.forEach(function(s,i){
+  const x=Math.round(i*(CW+GAP));
+  const tick=figma.createRectangle(); fr.appendChild(tick); tick.resize(1,10); tick.x=x; tick.y=130; tick.fills=[{type:'SOLID',color:C('#FFFFFF'),opacity:0.4}]; tick.name='tick';
+  T(s.name+'  '+s.ko,{font:F.b,size:12,x:x,y:146,name:'name/'+s.name});
+  T(s.hex,{font:F.r,size:11,op:0.55,x:x,y:166,name:'hex/'+s.name});
+});
+
+figma.currentPage.selection=[fr]; figma.viewport.scrollAndZoomIntoView([fr]);
+figma.notify('하늘색 팔레트 생성 완료 — 그리드 위로 옮겨주세요');
+} catch(e){ figma.notify('에러: '+e.message,{error:true}); console.log(e); } })();
