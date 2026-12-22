@@ -2132,14 +2132,14 @@ em { font-style: normal; }
 /* re:lev 기술 일러스트 20종 */
 @font-face { font-family: "SUIT Specimen"; font-weight: 100 900; font-display: swap; src: url("assets/fonts/suit-specimen.woff2") format("woff2"); }
 .rl-mechwrap { display: grid; gap: 12px; }
-.cp-out .rl-mech { list-style: none; margin: 0; padding: clamp(24px, 3vw, 48px) clamp(16px, 2.4vw, 40px); display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(24px, 2.6vw, 40px) clamp(8px, 1.2vw, 20px); background: #f8f6fd; border-radius: 18px; }
+.cp-out .rl-mech { list-style: none; margin: 0; padding: clamp(24px, 3vw, 48px) clamp(16px, 2.4vw, 40px); display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(24px, 2.6vw, 40px) clamp(8px, 1.2vw, 20px); background: #f2effd; border-radius: 18px; }
 .rl-mech li { margin: 0; padding: 0; text-align: center; }
 .cp-out .rl-mech img { width: 100%; max-width: 88px; height: auto; margin: 0 auto; border: 0; }
-.rl-mech span { display: block; margin-top: 10px; font-size: 13px; line-height: 1.35; color: #1d1a26; }
-.rl-hc { margin: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 3vw, 56px); padding: clamp(20px, 3vw, 48px); background: #ece6fb; border-radius: 18px; }
+.rl-mech span { display: block; margin-top: 10px; font-size: 13px; line-height: 1.35; color: #191820; }
+.rl-hc { margin: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 3vw, 56px); padding: clamp(20px, 3vw, 48px); background: #d7cafa; border-radius: 18px; }
 .cp-out .rl-hc img { width: 100%; height: auto; border: 0; }
-.rl-hc figcaption b { display: block; font-size: 20px; line-height: 1.4; color: #1d1a26; }
-.rl-hc figcaption span { display: block; margin-top: 10px; font-size: 15px; line-height: 1.7; color: #5a5670; }
+.rl-hc figcaption b { display: block; font-size: 20px; line-height: 1.4; color: #191820; }
+.rl-hc figcaption span { display: block; margin-top: 10px; font-size: 15px; line-height: 1.7; color: #5b5966; }
 @media (max-width: 767px) {
   .cp-out .rl-mech { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 8px; padding: 24px 12px; }
   .cp-out .rl-mech img { max-width: 60px; }
