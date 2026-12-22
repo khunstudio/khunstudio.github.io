@@ -1431,8 +1431,8 @@ body::before {
 .rl-type > div { border-radius: var(--r); padding: 22px; background: #f8f6fd; color: #1d1a26; }
 .rl-type .bk-label { color: #8b889a; } .rl-type p { margin: 10px 0 0 !important; font-size: 13px !important; color: #6d6a7e !important; }
 .rl-type .rl-wmsvg { margin: 14px 0; }
-.rl-type p.rl-type__it { font-family: var(--serif); font-style: italic; font-size: clamp(40px, 4vw, 58px) !important; line-height: 1.02; color: #1d1a26 !important; margin: 0 !important; }
-.rl-type p.rl-type__ko { font-family: "Pretendard Variable", Pretendard, "IBM Plex Sans KR", sans-serif; font-weight: 700; letter-spacing: -.04em; font-size: clamp(40px, 4vw, 58px) !important; line-height: 1.05; color: #1d1a26 !important; margin: 0 !important; }
+.rl-type p.rl-type__it { font-family: "SUIT Specimen", sans-serif; font-weight: 600; letter-spacing: -.03em; font-size: clamp(40px, 4vw, 58px) !important; line-height: 1.02; color: #1d1a26 !important; margin: 0 !important; }
+.rl-type p.rl-type__ko { font-family: "SUIT Specimen", "Pretendard Variable", Pretendard, "IBM Plex Sans KR", sans-serif; font-weight: 700; letter-spacing: -.04em; font-size: clamp(40px, 4vw, 58px) !important; line-height: 1.05; color: #1d1a26 !important; margin: 0 !important; }
 .rl-voice { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .rl-voice div { border-radius: 14px; padding: 18px; border: 1px solid var(--line); }
 .rl-voice b { display: block; font-family: var(--serif); font-weight: 400; font-size: 24px; color: #c9b9ff; } .rl-voice span { font-size: 13.5px; color: var(--muted); }
@@ -2128,3 +2128,22 @@ em { font-style: normal; }
 .hero__corner.readout div:nth-child(2) [data-ko] > span,
 .hero__corner.readout div:nth-child(2) [data-ko]::after { transition-delay: .06s; }
 @media (prefers-reduced-motion: reduce) { .hero__corner.readout [data-ko] > span, .hero__corner.readout [data-ko]::after { transition: none; } }
+
+/* re:lev 기술 일러스트 20종 */
+@font-face { font-family: "SUIT Specimen"; font-weight: 100 900; font-display: swap; src: url("assets/fonts/suit-specimen.woff2") format("woff2"); }
+.rl-mechwrap { display: grid; gap: 12px; }
+.cp-out .rl-mech { list-style: none; margin: 0; padding: clamp(24px, 3vw, 48px) clamp(16px, 2.4vw, 40px); display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(24px, 2.6vw, 40px) clamp(8px, 1.2vw, 20px); background: #f8f6fd; border-radius: 18px; }
+.rl-mech li { margin: 0; padding: 0; text-align: center; }
+.cp-out .rl-mech img { width: 100%; max-width: 88px; height: auto; margin: 0 auto; border: 0; }
+.rl-mech span { display: block; margin-top: 10px; font-size: 13px; line-height: 1.35; color: #1d1a26; }
+.rl-hc { margin: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 3vw, 56px); padding: clamp(20px, 3vw, 48px); background: #ece6fb; border-radius: 18px; }
+.cp-out .rl-hc img { width: 100%; height: auto; border: 0; }
+.rl-hc figcaption b { display: block; font-size: 20px; line-height: 1.4; color: #1d1a26; }
+.rl-hc figcaption span { display: block; margin-top: 10px; font-size: 15px; line-height: 1.7; color: #5a5670; }
+@media (max-width: 767px) {
+  .cp-out .rl-mech { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 8px; padding: 24px 12px; }
+  .cp-out .rl-mech img { max-width: 60px; }
+  .rl-mech span { margin-top: 6px; font-size: 12px; }
+  .rl-hc { grid-template-columns: minmax(0, 1fr); }
+  .rl-hc figcaption b { font-size: 18px; }
+}
