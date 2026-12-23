@@ -9,6 +9,7 @@ import "./globals.css";
 import { BottomNav, Footer, Header } from "@/components/chrome";
 import { RegisterSW } from "@/components/pwa";
 import Script from "next/script";
+import { HOME_GATE } from "@/lib/today";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://re-boot.kr"),
@@ -44,8 +45,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko">
+    <html lang="ko" suppressHydrationWarning>
       <body>
+        {/* 화면을 그리기 전에 어느 홈을 보여줄지 정한다 (소개가 잠깐 보였다 바뀌는 것 방지) */}
+        <script dangerouslySetInnerHTML={{ __html: HOME_GATE }} />
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-ink focus:p-3 focus:text-white">본문 바로가기</a>
         <Header />
         <main id="main" className="page">{children}</main>

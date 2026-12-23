@@ -3,6 +3,8 @@ import { crewOpen } from "@/lib/crew-config";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useStore } from "@/lib/store";
 
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
@@ -35,13 +37,25 @@ const TOP = [
 
 export function Header() {
   const path = usePathname() || "/";
+  const s = useStore();
+  const member = s ? !!(s.routine && s.profile) : null;
+  const [today, setToday] = useState("");
+  useEffect(() => {
+    if (member !== null) document.documentElement.toggleAttribute("data-member", member);
+  }, [member]);
+  useEffect(() => {
+    const tick = () => { const d = new Date(); setToday(`${d.getMonth() + 1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`); };
+    tick();
+    document.addEventListener("visibilitychange", tick);
+    return () => document.removeEventListener("visibilitychange", tick);
+  }, []);
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur" style={{ paddingTop: "env(safe-area-inset-top)" }}>
-      <div className="wrap flex h-14 items-center gap-6">
+    <header className="site-h sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+      <div className="wrap flex h-14 items-center gap-4 lg:gap-6">
         <Link href="/" aria-label="RE:BOOT 홈" className="text-[24px] leading-none">
           <Wordmark />
         </Link>
-        <nav aria-label="주 메뉴" className="ml-auto hidden items-center gap-6 md:flex">
+        <nav aria-label="주 메뉴" className="ml-auto hidden items-center gap-3.5 whitespace-nowrap md:flex lg:gap-6">
           {TOP.map((m) => (
             <Link
               key={m.href}
@@ -54,9 +68,14 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Link href="/start/" className="btn btn-dark ml-auto !min-h-9 !px-4 !text-[13.5px] md:ml-0">
+        {/* 셋 중 하나만 보인다: 처음 온 사람 · 루틴 있는 사람 · 오늘 화면 (globals.css의 data-member / data-home) */}
+        <Link href="/start/" className="h-start btn btn-dark ml-auto !min-h-9 !px-4 !text-[13.5px] md:ml-0">
           시작하기
         </Link>
+        <Link href="/routine/" className="h-member btn btn-dark ml-auto !min-h-9 !px-4 !text-[13.5px] md:ml-0">
+          오늘 루틴
+        </Link>
+        <span className="h-date ml-auto whitespace-nowrap text-[14px] font-semibold md:ml-0">{today}</span>
       </div>
     </header>
   );
@@ -97,7 +116,7 @@ export function BottomNav() {
 
 export function Footer() {
   return (
-    <footer className="band-ink mt-0">
+    <footer className="site-f band-ink mt-0">
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="text-[30px] leading-none"><Wordmark /></p>
@@ -111,6 +130,7 @@ export function Footer() {
           <li><Link className="hover:text-white" href="/check/">30초 체크</Link></li>
           <li><Link className="hover:text-white" href="/crew/">CREW <span className="badge badge-soon ml-1">{crewOpen ? "Beta" : "Beta 준비"}</span></Link></li>
           <li><Link className="hover:text-white" href="/select/">SELECT</Link></li>
+          <li><Link className="hover:text-white" href="/intro/">RE:BOOT 소개 보기</Link></li>
           <li><Link className="hover:text-white" href="/about/">소개 · 운영 원칙</Link></li>
           <li><Link className="hover:text-white" href="/partnership/">협업 문의</Link></li>
           <li><Link className="hover:text-white" href="/app/">앱으로 설치</Link></li>
