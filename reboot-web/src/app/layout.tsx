@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: "RE:BOOT",
     locale: "ko_KR",
     images: [{
-      url: "/images/reboot-share.png",
+      url: "/images/reboot-share-v2.png",
       width: 1200,
       height: 630,
       alt: "RE:BOOT YOURSELF. 보이고 싶은 모습부터, 다시 켜다.",

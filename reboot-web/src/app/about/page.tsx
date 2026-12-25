@@ -1,3 +1,4 @@
+import { ColonMark } from "@/components/colon-mark";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -9,7 +10,7 @@ export default function AboutPage() {
       <section className="band-ink">
         <div className="wrap-narrow py-14 md:py-20">
           <p className="eyebrow">ABOUT</p>
-          <p className="display mt-5 text-[56px] sm:text-[80px]">RE<span className="colon">:</span>BOOT<br />YOURSELF.</p>
+          <p className="display mt-5 text-[56px] sm:text-[80px]">RE<ColonMark />BOOT<br />YOURSELF.</p>
           <h1 className="mt-5 text-[22px] font-extrabold tracking-tight sm:text-[28px]">군 생활에서 시작해, 일상으로 이어지는 자기관리</h1>
         </div>
       </section>

@@ -47,9 +47,17 @@ body { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom)); }
 .small { font-size: 13px; color: var(--color-mute); }
 .colon { color: var(--color-signal); }
 
+/* 로고의 콜론: 육각형 두 조각 (조각 6 : 간격 1 : 조각 6). 위 오렌지, 아래 글자색 */
+:root {
+  --hex: polygon(50% 0, 100% 0, 100% 50%, 50% 100%, 0 100%, 0 50%);
+  --colon: polygon(50% 0, 100% 0, 100% 23.077%, 50% 46.154%, 50% 53.846%, 100% 53.846%, 100% 76.923%, 50% 100%, 0 100%, 0 76.923%, 50% 53.846%, 50% 46.154%, 0 46.154%, 0 23.077%);
+}
+.cm { display: inline-block; width: .3231em; height: .7em; margin: 0 .09em 0 .146em; vertical-align: baseline; background: linear-gradient(var(--color-signal) 50%, currentColor 50%); clip-path: var(--colon); }
+.cm-solo { flex: none; margin: 0; }
+
 /* 섹션 머리: 브랜드의 콜론(:)을 표식으로 */
 .sec-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px; }
-.sec-head::before { content: ":"; font-family: var(--font-display); font-weight: 700; color: var(--color-signal); font-size: 20px; line-height: 1; }
+.sec-head::before { content: ""; flex: none; width: 6.5px; height: 14px; background: linear-gradient(var(--color-signal) 50%, currentColor 50%); clip-path: var(--colon); }
 
 /* ── 버튼 ── */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 15.5px; letter-spacing: -.01em; transition: transform .15s, background .2s, color .2s, border-color .2s; cursor: pointer; text-decoration: none; }
@@ -347,26 +355,15 @@ body { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom)); }
 .sh-intro { position: absolute; left: 50%; top: 50%; width: min(1100px, calc(100% - 40px)); translate: -50% -50%; text-align: center; opacity: var(--intro-o, 1); transform: translateY(var(--intro-y, 0)); filter: blur(var(--intro-b, 0)); z-index: 3; pointer-events: none; }
 .sh-kicker { font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: .22em; color: var(--color-signal); }
 .sh-title { margin-top: 22px; font-size: clamp(44px, 8.4vw, 124px); font-weight: 700; line-height: 1.08; letter-spacing: -.045em; }
-.sh-title-colon { position: relative; color: transparent; }
-.sh-title-colon::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: .4em;
-  translate: -50% 0;
-  width: .16em;
-  height: .16em;
-  background: var(--color-signal);
-  box-shadow: 0 -.32em var(--color-signal);
-}
+.sh-title-colon { margin: 0 0 0 .1em; vertical-align: -.02em; }
 .sh-sub { margin-top: 26px; font-size: clamp(16px, 1.6vw, 21px); color: rgba(255,255,255,.62); }
 
 .sh-mid { position: absolute; left: 0; right: 0; bottom: 18%; text-align: center; font-size: clamp(20px, 2.4vw, 32px); font-weight: 700; letter-spacing: -.03em; transition: opacity .1s linear; pointer-events: none; z-index: 3; }
 
 .sh-word { position: absolute; left: calc(50% + var(--shift, 0px)); top: calc(50% + var(--cy, 0px)); height: 0; z-index: 2; pointer-events: none; }
-.sh-re, .sh-boot { position: absolute; top: 0; translate: 0 -54%; font-family: var(--font-display); font-weight: 700; font-size: var(--F, 160px); line-height: 1; letter-spacing: -.01em; opacity: var(--word, 0); white-space: nowrap; }
-.sh-re { right: calc(var(--fin, 28px) * 1.05); transform: translateX(var(--re-x, 0)); }
-.sh-boot { left: calc(var(--fin, 28px) * 1.05); transform: translateX(var(--boot-x, 0)); }
+.sh-re, .sh-boot { position: absolute; top: 0; translate: 0 -49.2%; font-family: var(--font-display); font-weight: 700; font-size: var(--F, 160px); line-height: 1; letter-spacing: -.01em; opacity: var(--word, 0); white-space: nowrap; }
+.sh-re { right: calc(var(--fin, 28px) * .952); transform: translateX(var(--re-x, 0)); }
+.sh-boot { left: calc(var(--fin, 28px) * .778); transform: translateX(var(--boot-x, 0)); }
 
 .sh-final { position: absolute; left: 50%; top: calc(50% + var(--cy, 0px) + var(--F, 160px) * .62); width: min(720px, calc(100% - 40px)); translate: -50% 0; text-align: center; opacity: var(--copy, 0); transform: translateY(var(--copy-y, 24px)); pointer-events: none; z-index: 3; }
 .sh-pin[data-done="1"] .sh-final { pointer-events: auto; }
@@ -402,9 +399,9 @@ textarea.field { min-height: 160px; padding: 12px 14px; line-height: 1.65; resiz
 .crew-kind { font-family: var(--font-display); font-weight: 700; font-size: 11.5px; letter-spacing: .14em; }
 .crew-solved { color: var(--color-signal-ink); font-weight: 700; }
 .crew-body { white-space: pre-wrap; line-height: 1.75; }
-.crew-dots { display: inline-grid; gap: 3px; vertical-align: middle; }
-.crew-dots i { display: block; width: 7px; height: 7px; border: 1.5px solid var(--color-ink); }
-.crew-dots i.on { background: var(--color-signal); border-color: var(--color-signal); }
+.crew-dots { display: inline-grid; gap: 1.5px; vertical-align: middle; }
+.crew-dots i { display: block; width: 9px; height: 9px; background: #b9b7b0; clip-path: var(--hex); }
+.crew-dots i.on { background: var(--color-signal); }
 .crew-menu { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--color-mute); }
 .crew-menu button { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .crew-menu button:hover { color: var(--color-ink); }

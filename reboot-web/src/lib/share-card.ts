@@ -51,18 +51,25 @@ export async function drawCard(canvas: HTMLCanvasElement, fmt: CardFormat, d: Ca
   ctx.fillStyle = "#111111";
   ctx.fillRect(0, 0, W, H);
 
-  // 워드마크
-  const wm = (x: number, y: number, size: number) => {
+  // 워드마크: 콜론은 글꼴이 아니라 로고의 육각형 두 조각 (조각 6 : 간격 1 : 조각 6 = 글자 높이)
+  const wm = (x: number, y: number, size: number, tail = "BOOT") => {
     stretch("condensed"); ctx.font = `800 ${size}px ${disp}`;
     ctx.fillStyle = "#fff";
     ctx.textBaseline = "alphabetic";
     ctx.fillText("RE", x, y);
-    let w = ctx.measureText("RE").width;
-    ctx.fillStyle = ORANGE;
-    ctx.fillText(":", x + w, y);
-    w += ctx.measureText(":").width;
+    const cap = ctx.measureText("E").actualBoundingBoxAscent;
+    const m = cap * 6 / 13;
+    const cx = x + ctx.measureText("RE").width + size * 0.146;
+    const piece = (top: number, color: string) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      [[.5, 0], [1, 0], [1, .5], [.5, 1], [0, 1], [0, .5]].forEach(([u, v], i) => (i ? ctx.lineTo(cx + u * m, top + v * m) : ctx.moveTo(cx + u * m, top + v * m)));
+      ctx.fill();
+    };
+    piece(y - cap, ORANGE);
+    piece(y - m, "#fff");
     ctx.fillStyle = "#fff";
-    ctx.fillText("BOOT", x + w, y);
+    ctx.fillText(tail, cx + m + size * 0.09, y);
   };
   wm(P, P + 64, 72);
 
@@ -111,9 +118,7 @@ export async function drawCard(canvas: HTMLCanvasElement, fmt: CardFormat, d: Ca
   ctx.fillText("LAST 7 DAYS", P, y + cell + 54);
 
   // 하단
-  ctx.fillStyle = "#fff";
-  stretch("condensed"); ctx.font = `800 64px ${disp}`;
-  ctx.fillText("RE:BOOT YOURSELF.", P, H - P - 10);
+  wm(P, H - P - 10, 64, "BOOT YOURSELF.");
   ctx.fillStyle = ORANGE;
   ctx.fillRect(P, H - P - 110, 120, 8);
 }

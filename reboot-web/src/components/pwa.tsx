@@ -1,5 +1,6 @@
 "use client";
 
+import { ColonMark } from "./colon-mark";
 import { useEffect, useState } from "react";
 
 /** 서비스 워커 등록 (배포 환경에서만) */
@@ -40,7 +41,7 @@ export function InstallCard({ full = false }: { full?: boolean }) {
     <section className={full ? "mt-6" : "mt-14"}>
       <div className="rounded-[16px] bg-ink p-6 text-white">
         <div className="flex flex-wrap items-center gap-5">
-          <span className="grid gap-[5px]" aria-hidden="true"><i className="block h-4 w-4 bg-signal" /><i className="block h-4 w-4 bg-signal" /></span>
+          <ColonMark solo className="text-[52px]" />
           <div className="min-w-0 flex-1">
             <p className="font-bold">RE:BOOT를 앱처럼 쓰기</p>
             <p className="mt-1 text-[14px] text-ink-mute">홈 화면에 아이콘이 생기고, 주소창 없이 전체 화면으로 열려요. 한 번 본 화면은 인터넷이 끊겨도 열려요.</p>

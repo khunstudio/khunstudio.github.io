@@ -14,7 +14,7 @@
   --ink: #111111;        /* 바탕 · 기본 */
   --ink-2: #1a1a19;      /* 면 */
   --ink-line: #2e2e2c;   /* 선 */
-  --paper: #ffffff;      /* 어제의 나 · 흰 사각형 */
+  --paper: #ffffff;      /* 어제의 나 · 흰 조각 */
   --sand: #f4f3f0;       /* 밝은 면 */
   --mute: #9b9a95;       /* 보조 글 */
   --signal: #ff5a1f;     /* 다음의 나 · 켜짐 */
@@ -33,6 +33,12 @@ body { background: var(--ink); color: var(--paper); font-family: var(--sans); fo
 a { color: inherit; }
 .wrap { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 .c { color: var(--signal); }
+/* 로고의 콜론: 육각형 두 조각 (조각 6 : 간격 1 : 조각 6) */
+:root {
+  --hex: polygon(50% 0, 100% 0, 100% 50%, 50% 100%, 0 100%, 0 50%);
+  --colon: polygon(50% 0, 100% 0, 100% 23.077%, 50% 46.154%, 50% 53.846%, 100% 53.846%, 100% 76.923%, 50% 100%, 0 100%, 0 76.923%, 50% 53.846%, 50% 46.154%, 0 46.154%, 0 23.077%);
+}
+.cm { display: inline-block; width: .3231em; height: .7em; margin: 0 .09em 0 .146em; background: linear-gradient(var(--signal) 50%, currentColor 50%); clip-path: var(--colon); }
 .eyebrow { font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
 p { margin: 0; }
@@ -81,13 +87,12 @@ input[type=range] { width: 100%; accent-color: var(--signal); }
 /* 두 사람 */
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 20px; align-items: stretch; }
 .who { border: 1px solid var(--ink-line); border-radius: 16px; padding: 24px; min-width: 0; }
-.who .sq { width: 44px; height: 44px; }
+.who .sq { width: 52px; height: 52px; clip-path: var(--hex); }
 .who h3 { margin-top: 18px; font-family: var(--display); font-size: 26px; letter-spacing: .02em; }
 .who p { margin-top: 8px; color: #d0cfca; font-size: 15px; }
 .who .k { margin-top: 14px; font-size: 13px; color: var(--mute); }
 .mid-colon { display: grid; place-items: center; gap: 0; }
-.mid-colon i { display: block; width: 12px; height: 12px; background: var(--signal); }
-.mid-colon i + i { margin-top: 9px; }
+.mid-colon .cm { font-size: 72px; margin: 0; color: var(--paper); }
 .quote { font-size: clamp(22px, 2.8vw, 32px); font-weight: 700; letter-spacing: -.025em; line-height: 1.45; }
 
 /* 구조 도면 */
@@ -101,9 +106,9 @@ input[type=range] { width: 100%; accent-color: var(--signal); }
 /* 상태 */
 .states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .state { border: 1px solid var(--ink-line); border-radius: 16px; padding: 22px; min-width: 0; display: grid; gap: 14px; align-content: start; }
-.dots { display: grid; gap: 7px; width: 22px; }
-.dots i { display: block; width: 22px; height: 22px; border: 2px solid var(--paper); }
-.dots i.on { background: var(--signal); border-color: var(--signal); }
+.dots { display: grid; gap: 4px; width: 24px; }
+.dots i { display: block; width: 24px; height: 24px; background: #4a4a47; clip-path: var(--hex); }
+.dots i.on { background: var(--signal); }
 .dots i.day { background: var(--paper); }
 .state .code { font-family: var(--mono); font-size: 13px; color: var(--mute); }
 .state b { font-family: var(--display); font-size: 18px; letter-spacing: .08em; }
@@ -118,12 +123,9 @@ input[type=range] { width: 100%; accent-color: var(--signal); }
 .mark.on-signal { background: var(--signal); color: var(--ink); }
 .mark.on-sand { background: var(--sand); color: var(--ink); }
 .mark .cap { margin-top: 12px; font-family: var(--mono); font-size: 12px; opacity: .6; }
-.wordmark .cl { color: var(--signal); }
-.on-signal .wordmark .cl { color: var(--paper); }
+.on-signal .cm { background: linear-gradient(var(--paper) 50%, currentColor 50%); }
 .icon-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
 .appicon { display: grid; place-items: center; background: var(--ink); border-radius: 22%; border: 1px solid var(--ink-line); }
-.appicon .dots { gap: 14%; width: 26%; }
-.appicon .dots i { width: 100%; aspect-ratio: 1; height: auto; border: 0; background: var(--signal); }
 
 /* 사선 육각 */
 .shift-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -203,8 +205,6 @@ td .mono { color: var(--mute); }
   .sw:first-child { grid-column: 1 / -1; }
   .phases { grid-template-columns: repeat(5, minmax(120px, 1fr)); overflow-x: auto; }
   .pair { grid-template-columns: minmax(0, 1fr); }
-  .mid-colon { grid-auto-flow: column; gap: 9px; justify-content: center; }
-  .mid-colon i + i { margin-top: 0; }
   .chapter { padding-block: 64px; }
 }
 @media (max-width: 520px) {
@@ -219,14 +219,14 @@ td .mono { color: var(--mute); }
 <header class="cover">
   <div class="wrap">
     <div class="cover-top">
-      <a href="/" class="wordmark" style="font-size:22px;text-decoration:none">RE<span class="cl">:</span>BOOT</a>
+      <a href="/" class="wordmark" style="font-size:22px;text-decoration:none">RE<i class="cm"></i>BOOT</a>
       <a href="/" class="back">← 홈으로</a>
-      <span class="eyebrow">Brand Book · v2.0 · 2026.11 · Draft</span>
+      <span class="eyebrow">Brand Book · v2.1 · 2026.12 · Draft</span>
     </div>
-    <h1>YESTERDAY<span class="c">:</span><br>NEXT</h1>
+    <h1>YESTERDAY<i class="cm"></i><br>NEXT</h1>
     <div class="cover-sub">
       <p>어제의 나를 지우지 않고,<br>다음의 나로 물들인다.</p>
-      <p class="lead">RE:BOOT의 콜론은 두 개의 사각형이에요. 흰 사각형은 지금까지 쌓아 온 어제의 나, 오렌지 사각형은 되고 싶은 다음의 나. 둘이 한 줄로 서는 순간 콜론이 완성되고, 다음의 색이 어제로 번져요. 이 책은 그 한 장면에서 로고 · 색 · 글자 · 움직임 · 말투까지 꺼내 정리한 기준이에요.</p>
+      <p class="lead">RE:BOOT의 콜론은 모서리를 사선으로 깎은 육각형 두 조각이에요. 정육면체를 비스듬히 본 실루엣이죠. 아래 흰 조각은 지금까지 쌓아 온 어제의 나, 위 오렌지 조각은 되고 싶은 다음의 나. 둘이 한 줄로 서는 순간 콜론이 완성되고, 다음의 색이 어제로 번져요. 이 책은 그 한 장면에서 로고 · 색 · 글자 · 움직임 · 말투까지 꺼내 정리한 기준이에요.</p>
     </div>
 
     <div class="stage" aria-label="콜론이 만들어지는 다섯 단계 시연">
@@ -239,11 +239,11 @@ td .mono { color: var(--mute); }
         </label>
       </div>
       <div class="phases" id="phases">
-        <div class="phase"><b>01 SCATTER</b><span>입체로 흩어진 두 사각형. 아직 정리되지 않은 어제와 다음.</span></div>
-        <div class="phase"><b>02 FLATTEN</b><span>음영이 빠지고 평면이 돼요. 여러 면이 하나의 방향으로.</span></div>
-        <div class="phase"><b>03 ALIGN</b><span>위아래로 쌓여 사선 콜론. 다음이 위, 어제가 아래.</span></div>
-        <div class="phase"><b>04 FACE</b><span>정면을 봐요. 사선이 펴지며 사각 콜론.</span></div>
-        <div class="phase"><b>05 BOOT</b><span>오렌지가 맞닿은 곳부터 번져 흰 사각형까지 켜져요.</span></div>
+        <div class="phase"><b>01 SCATTER</b><span>입체로 흩어진 두 큐브. 아직 정리되지 않은 어제와 다음.</span></div>
+        <div class="phase"><b>02 FLATTEN</b><span>음영이 빠지고 육각형 실루엣만 남아요. 여러 면이 하나의 방향으로.</span></div>
+        <div class="phase"><b>03 ALIGN</b><span>위아래로 한 줄. 다음이 위, 어제가 아래.</span></div>
+        <div class="phase"><b>04 LOCK</b><span>간격이 좁혀지며 맞물려요. 로고의 콜론이 되는 순간.</span></div>
+        <div class="phase"><b>05 BOOT</b><span>오렌지가 맞닿은 곳부터 번져 흰 조각까지 켜져요.</span></div>
       </div>
     </div>
   </div>
@@ -255,7 +255,7 @@ td .mono { color: var(--mute); }
     <div class="wrap chapter-grid">
       <div class="rail"><div class="num">01</div><div class="name">Story</div></div>
       <div class="body">
-        <h2>두 사각형은 두 사람이에요.<br>둘 다 나예요.</h2>
+        <h2>두 조각은 두 사람이에요.<br>둘 다 나예요.</h2>
         <div class="pair">
           <div class="who">
             <div class="sq" style="background:var(--paper)"></div>
@@ -263,7 +263,7 @@ td .mono { color: var(--mute); }
             <p>지금까지의 나. 입대 전의 생활, 복무 중의 하루, 전역 후 다시 시작하는 일상까지 쌓여 온 기록이에요.</p>
             <p class="k">색 · 흰색 &nbsp;/&nbsp; 자리 · 아래 &nbsp;/&nbsp; 서비스 · MY 기록, D+</p>
           </div>
-          <div class="mid-colon" aria-hidden="true"><i></i><i></i></div>
+          <div class="mid-colon" aria-hidden="true"><i class="cm"></i></div>
           <div class="who" style="border-color:#5a2a14">
             <div class="sq" style="background:var(--signal)"></div>
             <h3 class="c">NEXT</h3>
@@ -271,7 +271,7 @@ td .mono { color: var(--mute); }
             <p class="k">색 · 시그널 오렌지 &nbsp;/&nbsp; 자리 · 위 &nbsp;/&nbsp; 서비스 · ROUTINE, GOALS</p>
           </div>
         </div>
-        <p class="lead">RE:BOOT는 어제의 나를 부정하지 않아요. 흰 사각형은 지워지거나 교체되지 않고, 다음의 색으로 물들 뿐이에요. 그래서 브랜드의 기본 동사는 &lsquo;바꾸다&rsquo;가 아니라 <b class="c">&lsquo;켜다&rsquo;</b>예요.</p>
+        <p class="lead">RE:BOOT는 어제의 나를 부정하지 않아요. 흰 조각은 지워지거나 교체되지 않고, 다음의 색으로 물들 뿐이에요. 그래서 브랜드의 기본 동사는 &lsquo;바꾸다&rsquo;가 아니라 <b class="c">&lsquo;켜다&rsquo;</b>예요.</p>
         <p class="quote">타고난 건 그대로 두고,<br>오늘의 나를 다시 켜요.</p>
         <p class="small">이 문장이 모든 카피의 기준점이에요. 외모 평가(&ldquo;잘생겨지기&rdquo;)나 결점 지적(&ldquo;이러면 안 돼요&rdquo;)으로 시작하지 않아요.</p>
       </div>
@@ -285,35 +285,38 @@ td .mono { color: var(--mute); }
       <div class="rail"><div class="num">02</div><div class="name">The Mark</div></div>
       <div class="body">
         <h2>콜론의 구조</h2>
-        <p class="lead">워드마크의 콜론은 글꼴의 문장부호를 쓰지 않고 두 개의 정사각형으로 따로 그려요. 모든 치수는 사각형 한 변(m)에서 나와요.</p>
+        <p class="lead">워드마크의 콜론은 글꼴의 문장부호도, 네모 두 개도 아니에요. 정사각 틀의 왼쪽 위와 오른쪽 아래를 45도로 깎은 육각형 두 조각이에요. 글자 높이를 13칸으로 나눈 한 칸(u)에서 모든 치수가 나와요.</p>
         <div class="spec">
           <div class="figure">
-            <svg viewBox="0 0 360 300" role="img" aria-label="콜론 구조 도면: 한 변 m인 정사각형 두 개, 간격 0.7m, 오렌지가 위">
-              <defs><pattern id="g" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#eceae5" stroke-width="1"/></pattern></defs>
+            <svg viewBox="0 0 360 300" role="img" aria-label="콜론 구조 도면: 정사각 틀 6u를 45도로 깎은 육각형 두 조각, 간격 1u, 오렌지가 위">
+              <defs><pattern id="g" width="16" height="16" x="4" y="14" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#eceae5" stroke-width="1"/></pattern></defs>
               <rect width="360" height="300" fill="url(#g)"/>
-              <rect x="150" y="54" width="60" height="60" fill="#ff5a1f"/>
-              <rect x="150" y="156" width="60" height="60" fill="#111"/>
+              <polygon points="180,30 228,30 228,78 180,126 132,126 132,78" fill="#ff5a1f"/>
+              <polygon points="180,142 228,142 228,190 180,238 132,238 132,190" fill="#111"/>
+              <g stroke="#111" stroke-width="1" stroke-dasharray="3 3" fill="none" opacity=".45"><rect x="132" y="30" width="96" height="96"/><rect x="132" y="142" width="96" height="96"/></g>
               <g stroke="#111" stroke-width="1" fill="none">
-                <path d="M150 238V250M210 238V250M150 244H210"/>
-                <path d="M228 114H240M228 156H240M234 114V156"/>
-                <path d="M132 54H120M132 114H120M126 54V114"/>
+                <path d="M132 250V262M228 250V262M132 256H228"/>
+                <path d="M242 126H254M242 142H254M248 126V142"/>
+                <path d="M118 30H106M118 126H106M112 30V126"/>
+                <path d="M52 30H40M52 238H40M46 30V238"/>
               </g>
               <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#111">
-                <text x="180" y="266" text-anchor="middle">m</text>
-                <text x="246" y="139">0.7m</text>
-                <text x="114" y="88" text-anchor="end">m</text>
-                <text x="222" y="70" fill="#c2410c">NEXT</text>
-                <text x="222" y="200" fill="#6e6d69">YESTERDAY</text>
+                <text x="180" y="280" text-anchor="middle">6u</text>
+                <text x="260" y="138">1u</text>
+                <text x="100" y="82" text-anchor="end">6u</text>
+                <text x="34" y="138" text-anchor="end">F</text>
+                <text x="242" y="62" fill="#c2410c">NEXT</text>
+                <text x="242" y="206" fill="#6e6d69">YESTERDAY</text>
               </g>
             </svg>
           </div>
           <dl class="rules">
-            <div><dt>모듈</dt><dd style="margin:0">정사각형 한 변 = m = 워드마크 글자 높이(F)의 0.17배</dd></div>
-            <div><dt>간격</dt><dd style="margin:0">두 사각형 사이 0.7m (= 0.12F)</dd></div>
-            <div><dt>순서</dt><dd style="margin:0">오렌지(다음)가 위, 흰색 · 잉크(어제)가 아래. 뒤집지 않아요.</dd></div>
-            <div><dt>기준선</dt><dd style="margin:0">콜론 전체의 중심을 글자 높이 중앙보다 살짝 위(약 0.06F)에 맞춰요.</dd></div>
-            <div><dt>여백</dt><dd style="margin:0">RE와 BOOT 사이 여백은 각각 1.05m. 글꼴 콜론보다 넓게 숨 쉬어요.</dd></div>
-            <div><dt>최소 크기</dt><dd style="margin:0">화면 높이 16px(사각형 약 3px) 아래로는 콜론을 둘 다 오렌지로 단순화해요.</dd></div>
+            <div><dt>모듈</dt><dd style="margin:0">u = 대문자 높이(F)의 13분의 1</dd></div>
+            <div><dt>조각</dt><dd style="margin:0">가로 6u · 세로 6u. 왼쪽 위와 오른쪽 아래를 변의 절반(3u)씩 45도로 깎아요.</dd></div>
+            <div><dt>간격</dt><dd style="margin:0">두 조각 사이 1u. 6 + 1 + 6 = 13u로 글자의 위아래 끝과 딱 맞아요.</dd></div>
+            <div><dt>순서 · 색</dt><dd style="margin:0">오렌지(다음)가 위, 어제가 아래. 아래 조각은 글자색을 따르고, 사진 위에서는 흰색을 써요. 뒤집지 않아요.</dd></div>
+            <div><dt>여백</dt><dd style="margin:0">E와 B까지 각각 약 3u.</dd></div>
+            <div><dt>방향</dt><dd style="margin:0">사선은 언제나 오른쪽 위로 올라가요. 좌우로 뒤집거나 돌리지 않아요.</dd></div>
           </dl>
         </div>
       </div>
@@ -327,7 +330,7 @@ td .mono { color: var(--mute); }
       <div class="rail"><div class="num">03</div><div class="name">States</div></div>
       <div class="body">
         <h2>콜론은 상태를 말해요</h2>
-        <p class="lead">공식 로고는 언제나 완성 상태(BOOTED)로 고정해요. 나머지 상태는 루틴 체크, 목표, 진행 표시 같은 UI에서만 써요. 의미는 모든 화면에서 같아요.</p>
+        <p class="lead">공식 로고는 언제나 위 오렌지 · 아래 글자색으로 고정해요. 어제 위에 다음이 켜진 모습이에요. 나머지 상태는 루틴 체크, 목표, 완성 장면에서만 써요. 의미는 모든 화면에서 같아요.</p>
         <div class="states">
           <div class="state">
             <div class="dots" aria-hidden="true"><i></i><i class="day"></i></div>
@@ -339,13 +342,13 @@ td .mono { color: var(--mute); }
             <div class="dots" aria-hidden="true"><i class="on"></i><i class="day"></i></div>
             <span class="code">위 오렌지 / 아래 흰색</span>
             <b class="c">IN PROGRESS</b>
-            <p>다음이 켜졌고 어제는 아직 그대로. 진행 중인 루틴, D-day가 남은 목표. 서비스에서 가장 자주 보이는 상태예요.</p>
+            <p>다음이 켜졌고 어제는 아직 그대로. 진행 중인 루틴, D-day가 남은 목표. 서비스에서 가장 자주 보이는 상태이고, 공식 로고도 이 모습이에요.</p>
           </div>
           <div class="state">
             <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i></div>
             <span class="code">위 오렌지 / 아래 오렌지</span>
             <b>BOOTED</b>
-            <p>다음의 색이 어제까지 번졌어요. 오늘 루틴 완료, 목표 달성, 그리고 공식 로고.</p>
+            <p>다음의 색이 어제까지 번졌어요. 오늘 루틴 완료, 목표 달성, 첫 화면의 마지막 장면.</p>
           </div>
         </div>
         <p class="small">상태는 색만으로 구분하지 않아요. 항상 글자(완료 · 진행 중)나 개수(3/5)를 함께 둬요. 색각 이상 사용자와 흑백 인쇄에서도 읽혀야 해요.</p>
@@ -361,16 +364,16 @@ td .mono { color: var(--mute); }
       <div class="body">
         <h2>워드마크와 앱 아이콘</h2>
         <div class="marks">
-          <div class="mark on-ink" style="color:var(--paper)"><div style="text-align:center"><div class="wordmark">RE<span class="cl">:</span>BOOT</div><div class="cap">기본 · 잉크 바탕</div></div></div>
-          <div class="mark on-paper" style="border:1px solid #d9d8d3"><div style="text-align:center"><div class="wordmark">RE<span class="cl">:</span>BOOT</div><div class="cap">기본 · 흰 바탕</div></div></div>
-          <div class="mark on-signal"><div style="text-align:center"><div class="wordmark">RE<span class="cl">:</span>BOOT</div><div class="cap">강조 · 오렌지 바탕은 콜론을 흰색으로</div></div></div>
-          <div class="mark on-sand"><div style="text-align:center"><div class="wordmark" style="font-size:clamp(26px,3.6vw,40px)">RE<span class="cl">:</span>BOOT YOURSELF.</div><div class="cap">슬로건 잠금 · 같은 글자 높이, 한 줄</div></div></div>
+          <div class="mark on-ink" style="color:var(--paper)"><div style="text-align:center"><div class="wordmark">RE<i class="cm"></i>BOOT</div><div class="cap">기본 · 잉크 바탕</div></div></div>
+          <div class="mark on-paper" style="border:1px solid #d9d8d3"><div style="text-align:center"><div class="wordmark">RE<i class="cm"></i>BOOT</div><div class="cap">기본 · 흰 바탕</div></div></div>
+          <div class="mark on-signal"><div style="text-align:center"><div class="wordmark">RE<i class="cm"></i>BOOT</div><div class="cap">강조 · 오렌지 바탕은 위 조각을 흰색으로</div></div></div>
+          <div class="mark on-sand"><div style="text-align:center"><div class="wordmark" style="font-size:clamp(22px,2.8vw,34px);white-space:nowrap">RE<i class="cm"></i>BOOT YOURSELF.</div><div class="cap">슬로건 잠금 · 같은 글자 높이, 한 줄</div></div></div>
         </div>
         <div class="icon-row" aria-label="앱 아이콘 크기별 견본">
-          <div class="appicon" style="width:120px;height:120px"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><rect x="37" y="15" width="26" height="26" fill="#ff5a1f"/><rect x="37" y="59" width="26" height="26" fill="#ff5a1f"/></svg></div>
-          <div class="appicon" style="width:72px;height:72px"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><rect x="37" y="15" width="26" height="26" fill="#ff5a1f"/><rect x="37" y="59" width="26" height="26" fill="#ff5a1f"/></svg></div>
-          <div class="appicon" style="width:40px;height:40px"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><rect x="37" y="15" width="26" height="26" fill="#ff5a1f"/><rect x="37" y="59" width="26" height="26" fill="#ff5a1f"/></svg></div>
-          <p class="small" style="max-width:40ch">앱 아이콘과 파비콘은 글자를 빼고 콜론만 써요. 잉크 바탕, BOOTED 상태, 사각형 한 변은 아이콘 폭의 26%.</p>
+          <div class="appicon" style="width:120px;height:120px"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><polygon points="50,19.00 64.31,19.00 64.31,33.31 50,47.62 35.69,47.62 35.69,33.31" fill="#ff5a1f"/><polygon points="50,52.38 64.31,52.38 64.31,66.69 50,81.00 35.69,81.00 35.69,66.69" fill="#fff"/></svg></div>
+          <div class="appicon" style="width:72px;height:72px"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><polygon points="50,19.00 64.31,19.00 64.31,33.31 50,47.62 35.69,47.62 35.69,33.31" fill="#ff5a1f"/><polygon points="50,52.38 64.31,52.38 64.31,66.69 50,81.00 35.69,81.00 35.69,66.69" fill="#fff"/></svg></div>
+          <div class="appicon" style="width:40px;height:40px"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><polygon points="50,19.00 64.31,19.00 64.31,33.31 50,47.62 35.69,47.62 35.69,33.31" fill="#ff5a1f"/><polygon points="50,52.38 64.31,52.38 64.31,66.69 50,81.00 35.69,81.00 35.69,66.69" fill="#fff"/></svg></div>
+          <p class="small" style="max-width:40ch">앱 아이콘과 파비콘은 글자를 빼고 콜론만 써요. 잉크 바탕에 위 오렌지 · 아래 흰색, 콜론 전체 높이는 아이콘의 62%.</p>
         </div>
       </div>
     </div>
@@ -383,16 +386,16 @@ td .mono { color: var(--mute); }
     <div class="wrap chapter-grid">
       <div class="rail"><div class="num">05</div><div class="name">Shift Shape</div></div>
       <div class="body">
-        <h2>사선 육각형: 움직이는 중인 사각형</h2>
-        <p class="lead">큐브가 평면이 되는 순간의 실루엣(정사각형 + 오른쪽 위로 같은 길이만큼 밀린 사각형)을 보조 형태로 써요. 의미는 &lsquo;전환 중&rsquo;. 완성된 상태에는 쓰지 않아요.</p>
+        <h2>로고 조각을 화면으로 꺼내기</h2>
+        <p class="lead">조각은 큐브를 비스듬히 본 실루엣(앞면 + 오른쪽 위로 같은 길이만큼 밀린 뒷면)이에요. 로고와 똑같은 모양 그대로 진행 표시와 배경에도 써요. 새 도형을 만들지 않아요.</p>
         <div class="shift-row">
           <div class="shift">
             <svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="20,100 20,60 60,20 100,20 100,60 60,100" fill="#ff5a1f"/></svg>
-            <b>기본형</b><span>깊이 = 한 변. 45도.</span>
+            <b>조각</b><span>깊이 = 앞면 한 변. 45도.</span>
           </div>
           <div class="shift">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="30,62 30,42 50,22 90,22 90,42 70,62" fill="#ff5a1f"/><polygon points="30,104 30,84 50,64 90,64 90,84 70,104" fill="#111"/></svg>
-            <b>사선 콜론</b><span>로딩 · 전환 화면의 정지 컷.</span>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,8 84,8 84,32 60,56 36,56 36,32" fill="#ff5a1f"/><polygon points="60,64 84,64 84,88 60,112 36,112 36,88" fill="#111"/></svg>
+            <b>콜론</b><span>로고와 같은 6 : 1 : 6. 단독 표식 · 섹션 머리.</span>
           </div>
           <div class="shift">
             <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="#111"><polygon points="8,70 8,54 24,38 40,38 40,54 24,70"/><polygon points="44,70 44,54 60,38 76,38 76,54 60,70"/></g><polygon points="80,70 80,54 96,38 112,38 112,54 96,70" fill="#ff5a1f"/></svg>
@@ -454,7 +457,7 @@ td .mono { color: var(--mute); }
           </div>
         </div>
         <div class="scale">
-          <div><span class="k">Hero / 56–124</span><span style="font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.045em;line-height:1.1">지금의 나와, 다음의 나 사이<span class="c">:</span></span></div>
+          <div><span class="k">Hero / 56–124</span><span style="font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.045em;line-height:1.1">지금의 나와, 다음의 나 사이<i class="cm"></i></span></div>
           <div><span class="k">H2 / 30–48</span><span style="font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.03em">오늘 할 순서를 받아요</span></div>
           <div><span class="k">Body / 16</span><span style="font-size:16px">세안 후 1분 안에 보습제를 바르면 당김이 덜해요.</span></div>
           <div><span class="k">Label / 12</span><span style="font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.22em">ROUTINE · AM · 3 / 5</span></div>
@@ -476,7 +479,7 @@ td .mono { color: var(--mute); }
             <tbody>
               <tr><td>SCATTER</td><td>첫 화면, 빈 상태</td><td>천천히 떠다니는 회전. 사용자가 조작하지 않아도 살아 있음</td><td class="mono">상시 · 0.4–0.9 rad/s</td></tr>
               <tr><td>FLATTEN · ALIGN</td><td>화면 전환, 로딩</td><td>음영이 빠지고 한 줄로 정렬. 스크롤을 따라가며 진행</td><td class="mono">스크롤 연동 · cubic in-out</td></tr>
-              <tr><td>FACE</td><td>결과 화면 등장</td><td>사선이 펴지며 정면. 정보가 &lsquo;확정&rsquo;되는 순간</td><td class="mono">240ms · ease-out</td></tr>
+              <tr><td>LOCK</td><td>결과 화면 등장</td><td>간격이 좁혀지며 맞물림. 정보가 &lsquo;확정&rsquo;되는 순간</td><td class="mono">240ms · ease-out</td></tr>
               <tr><td>BOOT</td><td>루틴 체크, 목표 달성</td><td>맞닿은 쪽(위)에서 아래로 원형으로 번짐. 튀거나 반짝이지 않음</td><td class="mono">320ms · ease-out</td></tr>
             </tbody>
           </table>
@@ -527,7 +530,7 @@ td .mono { color: var(--mute); }
               <div class="check"><span class="dots"><i class="on"></i><i class="day"></i></span>자외선 차단 <span class="small" style="margin-left:auto">지금</span></div>
               <div class="check"><span class="dots"><i></i><i class="day"></i></span>저녁 세안</div>
             </div>
-            <p class="note">체크박스 대신 작은 콜론. 누르면 아래 사각형이 물들어요.</p>
+            <p class="note">체크박스 대신 작은 콜론. 누르면 아래 조각이 물들어요.</p>
           </div>
           <div class="app">
             <p class="label">GOALS · D-day</p>
@@ -561,10 +564,10 @@ td .mono { color: var(--mute); }
       <div class="body">
         <h2>하지 않아요</h2>
         <div class="donts">
-          <div class="dont"><div class="v"><span class="wordmark">RE<span style="color:var(--signal)">:</span>BOOT</span></div><p>글꼴의 둥근 콜론(:)으로 대신하기. 사각형 두 개로 그려요.</p></div>
-          <div class="dont"><div class="v"><span class="wordmark">RE<span style="display:inline-grid;gap:4px;vertical-align:middle;margin:0 6px"><i style="display:block;width:6px;height:6px;background:#111"></i><i style="display:block;width:6px;height:6px;background:#ff5a1f"></i></span>BOOT</span></div><p>위아래 순서 뒤집기. 다음(오렌지)이 위예요.</p></div>
-          <div class="dont"><div class="v"><span class="wordmark" style="background:linear-gradient(90deg,#ff5a1f,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent">RE:BOOT</span></div><p>그라데이션 · 다른 색 입히기.</p></div>
-          <div class="dont"><div class="v"><span class="wordmark" style="transform:scaleX(1.4);display:inline-block">RE:BOOT</span></div><p>늘이기 · 기울이기 · 외곽선만 남기기.</p></div>
+          <div class="dont"><div class="v"><span class="wordmark">RE<span style="color:var(--signal)">:</span>BOOT</span></div><p>글꼴의 콜론(:)이나 네모 두 개로 대신하기. 언제나 육각형 두 조각이에요.</p></div>
+          <div class="dont"><div class="v"><span class="wordmark">RE<i class="cm" style="background:linear-gradient(currentColor 50%,var(--signal) 50%)"></i>BOOT</span></div><p>위아래 순서 뒤집기. 다음(오렌지)이 위예요.</p></div>
+          <div class="dont"><div class="v"><span class="wordmark" style="background:linear-gradient(90deg,#ff5a1f,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent">RE<i class="cm" style="background:linear-gradient(#a855f7,#ff5a1f)"></i>BOOT</span></div><p>그라데이션 · 다른 색 입히기.</p></div>
+          <div class="dont"><div class="v"><span class="wordmark" style="transform:scaleX(1.4);display:inline-block">RE<i class="cm"></i>BOOT</span></div><p>늘이기 · 기울이기 · 외곽선만 남기기.</p></div>
         </div>
       </div>
     </div>
@@ -574,8 +577,8 @@ td .mono { color: var(--mute); }
 
 <footer class="footer">
   <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline">
-    <span class="wordmark" style="font-size:28px">RE<span class="cl">:</span>BOOT</span>
-    <p class="small"><a href="/" style="color:inherit">rebootyourself · 홈으로</a> · KHUN STUDIO 독립 프로젝트 · 브랜드 가이드 초안 v2.0 · 국방부 · 군과 관계없음</p>
+    <span class="wordmark" style="font-size:28px">RE<i class="cm"></i>BOOT</span>
+    <p class="small"><a href="/" style="color:inherit">rebootyourself · 홈으로</a> · KHUN STUDIO 독립 프로젝트 · 브랜드 가이드 초안 v2.1 · 국방부 · 군과 관계없음</p>
   </div>
 </footer>
 
@@ -603,7 +606,7 @@ td .mono { color: var(--mute); }
     return [x, y, z];
   }
   function cube(c) {
-    var O = .7071;
+    var O = Math.SQRT1_2;
     var pts = VERTS.map(function (v) {
       var r = rot(v, c.rx, c.ry, c.rz), sc = lerp(1, 4.2 / (4.2 + r[2]), c.persp);
       return { X: c.x + (r[0] * sc + c.k * r[2] * O) * c.half, Y: c.y + (r[1] * sc - c.k * r[2] * O) * c.half, z: r[2] };
@@ -625,20 +628,20 @@ td .mono { color: var(--mute); }
     });
     g.restore();
     if (c.dye > 0) {
-      var top = c.y - c.half * 1.15, R = Math.max(1, c.half * 4.2 * c.dye);
+      var top = c.y - c.half * 2, R = Math.max(1, c.half * 6.6 * c.dye);
       var grd = g.createRadialGradient(c.x, top, 0, c.x, top, R);
       grd.addColorStop(0, 'rgba(255,90,31,1)'); grd.addColorStop(.72, 'rgba(255,90,31,1)'); grd.addColorStop(1, 'rgba(255,90,31,0)');
-      g.fillStyle = grd; paths.forEach(function (p) { g.fill(p); });
+      g.fillStyle = g.strokeStyle = grd; g.lineWidth = 1.5; paths.forEach(function (p) { g.fill(p); g.stroke(p); });
     }
   }
   var W = 0, H = 0, dpr = 1;
   function resize() { dpr = Math.min(2, devicePixelRatio || 1); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
   function render(p, ts) {
-    var small = W < 600, half0 = Math.min(W, H) * (small ? .1 : .085), fin = Math.min(W, H) * .1, gap = fin * .7;
+    var small = W < 600, half0 = Math.min(W, H) * (small ? .1 : .085), fin = Math.min(W, H) * .24;
     var tMove = ease(seg(p, .02, .36)), tFlat = ease(seg(p, .2, .4)), tAlign = ease(seg(p, .1, .4)),
-        tStack = ease(seg(p, .42, .58)), tFront = ease(seg(p, .62, .74)), tDye = out(seg(p, .78, .92));
-    var half = lerp(lerp(half0, half0 * .85, tMove), fin / 2, tStack), k = tFlat * (1 - tFront);
-    var sep = lerp(half * 2 * (1 + k) + gap, fin + gap, tFront), cx = W / 2, cy = H / 2, bob = 1 - tAlign;
+        tStack = ease(seg(p, .42, .58)), tLock = ease(seg(p, .62, .74)), tDye = out(seg(p, .78, .92));
+    var half = lerp(lerp(half0, half0 * .85, tMove), fin / 4, tStack), k = tFlat * Math.SQRT2;
+    var sep = half * 4 * lerp(1.5, 7 / 6, tLock), cx = W / 2, cy = H / 2, bob = 1 - tAlign;
     var ax = lerp(lerp(W * (small ? .2 : .24), W / 2 - half * 3.2, tMove) + Math.sin(ts * .9) * 10 * bob, cx, tStack);
     var ay = lerp(lerp(H * .72, H / 2 + half * 2.2, tMove) + Math.cos(ts * .7) * 12 * bob, cy + sep / 2, tStack);
     var bx = lerp(lerp(W * (small ? .8 : .76), W / 2 + half * 3.2, tMove) + Math.sin(ts * .8 + 2) * 10 * bob, cx, tStack);

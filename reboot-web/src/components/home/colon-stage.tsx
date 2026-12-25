@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 // 매일의 콜론: 위 큐브 = 아침, 아래 큐브 = 저녁. 체크한 만큼 주황색이 차오르고,
-// 둘 다 차면 정면으로 돌아 RE:BOOT가 완성된다 (홈 히어로의 마지막 장면과 같다).
+// 둘 다 차면 음영이 빠지며 로고의 콜론이 되고 RE:BOOT가 완성된다 (홈 히어로의 마지막 장면과 같다).
 
 type P = [number, number];
 const WHITE = ["#f2f2f0", "#a9a8a4", "#ffffff"]; // 앞 · 옆 · 위
@@ -20,13 +20,19 @@ function face(g: CanvasRenderingContext2D, color: string, pts: P[]) {
   g.stroke();
 }
 
-/** 앞면 왼쪽 위가 (x, y), 한 변 s, 사선 깊이 d, 채움 r(0~1) */
-function cube(g: CanvasRenderingContext2D, x: number, y: number, s: number, d: number, r: number) {
+/** 두 색 사이 */
+function blend(a: string, b: string, t: number) {
+  const ch = (c: string, i: number) => parseInt(c.slice(i, i + 2), 16);
+  return `rgb(${[1, 3, 5].map((i) => Math.round(ch(a, i) + (ch(b, i) - ch(a, i)) * t)).join(",")})`;
+}
+
+/** 앞면 왼쪽 위가 (x, y), 한 변 s, 사선 깊이 d, 채움 r(0~1), 평면 정도 f(0=입체, 1=로고 실루엣) */
+function cube(g: CanvasRenderingContext2D, x: number, y: number, s: number, d: number, r: number, f: number) {
   const block = (h: number, c: string[], top: boolean) => {
     const t = y + s - h;
     if (d > 0.3) {
-      face(g, c[1], [[x + s, t], [x + s + d, t - d], [x + s + d, y + s - d], [x + s, y + s]]);
-      if (top) face(g, c[2], [[x, t], [x + d, t - d], [x + s + d, t - d], [x + s, t]]);
+      face(g, blend(c[1], c[0], f), [[x + s, t], [x + s + d, t - d], [x + s + d, y + s - d], [x + s, y + s]]);
+      if (top) face(g, blend(c[2], c[0], f), [[x, t], [x + d, t - d], [x + s + d, t - d], [x + s, t]]);
     }
     face(g, c[0], [[x, t], [x + s, t], [x + s, y + s], [x, y + s]]);
   };
@@ -77,21 +83,22 @@ export function ColonStage({ am, pm, centered = false, className = "" }: { am: n
       const inner = Math.min(W, 1160); // .wrap과 같은 폭
       const right = (W + inner) / 2 - (wide ? 40 : 20);
 
-      const fs = wide ? 112 : Math.min(84, W * 0.21);
+      const fs = wide ? 112 : Math.min(84, W * 0.2);
       g.font = `700 ${fs}px ${FONT}`;
       const re = g.measureText("RE").width, boot = g.measureText("BOOT").width;
-      const s1 = fs * 0.17, pad = fs * 0.12;
-      const x1 = (W - (re + boot + s1 + pad * 2)) / 2 + re + pad;
-      const cap = fs * 0.7, base = H * 0.5 + cap / 2 - 8;
+      // 로고 비율: 글자 높이 = 조각 6 + 간격 1 + 조각 6, 옆 여백은 글자 높이의 4분의 1쯤 (글꼴 자체 여백을 뺀 값)
+      const cap = fs * 0.7, m1 = cap * 6 / 13, s1 = m1 / 2, padL = fs * 0.146, padR = fs * 0.09;
+      const x1 = (W - (re + boot + m1 + padL + padR)) / 2 + re + padL;
+      const base = H * 0.5 + cap / 2 - 8;
 
       const s0 = centered ? Math.min(110, H * 0.27) : wide ? 90 : Math.min(76, W * 0.195);
       const d0 = s0 * 0.34, gap = d0 + 14;
       const x0 = centered ? (W - s0 - d0) / 2 : right - s0 - d0;
       const y0 = (H - (s0 * 2 + gap + d0)) / 2 + d0 - (centered ? 0 : 4);
-      const s = mix(s0, s1), d = mix(d0, 0), x = mix(x0, x1);
-      const yA = mix(y0, base - cap * 0.9), yP = mix(y0 + s0 + gap, base - s1 - cap * 0.02);
-      cube(g, x, yP, s, d, cur.pm);
-      cube(g, x, yA, s, d, cur.am);
+      const s = mix(s0, s1), d = mix(d0, s1), x = mix(x0, x1);
+      const yA = mix(y0, base - cap + s1), yP = mix(y0 + s0 + gap, base - s1);
+      cube(g, x, yP, s, d, cur.pm, f);
+      cube(g, x, yA, s, d, cur.am, f);
 
       if (!centered && f < 0.5) {
         g.globalAlpha = 1 - f * 2;
@@ -108,8 +115,8 @@ export function ColonStage({ am, pm, centered = false, className = "" }: { am: n
         g.fillStyle = "#fff";
         g.font = `700 ${fs}px ${FONT}`;
         const off = (1 - f) * 40;
-        g.fillText("RE", x1 - pad - re - off, base);
-        g.fillText("BOOT", x1 + s1 + pad + off, base);
+        g.fillText("RE", x1 - padL - re - off, base);
+        g.fillText("BOOT", x1 + m1 + padR + off, base);
         g.globalAlpha = 1;
       }
       last = moving ? now : 0;

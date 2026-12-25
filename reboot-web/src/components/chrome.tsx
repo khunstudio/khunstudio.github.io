@@ -5,11 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
+import { ColonMark } from "./colon-mark";
 
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`display not-italic ${className}`} style={{ textTransform: "none", letterSpacing: "0.01em" }}>
-      RE<span className="colon">:</span>BOOT
+    <span role="img" aria-label="RE:BOOT" className={`display not-italic ${className}`} style={{ textTransform: "none", letterSpacing: "0.01em" }}>
+      RE<ColonMark />BOOT
     </span>
   );
 }
@@ -146,7 +147,7 @@ export function Footer() {
       <div className="wrap pb-10">
         <a href="/brand/" className="group flex flex-wrap items-center justify-between gap-4 rounded-[16px] border border-ink-line px-6 py-5 transition-colors hover:border-white/40">
           <span className="flex items-center gap-4">
-            <span className="grid gap-[5px]" aria-hidden="true"><i className="block h-3 w-3 bg-signal" /><i className="block h-3 w-3 bg-white transition-colors group-hover:bg-signal" /></span>
+            <ColonMark solo className="text-[34px] text-white" />
             <span>
               <span className="block font-display text-[13px] font-semibold tracking-[.2em] text-ink-mute">BRAND BOOK</span>
               <span className="mt-1 block text-[16px] font-bold text-white">YESTERDAY : NEXT, RE:BOOT의 콜론 이야기</span>

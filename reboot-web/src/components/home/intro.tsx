@@ -1,3 +1,4 @@
+import { ColonMark } from "@/components/colon-mark";
 import { crewOpen } from "@/lib/crew-config";
 import Link from "next/link";
 import { GUIDES } from "@/content/guides";
@@ -120,7 +121,7 @@ export function HomeIntro() {
             <li data-rv style={{ ["--d" as string]: "270ms" }}>
               <Link href="/care/life/" className="area-tile">
                 <div className="flex aspect-[4/5] flex-col justify-between rounded-[12px] bg-ink p-4 text-white">
-                  <p className="display mt-6 text-center text-[clamp(34px,9vw,60px)] whitespace-nowrap">06<span className="colon">:</span>00</p>
+                  <p className="display mt-6 text-center text-[clamp(34px,9vw,60px)] whitespace-nowrap">06<ColonMark />00</p>
                   <div>
                     <p className="display text-[34px]">LIFE</p>
                     <p className="mt-1 text-[14px] font-bold">생활습관 · 장벽 리듬</p>

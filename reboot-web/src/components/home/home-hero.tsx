@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
+import { ColonMark } from "@/components/colon-mark";
 
 // 메인 히어로: 스크롤로 진행되는 한 편의 장면.
 // 1) 흰 큐브(지금)와 오렌지 큐브(다음)가 3D로 유기적으로 떠다니고
 // 2) 음영이 빠지며 평면 실루엣(사선 육각형)이 되고 → 위아래로 쌓여 사선 콜론
-// 3) 정면으로 돌아 사각형 콜론 → 흰 큐브가 오렌지로 물들고 → RE · BOOT가 들어와 RE:BOOT.
+// 3) 간격이 좁혀지며 로고 비율로 맞물리고 → 흰 큐브가 오렌지로 물들고 → RE · BOOT가 들어와 RE:BOOT.
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
@@ -44,7 +45,7 @@ interface CubeState {
   x: number; y: number; // 화면 중심 좌표(px)
   half: number; // 한 변의 절반(px)
   rx: number; ry: number; rz: number;
-  k: number; // 사선 깊이(0=정면 사각형, 1=사선 육각형)
+  k: number; // 사선 깊이(0=정면 사각형, OBLIQUE=로고의 육각형)
   persp: number; // 원근 정도(1=3D, 0=평행)
   shade: number; // 음영(1=입체, 0=평면 실루엣)
   base: [number, number, number];
@@ -52,11 +53,17 @@ interface CubeState {
   glow: number;
 }
 
+// 깊이 = 앞면 한 변. 이때 실루엣이 정사각 틀을 45도로 절반씩 깎은 로고 조각과 정확히 같다.
+const OBLIQUE = Math.SQRT2;
+// 글자 높이 = 조각 6 + 간격 1 + 조각 6
+const CAP = 0.7; // Chakra Petch 대문자 높이(em)
+const PIECE = CAP * 6 / 13;
+
 const WHITE: [number, number, number] = [242, 242, 240];
 const ORANGE: [number, number, number] = [255, 90, 31];
 
 function drawCube(g: CanvasRenderingContext2D, c: CubeState) {
-  const O = 0.7071;
+  const O = Math.SQRT1_2;
   const pts = VERTS.map((v) => {
     const [x, y, z] = rotate(v, c.rx, c.ry, c.rz);
     const sc = lerp(1, 4.2 / (4.2 + z), c.persp);
@@ -93,15 +100,16 @@ function drawCube(g: CanvasRenderingContext2D, c: CubeState) {
   // 물들기: 위(오렌지 큐브와 맞닿은 쪽)에서부터 번지듯
   if (c.dye && c.dye > 0) {
     g.save();
-    const top = c.y - c.half * 1.15;
-    const R = c.half * 4.2 * c.dye;
+    const top = c.y - c.half * 2;
+    const R = c.half * 6.6 * c.dye;
     const grd = g.createRadialGradient(c.x, top, 0, c.x, top, Math.max(1, R));
     grd.addColorStop(0, "rgba(255,90,31,1)");
     grd.addColorStop(0.72, "rgba(255,90,31,1)");
     grd.addColorStop(1, "rgba(255,90,31,0)");
     g.fillStyle = grd;
     // 면마다 칠한다 (정면일 때 앞 · 뒤 면이 겹쳐 하나의 클립 경로로는 상쇄되기 때문)
-    for (const p of paths) g.fill(p);
+    g.strokeStyle = grd; g.lineWidth = 1.5;
+    for (const p of paths) { g.fill(p); g.stroke(p); }
     g.restore();
   }
 }
@@ -129,28 +137,27 @@ export function HomeHero() {
     const render = (p: number, time: number) => {
       const small = W < 720;
       const F = Math.min(small ? W * 0.2 : W * 0.15, 220);
-      const fin = F * 0.17; // 최종 콜론 사각형 한 변
-      const gap = F * 0.12;
+      const fin = F * PIECE; // 최종 콜론 조각의 너비 = 높이
       const cy = -H * 0.06;
 
       const tMove = ease(seg(p, 0.06, 0.46)); // 가까워짐
       const tFlat = ease(seg(p, 0.26, 0.46)); // 음영 · 원근이 빠지며 평면 실루엣
       const tAlign = ease(seg(p, 0.18, 0.46)); // 자유 회전 → 정렬
       const tStack = ease(seg(p, 0.46, 0.58)); // 위아래로 쌓여 사선 콜론
-      const tFront = ease(seg(p, 0.58, 0.68)); // 정면으로 → 사각형
+      const tLock = ease(seg(p, 0.56, 0.66)); // 간격이 좁혀지며 로고 비율로
       const tDye = out(seg(p, 0.64, 0.76)); // 흰 큐브가 오렌지로 물듦
       const tWord = out(seg(p, 0.72, 0.84));
       const tCopy = out(seg(p, 0.84, 0.95));
 
       const reW = (el.querySelector(".sh-re") as HTMLElement | null)?.offsetWidth ?? 0;
       const bootW = (el.querySelector(".sh-boot") as HTMLElement | null)?.offsetWidth ?? 0;
-      const shift = ((bootW - reW) / 2) * tWord;
+      const shift = ((bootW - reW - fin * 0.174) / 2) * tWord;
 
       // 크기: 시작은 크게, 쌓일 때 최종 크기로
       const start = Math.min(W, H) * (small ? 0.085 : 0.075);
-      const half = lerp(lerp(start, start * 0.85, tMove), fin / 2, tStack);
-      const k = lerp(0, 1, tFlat) * (1 - tFront);
-      const sep = lerp(half * 2 * (1 + k) + gap, fin + gap, tFront); // 위(다음) · 아래(지금) 중심 간격
+      const half = lerp(lerp(start, start * 0.85, tMove), fin / 4, tStack);
+      const k = tFlat * OBLIQUE;
+      const sep = half * 4 * lerp(1.5, 7 / 6, tLock); // 위(다음) · 아래(지금) 중심 간격
       const cx0 = W / 2 - shift, cy0 = H / 2 + cy;
 
       // 출발 위치(화면 비율) → 마주보는 중간 지점 → 콜론
@@ -242,7 +249,7 @@ export function HomeHero() {
         {/* 인트로 카피 */}
         <div className="sh-intro">
           <p className="sh-kicker">RE:BOOT YOURSELF.</p>
-          <h1 id="sh-title" className="sh-title">지금의 나와,<br />다음의 나 사이<span className="sh-title-colon">:</span></h1>
+          <h1 id="sh-title" className="sh-title">지금의 나와,<br />다음의 나 사이<ColonMark className="sh-title-colon" /></h1>
           <p className="sh-sub">지금의 나를 지우지 않고, 다음의 나를 켜는 일.</p>
         </div>
 
