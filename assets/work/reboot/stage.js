@@ -23,7 +23,7 @@
     return [x, y, z];
   }
   function cube(c) {
-    var O = .7071;
+    var O = Math.SQRT1_2;
     var pts = VERTS.map(function (v) {
       var r = rot(v, c.rx, c.ry, c.rz), sc = lerp(1, 4.2 / (4.2 + r[2]), c.persp);
       return { X: c.x + (r[0] * sc + c.k * r[2] * O) * c.half, Y: c.y + (r[1] * sc - c.k * r[2] * O) * c.half, z: r[2] };
@@ -45,20 +45,20 @@
     });
     g.restore();
     if (c.dye > 0) {
-      var top = c.y - c.half * 1.15, R = Math.max(1, c.half * 4.2 * c.dye);
+      var top = c.y - c.half * 2, R = Math.max(1, c.half * 6.6 * c.dye);
       var grd = g.createRadialGradient(c.x, top, 0, c.x, top, R);
       grd.addColorStop(0, 'rgba(255,90,31,1)'); grd.addColorStop(.72, 'rgba(255,90,31,1)'); grd.addColorStop(1, 'rgba(255,90,31,0)');
-      g.fillStyle = grd; paths.forEach(function (p) { g.fill(p); });
+      g.fillStyle = g.strokeStyle = grd; g.lineWidth = 1.5; paths.forEach(function (p) { g.fill(p); g.stroke(p); });
     }
   }
   var W = 0, H = 0, dpr = 1;
   function resize() { dpr = Math.min(2, devicePixelRatio || 1); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
   function render(p, ts) {
-    var small = W < 600, half0 = Math.min(W, H) * (small ? .1 : .085), fin = Math.min(W, H) * .1, gap = fin * .7;
+    var small = W < 600, half0 = Math.min(W, H) * (small ? .1 : .085), fin = Math.min(W, H) * .24;
     var tMove = ease(seg(p, .02, .36)), tFlat = ease(seg(p, .2, .4)), tAlign = ease(seg(p, .1, .4)),
-        tStack = ease(seg(p, .42, .58)), tFront = ease(seg(p, .62, .74)), tDye = out(seg(p, .78, .92));
-    var half = lerp(lerp(half0, half0 * .85, tMove), fin / 2, tStack), k = tFlat * (1 - tFront);
-    var sep = lerp(half * 2 * (1 + k) + gap, fin + gap, tFront), cx = W / 2, cy = H / 2, bob = 1 - tAlign;
+        tStack = ease(seg(p, .42, .58)), tLock = ease(seg(p, .62, .74)), tDye = out(seg(p, .78, .92));
+    var half = lerp(lerp(half0, half0 * .85, tMove), fin / 4, tStack), k = tFlat * Math.SQRT2;
+    var sep = half * 4 * lerp(1.5, 7 / 6, tLock), cx = W / 2, cy = H / 2, bob = 1 - tAlign;
     var ax = lerp(lerp(W * (small ? .2 : .24), W / 2 - half * 3.2, tMove) + Math.sin(ts * .9) * 10 * bob, cx, tStack);
     var ay = lerp(lerp(H * .72, H / 2 + half * 2.2, tMove) + Math.cos(ts * .7) * 12 * bob, cy + sep / 2, tStack);
     var bx = lerp(lerp(W * (small ? .8 : .76), W / 2 + half * 3.2, tMove) + Math.sin(ts * .8 + 2) * 10 * bob, cx, tStack);

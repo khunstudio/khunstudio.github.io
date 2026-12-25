@@ -1457,7 +1457,12 @@ body::before {
 .rb-who--next b { color: #ff5a1f; }
 .rb-who p { margin: 8px 0 0 !important; font-size: 14.5px !important; color: #d0cfca !important; }
 .rb-who span { display: block; margin-top: 12px; font-size: 12px; color: #9b9a95; }
-.rb-mid { display: grid; place-content: center; gap: 9px; } .rb-mid i { display: block; width: 12px; height: 12px; background: #ff5a1f; }
+.rb-mid { display: grid; place-content: center; font-size: 64px; color: #fff; } .rb-mid .rb-cm { margin: 0; }
+/* 로고의 콜론: 정사각형이 입체로 일어서는 순간, 육각형 두 조각 (6 : 1 : 6) */
+.bk--rb { --rb-hex: polygon(50% 0, 100% 0, 100% 50%, 50% 100%, 0 100%, 0 50%); }
+.rb-cm { display: inline-block !important; width: .3231em !important; height: .7em !important; margin: 0 .09em 0 .146em; background: linear-gradient(#ff5a1f 50%, currentColor 50%) !important; clip-path: polygon(50% 0, 100% 0, 100% 23.077%, 50% 46.154%, 50% 53.846%, 100% 53.846%, 100% 76.923%, 50% 100%, 0 100%, 0 76.923%, 50% 53.846%, 50% 46.154%, 0 46.154%, 0 23.077%); }
+.rb-mark--sig .rb-cm { background: linear-gradient(#fff 50%, currentColor 50%) !important; }
+.rb-who .rb-sq { width: 48px; height: 48px; clip-path: var(--rb-hex); }
 .rb-quote { margin: 20px 0 0 !important; font-size: clamp(22px, 2.6vw, 32px) !important; font-weight: 700; letter-spacing: -.025em; line-height: 1.4; color: var(--fg) !important; }
 .rb-spec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .rb-fig { border-radius: var(--r); background: #fff; padding: 18px; } .rb-fig svg { display: block; width: 100%; height: auto; }
@@ -1469,9 +1474,9 @@ body::before {
 .rb-states code { font-family: var(--mono); font-size: 12px; color: #9b9a95; } .rb-states b { font-family: "Chakra Petch", var(--sans); font-size: 17px; letter-spacing: .08em; }
 .rb-states p { margin: 0 !important; font-size: 14px !important; color: #cfcec9 !important; }
 .rb-c { color: #ff5a1f; }
-.rb-dots { display: inline-grid; gap: 6px; width: 20px; flex: none; }
-.rb-dots i { display: block; width: 20px; height: 20px; border: 2px solid #fff; }
-.rb-dots i.on { background: #ff5a1f; border-color: #ff5a1f; } .rb-dots i.day { background: #fff; }
+.rb-dots { display: inline-grid; gap: 3px; width: 20px; flex: none; }
+.rb-dots i { display: block; width: 20px; height: 20px; background: #4a4a47; clip-path: var(--rb-hex); }
+.rb-dots i.on { background: #ff5a1f; } .rb-dots i.day { background: #fff; }
 .rb-marks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .rb-mark { border-radius: var(--r); min-height: 180px; display: grid; place-items: center; align-content: center; gap: 12px; padding: 28px 16px; text-align: center; }
 .rb-mark > span:last-child { font-family: var(--mono); font-size: 11px; opacity: .6; }
@@ -1499,7 +1504,7 @@ body::before {
 .rb-demo { border-radius: 12px; padding: 14px; background: #111; border: 1px solid #2e2e2c; }
 .rb-demo > p { display: flex; align-items: center; gap: 10px; margin: 0 !important; padding: 8px 0; border-bottom: 1px solid #2e2e2c; font-size: 14px !important; color: #fff !important; }
 .rb-demo > p:last-child { border-bottom: 0; }
-.rb-demo .rb-dots { width: 10px; gap: 3px; } .rb-demo .rb-dots i { width: 10px; height: 10px; border-width: 1.5px; }
+.rb-demo .rb-dots { width: 11px; gap: 2px; } .rb-demo .rb-dots i { width: 11px; height: 11px; }
 .rb-demo em { margin-left: auto; font-style: normal; font-size: 12px; color: #9b9a95; } .rb-demo small { font-size: 12px; color: #9b9a95; }
 .rb-demo p.rb-dd { display: block; border: 0; font-family: "Chakra Petch", var(--sans); font-weight: 700; font-size: 44px !important; line-height: 1; padding: 4px 0 0; }
 .rb-tags { flex-wrap: wrap; } .rb-tags span { font-size: 12px; border: 1px solid #2e2e2c; border-radius: 999px; padding: 3px 10px; color: #d0cfca; }
@@ -1768,6 +1773,7 @@ body::before {
 .rb-units, .rb-px, .rb-harness { display: grid; gap: 12px; margin-top: 16px; }
 .rb-units { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .rb-px { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rb-px--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .rb-harness { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .rb-units > div, .rb-px > div, .rb-harness > div, .rb-kv > div, .rb-state2 > div { border-radius: var(--r, 18px); padding: 20px; background: #111; border: 1px solid #2e2e2c; color: #fff; }
 .rb-units .rb-sq { width: 28px; height: 28px; background: #fff; }
