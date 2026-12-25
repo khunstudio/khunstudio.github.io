@@ -3,6 +3,16 @@
 // - 홈: 인트로에서 로고가 완성되면 뛰기 시작
 // - 케이스 페이지: BEFORE 구간에서는 평평하다가 RE:VIBE부터 뜁니다
 (() => {
+  // 케이스 페이지 주소에 섹션(#film 등)이 붙어 있으면, 이미지가 늦게 떠서 밀려도 그 섹션에 맞춰 둡니다. 직접 움직이면 멈춥니다.
+  const target = location.pathname.includes('/work/') && document.getElementById(location.hash.slice(1));
+  if (target) {
+    const watch = new ResizeObserver(() => target.scrollIntoView({ behavior: 'instant' }));
+    watch.observe(document.body);
+    const stop = () => watch.disconnect();
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => addEventListener(type, stop, { once: true, passive: true }));
+    setTimeout(stop, 8000);
+  }
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bar = document.createElement('div');
   bar.className = 'vitalbar';
