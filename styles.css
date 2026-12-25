@@ -1773,6 +1773,10 @@ body::before {
 .rb-units, .rb-px, .rb-harness { display: grid; gap: 12px; margin-top: 16px; }
 .rb-units { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .rb-px { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rb-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.rb-shots figure { margin: 0; min-width: 0; } .rb-shots img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r); }
+.rb-shots figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); } .rb-shots b { margin-right: 10px; font-family: "Chakra Petch", var(--sans); letter-spacing: .1em; color: var(--fg); }
+@media (max-width: 767px) { .rb-shots { grid-template-columns: minmax(0, 1fr); } }
 .rb-px--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .rb-harness { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .rb-units > div, .rb-px > div, .rb-harness > div, .rb-kv > div, .rb-state2 > div { border-radius: var(--r, 18px); padding: 20px; background: #111; border: 1px solid #2e2e2c; color: #fff; }
