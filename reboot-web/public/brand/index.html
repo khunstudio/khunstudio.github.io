@@ -130,6 +130,8 @@ input[type=range] { width: 100%; accent-color: var(--signal); }
 /* 사선 육각 */
 .shift-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .shift { border: 1px solid #d9d8d3; border-radius: 16px; padding: 20px; background: var(--paper); min-width: 0; }
+.rise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+@media (max-width: 640px) { .rise { grid-template-columns: minmax(0, 1fr); } }
 .shift svg { width: 100%; height: 120px; display: block; }
 .shift b { display: block; margin-top: 12px; font-size: 15px; }
 .shift span { display: block; margin-top: 4px; font-size: 13.5px; color: #6e6d69; }
@@ -226,7 +228,7 @@ td .mono { color: var(--mute); }
     <h1>YESTERDAY<i class="cm"></i><br>NEXT</h1>
     <div class="cover-sub">
       <p>어제의 나를 지우지 않고,<br>다음의 나로 물들인다.</p>
-      <p class="lead">RE:BOOT의 콜론은 모서리를 사선으로 깎은 육각형 두 조각이에요. 정육면체를 비스듬히 본 실루엣이죠. 아래 흰 조각은 지금까지 쌓아 온 어제의 나, 위 오렌지 조각은 되고 싶은 다음의 나. 둘이 한 줄로 서는 순간 콜론이 완성되고, 다음의 색이 어제로 번져요. 이 책은 그 한 장면에서 로고 · 색 · 글자 · 움직임 · 말투까지 꺼내 정리한 기준이에요.</p>
+      <p class="lead">RE:BOOT의 콜론은 평면의 정사각형이 입체로 일어서는 순간을 담은 두 조각이에요. 작은 자기관리가 내 인생을 입체로 만든다는 뜻이에요. 아래 흰 조각은 지금까지 쌓아 온 어제의 나, 위 오렌지 조각은 되고 싶은 다음의 나. 둘이 한 줄로 서는 순간 콜론이 완성되고, 다음의 색이 어제로 번져요. 이 책은 그 한 장면에서 로고 · 색 · 글자 · 움직임 · 말투까지 꺼내 정리한 기준이에요.</p>
     </div>
 
     <div class="stage" aria-label="콜론이 만들어지는 다섯 단계 시연">
@@ -240,7 +242,7 @@ td .mono { color: var(--mute); }
       </div>
       <div class="phases" id="phases">
         <div class="phase"><b>01 SCATTER</b><span>입체로 흩어진 두 큐브. 아직 정리되지 않은 어제와 다음.</span></div>
-        <div class="phase"><b>02 FLATTEN</b><span>음영이 빠지고 육각형 실루엣만 남아요. 여러 면이 하나의 방향으로.</span></div>
+        <div class="phase"><b>02 FLATTEN</b><span>음영이 빠지고, 평면과 입체 사이의 윤곽만 남아요.</span></div>
         <div class="phase"><b>03 ALIGN</b><span>위아래로 한 줄. 다음이 위, 어제가 아래.</span></div>
         <div class="phase"><b>04 LOCK</b><span>간격이 좁혀지며 맞물려요. 로고의 콜론이 되는 순간.</span></div>
         <div class="phase"><b>05 BOOT</b><span>오렌지가 맞닿은 곳부터 번져 흰 조각까지 켜져요.</span></div>
@@ -284,8 +286,16 @@ td .mono { color: var(--mute); }
     <div class="wrap chapter-grid">
       <div class="rail"><div class="num">02</div><div class="name">The Mark</div></div>
       <div class="body">
-        <h2>콜론의 구조</h2>
-        <p class="lead">워드마크의 콜론은 글꼴의 문장부호도, 네모 두 개도 아니에요. 정사각 틀의 왼쪽 위와 오른쪽 아래를 45도로 깎은 육각형 두 조각이에요. 글자 높이를 13칸으로 나눈 한 칸(u)에서 모든 치수가 나와요.</p>
+        <h2>평면이 입체가 되는 순간</h2>
+        <p class="lead">행동의 가장 작은 단위는 정사각형 블록 하나예요. 세안하기, 보습제 바르기 같은 것. 그 블록이 실천으로 옮겨지면 두께가 생기고, 매일 쌓이면 삶이 입체가 돼요. 로고의 조각은 정사각형이 정육면체로 일어서는 그 사이를 붙잡은 모양이에요.</p>
+        <div class="rise">
+          <div class="shift"><svg viewBox="0 0 120 120" role="img" aria-label="정사각형 블록"><polygon points="60,24 96,24 96,60 60,96 24,96 24,60" fill="none" stroke="#9b9a95" stroke-width="1" stroke-dasharray="3 3"/><rect x="24" y="60" width="36" height="36" fill="#ff5a1f"/></svg><b>2D · 블록</b><span>행동 하나. 자기관리의 최소 단위.</span></div>
+          <div class="shift"><svg viewBox="0 0 120 120" role="img" aria-label="로고 조각"><polygon points="60,24 96,24 96,60 60,96 24,96 24,60" fill="#ff5a1f"/></svg><b>2D → 3D · 로고</b><span>블록이 일어서는 순간. 두 조각이 모여 콜론.</span></div>
+          <div class="shift"><svg viewBox="0 0 120 120" role="img" aria-label="정육면체"><polygon points="24,60 60,24 96,24 60,60" fill="#ff8a5c"/><polygon points="60,60 96,24 96,60 60,96" fill="#d8460f"/><rect x="24" y="60" width="36" height="36" fill="#ff5a1f"/></svg><b>3D · 큐브</b><span>실천이 쌓인 입체적인 나.</span></div>
+        </div>
+        <p class="quote">자기관리는 목적이 아니라,<br>내 인생을 입체로 만드는 수단이에요.</p>
+        <h2 style="margin-top:56px">콜론의 구조</h2>
+        <p class="lead">워드마크의 콜론은 글꼴의 문장부호도, 네모 두 개도 아니에요. 정사각형 블록을 오른쪽 위로 자기 한 변만큼 밀어 올린 윤곽, 곧 육각형 두 조각이에요. 글자 높이를 13칸으로 나눈 한 칸(u)에서 모든 치수가 나와요.</p>
         <div class="spec">
           <div class="figure">
             <svg viewBox="0 0 360 300" role="img" aria-label="콜론 구조 도면: 정사각 틀 6u를 45도로 깎은 육각형 두 조각, 간격 1u, 오렌지가 위">
@@ -312,11 +322,11 @@ td .mono { color: var(--mute); }
           </div>
           <dl class="rules">
             <div><dt>모듈</dt><dd style="margin:0">u = 대문자 높이(F)의 13분의 1</dd></div>
-            <div><dt>조각</dt><dd style="margin:0">가로 6u · 세로 6u. 왼쪽 위와 오른쪽 아래를 변의 절반(3u)씩 45도로 깎아요.</dd></div>
+            <div><dt>조각</dt><dd style="margin:0">가로 6u · 세로 6u. 블록 한 변 3u에 깊이 3u, 사선은 45도.</dd></div>
             <div><dt>간격</dt><dd style="margin:0">두 조각 사이 1u. 6 + 1 + 6 = 13u로 글자의 위아래 끝과 딱 맞아요.</dd></div>
             <div><dt>순서 · 색</dt><dd style="margin:0">오렌지(다음)가 위, 어제가 아래. 아래 조각은 글자색을 따르고, 사진 위에서는 흰색을 써요. 뒤집지 않아요.</dd></div>
             <div><dt>여백</dt><dd style="margin:0">E와 B까지 각각 약 3u.</dd></div>
-            <div><dt>방향</dt><dd style="margin:0">사선은 언제나 오른쪽 위로 올라가요. 좌우로 뒤집거나 돌리지 않아요.</dd></div>
+            <div><dt>방향</dt><dd style="margin:0">블록은 언제나 오른쪽 위로 일어서요. 좌우로 뒤집거나 돌리지 않아요.</dd></div>
           </dl>
         </div>
       </div>
@@ -387,7 +397,7 @@ td .mono { color: var(--mute); }
       <div class="rail"><div class="num">05</div><div class="name">Shift Shape</div></div>
       <div class="body">
         <h2>로고 조각을 화면으로 꺼내기</h2>
-        <p class="lead">조각은 큐브를 비스듬히 본 실루엣(앞면 + 오른쪽 위로 같은 길이만큼 밀린 뒷면)이에요. 로고와 똑같은 모양 그대로 진행 표시와 배경에도 써요. 새 도형을 만들지 않아요.</p>
+        <p class="lead">일어서는 블록, 곧 로고 조각을 모양 그대로 진행 표시와 배경에도 써요. 새 도형을 만들지 않아요.</p>
         <div class="shift-row">
           <div class="shift">
             <svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="20,100 20,60 60,20 100,20 100,60 60,100" fill="#ff5a1f"/></svg>
