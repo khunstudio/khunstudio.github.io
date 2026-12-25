@@ -35,14 +35,16 @@ export function HomeIntro() {
             <span className="text-mute">뭘 할지 알려주고, 했는지 같이 기록할게요.</span>
           </p>
         </div>
+        <div className="wrap mt-14 md:mt-20" data-rv><Photo name="kv-beam" alt="오렌지 배경 앞, 눈가에만 흰 빛 한 줄기가 비친 남자의 얼굴" sizes="large" position="55% 40%" className="kv-wide" /></div>
       </section>
 
       {/* 2.5 철학 + 깊이 */}
-      <section className="t-sec band-ink">
-        <div className="wrap">
+      <section className="t-sec band-ink kv-believe">
+        <Photo name="kv-glow" alt="어두운 배경에서 어깨와 머리 윤곽을 따라 오렌지빛이 번지는 검정 티셔츠의 남자" sizes="large" position="50% 30%" className="kv-side" />
+        <div className="wrap relative">
           <p className="t-k" data-rv>WHAT WE BELIEVE</p>
           <h2 className="t-xl mt-4" data-rv>챙기는 남자가<br />기본값이 되도록.</h2>
-          <p className="t-sub mt-6 max-w-2xl" data-rv>&lsquo;남자가 무슨 로션이야&rsquo;는 핑계예요. 선크림 · 보습 · 성분을 따지는 건 성별이 아니라 태도의 문제예요. 포장 말고 뒷면 성분표로 고르고, 여성용으로 나온 제품도 맞으면 그냥 써요.</p>
+          <p className="t-sub mt-6 max-w-xl" data-rv>&lsquo;남자가 무슨 로션이야&rsquo;는 핑계예요. 선크림 · 보습 · 성분을 따지는 건 성별이 아니라 태도의 문제예요. 포장 말고 뒷면 성분표로 고르고, 여성용으로 나온 제품도 맞으면 그냥 써요.</p>
           <ul className="mt-12 grid gap-3 md:grid-cols-3">
             {[
               { href: "/skin/", k: "01 SKIN TYPE", t: "내 피부 타입부터", d: "6문항 셀프 체크 → 맞는 성분 · 제품 종류 · 루틴 추가" },
@@ -72,6 +74,7 @@ export function HomeIntro() {
       {/* 4. D+ */}
       <section className="t-sec band-ink">
         <div className="wrap text-center">
+          <Photo name="kv-rim" alt="턱선은 오렌지빛, 뒷머리와 어깨는 흰 입자의 빛으로 드러난 남자의 옆모습" sizes="large" className="kv-fade" />
           <p className="t-k" data-rv>SELF UPDATE</p>
           <h2 className="t-xl mt-4" data-rv>남은 날 말고,<br />쌓인 날을 세요.</h2>
           <div className="mt-14" data-rv><DPlusCount /></div>

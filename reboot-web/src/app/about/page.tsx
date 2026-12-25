@@ -1,4 +1,5 @@
 import { ColonMark } from "@/components/colon-mark";
+import { Photo } from "@/components/photo";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -8,7 +9,8 @@ export default function AboutPage() {
   return (
     <>
       <section className="band-ink">
-        <div className="wrap-narrow py-14 md:py-20">
+        <Photo name="kv-fly" alt="오렌지와 흰빛이 흐르는 공간을 가르며 나아가는, 검정 수트와 고글 차림의 남자" sizes="large" priority position="70% 35%" className="kv-top" />
+        <div className="wrap-narrow pt-10 pb-14 md:pt-14 md:pb-20">
           <p className="eyebrow">ABOUT</p>
           <p className="display mt-5 text-[56px] sm:text-[80px]">RE<ColonMark />BOOT<br />YOURSELF.</p>
           <h1 className="mt-5 text-[22px] font-extrabold tracking-tight sm:text-[28px]">군 생활에서 시작해, 일상으로 이어지는 자기관리</h1>
@@ -19,6 +21,8 @@ export default function AboutPage() {
           <h2>왜 시작했나요</h2>
           <p>RE:BOOT는 운영자의 공군 복무 경험에서 출발했어요. 입대 전에는 무엇을 준비해야 할지 몰랐고, 복무 중에는 어떤 관리가 나에게 맞는지 몰랐고, 전역하면 쌓아 온 습관이 끊기기 쉬웠어요.</p>
           <p>이건 아직 검증 전의 가설이에요. 입대 예정자 · 복무 중인 사람 · 전역자 · 일반 사용자와 이야기하며 확인하고 고쳐 나갈게요.</p>
+          <h2>이름과 로고</h2>
+          <p>자기관리의 가장 작은 단위는 행동 하나, 정사각형 블록이에요. 로고의 콜론은 그 평면의 블록이 입체로 일어서는 순간을 담았어요. 자기관리가 내 인생을 입체로 만드는 하나의 수단이 되길 바라는 마음이에요. <a href="/brand/">브랜드북 보기</a></p>
           <h2>미션</h2>
           <p>삶의 변화 속에서 남성들이 스스로를 돌보고, 서로의 경험을 나누며, 각자의 일상을 더 나은 방향으로 만들어 가도록 돕습니다.</p>
           <h2>이렇게 운영해요</h2>

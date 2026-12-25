@@ -130,6 +130,13 @@ input[type=range] { width: 100%; accent-color: var(--signal); }
 /* 사선 육각 */
 .shift-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .shift { border: 1px solid #d9d8d3; border-radius: 16px; padding: 20px; background: var(--paper); min-width: 0; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.shot { margin: 0; min-width: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--ink-line); background: var(--ink-2); }
+.shot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.shot figcaption { padding: 16px 18px; display: grid; gap: 4px; }
+.shot b { font-family: var(--display); letter-spacing: .08em; }
+.shot span { font-size: 14px; color: #cfcec9; }
+@media (max-width: 640px) { .shots { grid-template-columns: minmax(0, 1fr); } }
 .rise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
 @media (max-width: 640px) { .rise { grid-template-columns: minmax(0, 1fr); } }
 .shift svg { width: 100%; height: 120px; display: block; }
@@ -223,7 +230,7 @@ td .mono { color: var(--mute); }
     <div class="cover-top">
       <a href="/" class="wordmark" style="font-size:22px;text-decoration:none">RE<i class="cm"></i>BOOT</a>
       <a href="/" class="back">← 홈으로</a>
-      <span class="eyebrow">Brand Book · v2.1 · 2026.12 · Draft</span>
+      <span class="eyebrow">Brand Book · v2.2 · 2026.12 · Draft</span>
     </div>
     <h1>YESTERDAY<i class="cm"></i><br>NEXT</h1>
     <div class="cover-sub">
@@ -499,11 +506,34 @@ td .mono { color: var(--mute); }
     </div>
   </section>
 
-  <!-- 09 VOICE -->
+  <!-- 09 PHOTOGRAPHY -->
+  <section class="chapter" id="photo">
+    <div class="wrap chapter-grid">
+      <div class="rail"><div class="num">09</div><div class="name">Photography</div></div>
+      <div class="body">
+        <h2>사람에게 불이 켜지는 순간</h2>
+        <p class="lead">사진의 주인공은 얼굴이 아니라 빛이에요. 타고난 모습은 그대로 두고, 그 위에 오렌지빛이 켜져요. 흰빛은 지금까지의 나, 오렌지빛은 다음의 나. 로고와 같은 약속이에요.</p>
+        <div class="shots">
+          <figure class="shot"><img src="/images/kv-beam.webp" alt="오렌지 배경 앞, 눈가에만 흰 빛 한 줄기가 비친 남자의 얼굴" loading="lazy" style="object-position:55% 40%"><figcaption><b>ON</b><span>한 줄기 빛이 닿은 곳만 깨어나요. 시작 · 체크.</span></figcaption></figure>
+          <figure class="shot"><img src="/images/kv-glow.webp" alt="어두운 배경에서 어깨와 머리 윤곽을 따라 오렌지빛이 번지는 검정 티셔츠의 남자" loading="lazy" style="object-position:50% 30%"><figcaption><b>FLOW</b><span>빛이 윤곽을 따라 번져요. 선언 · 캠페인.</span></figcaption></figure>
+          <figure class="shot"><img src="/images/kv-rim.webp" alt="턱선은 오렌지빛, 뒷머리와 어깨는 흰 입자의 빛으로 드러난 남자의 옆모습" loading="lazy" style="object-position:50% 40%"><figcaption><b>STACK</b><span>작은 입자가 모여 형태가 돼요. 기록 · 축적.</span></figcaption></figure>
+          <figure class="shot"><img src="/images/kv-fly.webp" alt="오렌지와 흰빛이 흐르는 공간을 가르며 나아가는, 검정 수트와 고글 차림의 남자" loading="lazy" style="object-position:70% 35%"><figcaption><b>RISE</b><span>평면을 벗어나 공간으로 나아가요. 소개 · 확장.</span></figcaption></figure>
+        </div>
+        <dl class="rules">
+          <div><dt>빛</dt><dd style="margin:0">오렌지(#FF5A1F)와 흰빛 두 가지만. 파랑 · 보라 네온은 쓰지 않아요.</dd></div>
+          <div><dt>인물</dt><dd style="margin:0">담담한 표정, 검정 무지 옷. 피부 결은 지우지 않아요.</dd></div>
+          <div><dt>여백</dt><dd style="margin:0">눈과 빛이 지나는 자리에는 글자를 올리지 않아요.</dd></div>
+          <div><dt>금지</dt><dd style="margin:0">전후 비교, 결점 확대, 효과를 보장하는 듯한 연출. 콘셉트 사진은 사용 결과가 아니에요.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 VOICE -->
   <div class="light">
   <section class="chapter" id="voice">
     <div class="wrap chapter-grid">
-      <div class="rail"><div class="num">09</div><div class="name">Voice</div></div>
+      <div class="rail"><div class="num">10</div><div class="name">Voice</div></div>
       <div class="body">
         <h2>옆자리 선임처럼, 기준을 말해요</h2>
         <p class="lead">해요체. 짧게. 겁주지 않고, 단정하지 않고, 대신 기준과 순서를 줘요. 모르는 건 모른다고 말해요.</p>
@@ -525,10 +555,10 @@ td .mono { color: var(--mute); }
   </section>
   </div>
 
-  <!-- 10 APPLICATIONS -->
+  <!-- 11 APPLICATIONS -->
   <section class="chapter" id="apps">
     <div class="wrap chapter-grid">
-      <div class="rail"><div class="num">10</div><div class="name">Applications</div></div>
+      <div class="rail"><div class="num">11</div><div class="name">Applications</div></div>
       <div class="body">
         <h2>서비스 안의 콜론</h2>
         <div class="apps">
@@ -566,11 +596,11 @@ td .mono { color: var(--mute); }
     </div>
   </section>
 
-  <!-- 11 DON'TS -->
+  <!-- 12 DON'TS -->
   <div class="light">
   <section class="chapter" id="donts">
     <div class="wrap chapter-grid">
-      <div class="rail"><div class="num">11</div><div class="name">Misuse</div></div>
+      <div class="rail"><div class="num">12</div><div class="name">Misuse</div></div>
       <div class="body">
         <h2>하지 않아요</h2>
         <div class="donts">
@@ -588,7 +618,7 @@ td .mono { color: var(--mute); }
 <footer class="footer">
   <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline">
     <span class="wordmark" style="font-size:28px">RE<i class="cm"></i>BOOT</span>
-    <p class="small"><a href="/" style="color:inherit">rebootyourself · 홈으로</a> · KHUN STUDIO 독립 프로젝트 · 브랜드 가이드 초안 v2.1 · 국방부 · 군과 관계없음</p>
+    <p class="small"><a href="/" style="color:inherit">rebootyourself · 홈으로</a> · KHUN STUDIO 독립 프로젝트 · 브랜드 가이드 초안 v2.2 · 국방부 · 군과 관계없음</p>
   </div>
 </footer>
 
