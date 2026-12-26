@@ -485,6 +485,32 @@ html[data-home="first"] .site-f { display: none; }
 .td-item.off .td-check { border-style: dashed; }
 .td-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding: 4px 20px; }
 .td-chips::-webkit-scrollbar { display: none; }
+/* 그날까지 준비 (타임라인) */
+.td-tl { border-radius: 18px; padding: 18px 20px; }
+.td-tl .td-item { border-top: 1px solid var(--color-ink-line); margin-top: 14px; padding: 14px 0 4px; align-items: start; min-height: 44px; }
+.td-tl .td-due + .td-due .td-item { margin-top: 12px; }
+.td-tl .td-check { border-color: #77766f; }
+.td-tl .td-item.on .td-title { color: var(--color-ink-mute); }
+.td-due-link { display: inline-block; margin-left: 48px; padding: 6px 0; font-size: 14px; }
+.td-blocks { display: flex; gap: 5px; margin-top: 9px; }
+.td-blocks i { width: 11px; height: 11px; border: 1.5px solid #77766f; }
+.td-blocks i.on { background: var(--color-signal); border-color: var(--color-signal); }
+.tl { margin-top: 16px; }
+.tl li { position: relative; padding-bottom: 18px; }
+.tl li:last-child { padding-bottom: 0; }
+.tl li:not(:last-child)::before { content: ""; position: absolute; left: 16px; top: 40px; bottom: 2px; width: 2px; background: var(--color-line); }
+.tl .tl-row { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; width: 100%; min-height: 44px; padding: 0; text-align: left; }
+.tl button.tl-row { cursor: pointer; }
+.tl li.now .td-check { border-color: var(--color-signal); border-width: 2px; }
+.tl-dot { width: 11px; height: 11px; margin-top: 4px; background: var(--color-ink); }
+.tl-pre li:last-child .tl-dot { background: var(--color-signal); }
+.tl-pre .tl-row { grid-template-columns: 11px 1fr; }
+.tl-pre li:not(:last-child)::before { left: 5px; top: 19px; bottom: -1px; width: 1px; }
+.tl-pre .tl-guide { margin-left: 25px; }
+.tl-when { display: block; font-size: 13px; color: var(--color-mute); }
+.tl-when b { color: var(--color-ink); }
+.tl-why { display: block; margin-top: 2px; font-size: 14px; line-height: 1.5; color: var(--color-mute); }
+.tl-guide { display: inline-block; margin-left: 48px; padding: 6px 0; font-size: 14px; }
 .td-first { display: flex; flex-direction: column; min-height: calc(100svh - 56px - env(safe-area-inset-top) - var(--nav-h) - env(safe-area-inset-bottom)); }
 .td-first-stage { flex: 1; width: 100%; height: 0; min-height: 230px; }
 @media (min-width: 768px) {

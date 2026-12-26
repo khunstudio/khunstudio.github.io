@@ -115,84 +115,110 @@ export function newGoal(title: string, source: LifeGoal["source"], date?: string
   };
 }
 
-export type GroomingTemplateId = "leave" | "discharge";
+export type GroomingTemplateId = "enlist" | "leave" | "discharge" | "day";
 
 export interface GroomingStep {
   daysBefore: number;
-  label: string;
+  /** 그날 할 행동 하나 */
+  title: string;
+  why: string;
+  guide?: { slug: string; label: string };
+  /** 날짜가 지났어도 늦게라도 하면 되는 일. 늦게 등록하면 오늘 할 일로 넣는다 */
+  catchUp?: boolean;
 }
 
 export interface GroomingTemplate {
   id: GroomingTemplateId;
-  title: string;
+  /** 일정 이름에 붙는 말: "1월 9일 휴가" */
+  noun: string;
   shortLabel: string;
-  desc: string;
   steps: GroomingStep[];
 }
 
-/** 휴가 · 전역 그루밍 타임라인 템플릿 (시술 권유 없음 · 회복/정착 기간을 감안한 일정 참고용) */
+const BARBER = { slug: "barber-talk", label: "원하는 머리 설명하는 법" };
+const SLEEP = { slug: "phone-night", label: "자기 전 휴대폰 줄이기" };
+
+/** 날짜까지의 준비 순서 (시술 권유 없음 · 편집 제안). 저장된 체크포인트 id가 daysBefore를 쓰므로 숫자를 함부로 바꾸지 않는다 */
 export const GROOMING_TEMPLATES: Record<GroomingTemplateId, GroomingTemplate> = {
-  leave: {
-    id: "leave",
-    title: "휴가 · 외출 그루밍 타임라인",
-    shortLabel: "휴가 · 외출 (D-14)",
-    desc: "외출·휴가 날짜에서 역산해 머리 정리와 보습 리듬을 미리 맞춰요.",
+  enlist: {
+    id: "enlist", noun: "입대", shortLabel: "입대",
     steps: [
-      { daysBefore: 14, label: "D-14 · 피부과 상담이나 회복 기간이 필요한 관리 계획이 있다면 여유 있게 일정 확인" },
-      { daysBefore: 7, label: "D-7 · 새 제품·자극 성분을 새로 켜지 않고 익숙한 보습 루틴만 유지" },
-      { daysBefore: 3, label: "D-3 · 헤어 커트·정리 (자연스럽게 자리 잡을 여유 확보)" },
-      { daysBefore: 1, label: "D-1 · 순한 보습·진정, 손톱·입술 정리, 외출복 점검" },
+      { daysBefore: 30, title: "해보고 싶던 머리 마지막으로 해보기", why: "곧 짧게 자를 머리라 지금이 가장 부담 없어요.", guide: { slug: "before-buzz", label: "머리 밀기 전에 해볼 것" } },
+      { daysBefore: 14, title: "아침 · 저녁 기본 루틴 굳히기", why: "세안과 보습을 같은 시간에 해 두면 환경이 바뀌어도 이어가기 쉬워요.", guide: { slug: "before-enlistment", label: "입대 전 습관 점검" } },
+      { daysBefore: 7, title: "입영 안내문 보고 준비물 챙기기", why: "가져갈 수 있는 물품은 안내문 기준이에요.", catchUp: true },
+      { daysBefore: 3, title: "머리 정리하고 손톱 깎기", why: "직전에 몰아서 하지 않도록 먼저 끝내요.", catchUp: true },
+      { daysBefore: 1, title: "가방 닫고 일찍 자기", why: "새로 할 건 없어요. 쉬는 게 준비예요.", guide: SLEEP },
+      { daysBefore: 0, title: "선크림 바르고 출발하기", why: "여기까지 준비했으면 충분해요. 잘 다녀와요." },
+    ],
+  },
+  leave: {
+    id: "leave", noun: "휴가", shortLabel: "휴가 · 외출",
+    steps: [
+      { daysBefore: 14, title: "머리 예약하고 하고 싶은 것 정하기", why: "피부과 상담처럼 시간이 필요한 계획이 있다면 지금 일정을 잡아요.", guide: { slug: "leave-prep", label: "상담 전에 정리해 갈 것" } },
+      { daysBefore: 7, title: "새 제품 멈추고 보습만 챙기기", why: "처음 쓰는 제품은 휴가 뒤에 시작하는 편이 안전해요.", guide: { slug: "first-leave", label: "첫 휴가 전 일주일" } },
+      { daysBefore: 3, title: "머리 다듬고 입을 옷 정하기", why: "막 자른 머리는 며칠 지나면 더 자연스러워요.", guide: BARBER, catchUp: true },
+      { daysBefore: 1, title: "손톱 정리하고 일찍 자기", why: "면도는 내일 아침에 여유 있게 해요.", guide: { slug: "hand-nail", label: "손톱과 손 관리" } },
+      { daysBefore: 0, title: "면도하고 선크림 바르고 나가기", why: "준비는 끝났어요. 재밌게 놀다 와요." },
     ],
   },
   discharge: {
-    id: "discharge",
-    title: "전역 · 중요한 날 그루밍 타임라인",
-    shortLabel: "전역 · 중요한 날 (D-30)",
-    desc: "전역이나 중요한 일정을 앞두고 피부·헤어·옷장 준비를 순서대로 나눠요.",
+    id: "discharge", noun: "전역", shortLabel: "전역",
     steps: [
-      { daysBefore: 30, label: "D-30 · 바뀔 생활 리듬에 맞춘 루틴·헤어·사복 계획 정리" },
-      { daysBefore: 14, label: "D-14 · 피부과 상담이나 회복 기간이 필요한 관리 계획이 있다면 미리 확인" },
-      { daysBefore: 7, label: "D-7 · 새 기능성 성분 시도 중단, 보습·자외선 차단 기본기 안정 유지" },
-      { daysBefore: 3, label: "D-3 · 헤어 정리 및 만남·사진용 사복 최종 점검" },
-      { daysBefore: 1, label: "D-1 · 충분한 수면, 저자극 보습, 손톱·면도 도구·외출 준비 마무리" },
+      { daysBefore: 30, title: "기르고 싶은 머리와 필요한 옷 적기", why: "한 번에 다 사지 않게 필요한 것부터 정해요.", guide: { slug: "basic-wardrobe", label: "전역 후 옷장, 기본 7벌" } },
+      { daysBefore: 14, title: "전역 후 하루 시간표 그려보기", why: "일어나는 시간이 바뀌면 루틴도 끊기기 쉬워요.", guide: { slug: "next-chapter", label: "전역 후 루틴 다시 짜기" } },
+      { daysBefore: 7, title: "새 제품 멈추고 보습만 챙기기", why: "사진 찍을 일이 많은 날이라 익숙한 것만 써요." },
+      { daysBefore: 3, title: "머리 다듬고 입고 나갈 옷 정하기", why: "막 자른 머리는 며칠 지나면 더 자연스러워요.", guide: BARBER, catchUp: true },
+      { daysBefore: 1, title: "손톱 정리하고 일찍 자기", why: "면도는 내일 아침에 여유 있게 해요.", guide: SLEEP },
+      { daysBefore: 0, title: "면도하고 선크림 바르고 나가기", why: "고생 많았어요. 이제 쌓인 날을 이어가요." },
+    ],
+  },
+  day: {
+    id: "day", noun: "중요한 날", shortLabel: "면접 · 사진 · 약속",
+    steps: [
+      { daysBefore: 14, title: "머리 예약하고 옷 입어보기", why: "수선이나 교환이 필요하면 지금 알아야 해요.", guide: BARBER },
+      { daysBefore: 7, title: "새 제품 멈추고 보습만 챙기기", why: "처음 쓰는 제품은 그날이 지난 뒤에 시작해요." },
+      { daysBefore: 3, title: "머리 다듬기", why: "막 자른 머리는 며칠 지나면 더 자연스러워요.", guide: BARBER, catchUp: true },
+      { daysBefore: 1, title: "옷 걸어두고 손톱 정리하기", why: "내일 아침에 고민할 걸 하나씩 줄여요.", guide: { slug: "interview-day", label: "전날과 당일 아침 체크" } },
+      { daysBefore: 0, title: "여유 있게 면도하고 옷깃 확인하기", why: "새로운 건 없어요. 평소대로 하면 돼요." },
     ],
   },
 };
 
-export const GROOMING_TEMPLATE_ORDER: GroomingTemplateId[] = ["leave", "discharge"];
+export const GROOMING_TEMPLATE_ORDER: GroomingTemplateId[] = ["leave", "discharge", "enlist", "day"];
+export const templateFor = (mode?: Mode): GroomingTemplateId => (mode === "prepare" ? "enlist" : mode === "service" ? "leave" : "day");
 
-/** 휴가 · 전역 그루밍 타임라인 목표 생성 (이미 지난 체크포인트는 제외) */
-export function newTimelineGoal(
-  templateId: GroomingTemplateId,
-  date: string,
-  customTitle?: string,
-  today = new Date(),
-): LifeGoal {
-  const tpl = GROOMING_TEMPLATES[templateId];
-  const title = (customTitle?.trim() || tpl.title).slice(0, 60);
+/** "1월 9일 휴가". 날짜가 들어가 같은 종류를 여러 번 넣어도 구분된다 */
+export function timelineTitle(id: GroomingTemplateId, date: string, name = ""): string {
+  const d = toDate(date);
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 ${name.trim().slice(0, 20) || GROOMING_TEMPLATES[id].noun}`;
+}
+
+/** 단계별 실제 날짜. 지난 단계는 빼고, 늦게라도 할 일은 오늘로 옮긴다 */
+export function planTimeline(id: GroomingTemplateId, date: string, today = new Date()): { step: GroomingStep; date: string }[] {
   const left = daysUntil(date, today);
-  const checkpoints: Checkpoint[] = [];
-  for (const step of tpl.steps) {
-    if (step.daysBefore >= left && left > 0) continue;
-    if (left <= 0) continue;
-    const d = new Date(toDate(date).getTime() - step.daysBefore * DAY);
-    checkpoints.push({
-      id: `gt-${templateId}-${step.daysBefore}`,
-      title: `${title} · ${step.label}`,
-      date: ymd(d),
-      done: false,
-    });
-  }
+  if (left < 0) return [];
+  return GROOMING_TEMPLATES[id].steps.flatMap((step) => {
+    if (step.daysBefore <= left) { const d = toDate(date); d.setDate(d.getDate() - step.daysBefore); return [{ step, date: ymd(d) }]; }
+    return step.catchUp && left > 0 ? [{ step, date: ymd(today) }] : [];
+  });
+}
+
+export function newTimelineGoal(id: GroomingTemplateId, date: string, name?: string, today = new Date()): LifeGoal {
+  const title = timelineTitle(id, date, name);
   return {
     id: `g-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
-    title,
-    date,
-    done: false,
-    source: "suggest",
-    checkpoints,
+    title, date, done: false, source: "suggest",
+    checkpoints: planTimeline(id, date, today).map((p) => ({ id: `gt-${id}-${p.step.daysBefore}`, title: `${title} · ${p.step.title}`, date: p.date, done: false })),
     createdAt: new Date().toISOString(),
   };
 }
+
+/** 체크포인트 id(gt-leave-7)로 단계 내용을 찾는다. 타임라인이 아니면 undefined */
+export function stepOf(cpId: string): GroomingStep | undefined {
+  const [, id, n] = /^gt-([a-z]+)-(\d+)$/.exec(cpId) ?? [];
+  return GROOMING_TEMPLATES[id as GroomingTemplateId]?.steps.find((x) => x.daysBefore === Number(n));
+}
+export const isTimeline = (g: LifeGoal) => !!g.checkpoints?.some((c) => stepOf(c.id));
 
 /** 로그인 없이 구글 캘린더 '일정 추가' 화면을 여는 링크 (종일 일정) */
 export function googleCalendarUrl(title: string, date: string, details = "RE:BOOT에서 추가한 일정"): string {

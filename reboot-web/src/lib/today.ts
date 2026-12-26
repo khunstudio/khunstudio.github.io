@@ -1,6 +1,6 @@
 import { dayKey } from "./engine.ts";
-import { ANCHOR_LABEL, daysUntil } from "./goals.ts";
-import type { RoutineItem, Slot, Store } from "./types.ts";
+import { ANCHOR_LABEL, daysUntil, isTimeline, stepOf } from "./goals.ts";
+import type { Checkpoint, LifeGoal, RoutineItem, Slot, Store } from "./types.ts";
 
 // 오늘 화면(루틴이 있는 사람의 홈) 규칙
 
@@ -34,6 +34,23 @@ export function nextDate(s: Store, today = new Date()): { title: string; date: s
     ]),
   ].filter((x) => x.date >= key).sort((a, b) => a.date.localeCompare(b.date));
   return list[0] ? { ...list[0], left: daysUntil(list[0].date, today) } : null;
+}
+
+export interface TimelineToday { goal: LifeGoal; left: number; due: Checkpoint[]; next?: Checkpoint }
+
+/** 가장 가까운 준비 일정. due는 오늘 할 일(체크해도 오늘은 남는다)과,
+ *  못 한 지난 일 중 아직 의미 있는 것(다음 단계 전이거나 늦게라도 할 일). 당일에는 당일 할 일만 */
+export function timelineToday(s: Store, today = new Date()): TimelineToday | null {
+  const key = dayKey(today);
+  const goal = (s.goals ?? []).filter((g) => !g.done && g.date && g.date >= key && isTimeline(g)).sort((a, b) => a.date!.localeCompare(b.date!))[0];
+  if (!goal) return null;
+  const cps = goal.checkpoints!, left = daysUntil(goal.date!, today);
+  const latest = cps.filter((c) => c.date <= key).at(-1)?.id;
+  return {
+    goal, left,
+    due: cps.filter((c) => c.date === key || (left > 0 && c.date < key && !c.done && (c.id === latest || stepOf(c.id)?.catchUp))),
+    next: cps.find((c) => c.date > key && !c.done),
+  };
 }
 
 /** 날짜마다 하나씩 돌아가며 고른다 */

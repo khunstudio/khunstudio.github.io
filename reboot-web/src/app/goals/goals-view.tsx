@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check } from "@/components/chrome";
+import { dLabel, fmtDay, TimelineList } from "@/components/timeline";
 import { dPlus } from "@/lib/engine";
 import {
-  ANCHOR_LABEL, bucketFor, personalizePhase, anchorKindFor, daysUntil, googleCalendarUrl, GROOMING_TEMPLATE_ORDER, GROOMING_TEMPLATES, newGoal, newTimelineGoal, phaseFor, toICS, ymd,
+  ANCHOR_LABEL, bucketFor, personalizePhase, anchorKindFor, daysUntil, googleCalendarUrl, GROOMING_TEMPLATE_ORDER, GROOMING_TEMPLATES, isTimeline, newGoal, newTimelineGoal, phaseFor, planTimeline, stepOf, templateFor, toICS, ymd,
   type GroomingTemplateId,
 } from "@/lib/goals";
 import { MODES } from "@/lib/labels";
@@ -13,7 +14,7 @@ import { actions, useStore } from "@/lib/store";
 import type { Anchor } from "@/lib/types";
 
 const fmtDate = (s: string) => { const [y, m, d] = s.split("-"); return `${y}.${m}.${d}`; };
-const dLabel = (n: number) => (n > 0 ? `D-${n}` : n === 0 ? "D-DAY" : `D+${-n}`);
+const ANCHOR_TEMPLATE: Record<Anchor["kind"], GroomingTemplateId> = { enlist: "enlist", discharge: "discharge", target: "day" };
 
 function downloadICS(name: string, events: { title: string; date: string }[]) {
   const blob = new Blob([toICS(events)], { type: "text/calendar;charset=utf-8" });
@@ -28,9 +29,14 @@ export function GoalsView() {
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("");
   const [anchorDate, setAnchorDate] = useState("");
-  const [tlKind, setTlKind] = useState<GroomingTemplateId>("leave");
+  const [tlPicked, setTlPicked] = useState<GroomingTemplateId | null>(null);
+  const [tlName, setTlName] = useState("");
   const [tlDate, setTlDate] = useState("");
-  const [tlAdded, setTlAdded] = useState<string | null>(null);
+  const [tlMsg, setTlMsg] = useState<string | null>(null);
+
+  // 내용은 저장소를 읽은 뒤에 그려지므로 #timeline 위치는 직접 찾아간다
+  const ready = !!s;
+  useEffect(() => { if (ready && location.hash === "#timeline") document.getElementById("timeline")?.scrollIntoView(); }, [ready]);
 
   if (!s) return <div className="wrap-narrow py-14 small">불러오는 중…</div>;
 
@@ -45,6 +51,10 @@ export function GoalsView() {
   const done = goals.filter((g) => g.done);
   const suggestions = bucketFor(mode, me).filter((t) => !goals.some((g) => g.title === t));
   const today = ymd(new Date());
+  const timelines = open.filter(isTimeline).sort((a, b) => a.date!.localeCompare(b.date!));
+  const others = open.filter((g) => !isTimeline(g));
+  const tlKind = tlPicked ?? templateFor(s.profile?.mode);
+  const plan = tlDate ? planTimeline(tlKind, tlDate) : [];
 
   const allEvents = [
     ...(anchor ? [{ title: `RE:BOOT · ${ANCHOR_LABEL[kind]}`, date: anchor.date }] : []),
@@ -90,6 +100,68 @@ export function GoalsView() {
         )}
       </section>
 
+      {/* 그날까지 준비 순서 */}
+      <section id="timeline" className="mt-12 scroll-mt-20" aria-label="그날까지 준비">
+        <h2 className="sec-head h3">그날까지, 하루에 하나씩</h2>
+        <p className="small mt-1">날짜를 넣으면 준비할 일을 나눠서, 그날이 되면 오늘 화면에 띄워 드려요.</p>
+
+        {timelines.map((g) => {
+          const gl = daysUntil(g.date!);
+          const rows = g.checkpoints!.flatMap((c) => { const step = stepOf(c.id); return step ? [{ id: c.id, step, date: c.date, done: c.done, now: c.date === today }] : []; });
+          return (
+            <article key={g.id} className="card mt-5 p-5">
+              <div className="flex items-end justify-between gap-4">
+                <div className="min-w-0">
+                  <h3 className="text-[19px] font-bold leading-snug">{g.title}</h3>
+                  <p className="small mt-0.5">준비 {rows.filter((r) => r.done).length}/{rows.length}</p>
+                </div>
+                <p className="display flex-none text-[38px] leading-none">{dLabel(gl)}</p>
+              </div>
+              {gl < 0 && <p className="mt-3 text-[15px]">그날이 지났어요. 마무리하면 &lsquo;해낸 것&rsquo;에 남아요.</p>}
+              <TimelineList rows={rows} onToggle={(id) => actions.toggleCheckpoint(g.id, id)} />
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
+                {gl <= 0
+                  ? <button type="button" className="btn btn-dark !min-h-11" onClick={() => actions.toggleGoal(g.id)}>마무리하기</button>
+                  : <button type="button" className="btn btn-line !min-h-11" onClick={() => downloadICS("reboot-timeline", [{ title: g.title, date: g.date! }, ...rows.filter((r) => !r.done && r.date >= today).map((r) => ({ title: `${r.step.title} (${g.title} 준비)`, date: r.date }))])}>내 캘린더에 넣기</button>}
+                <button type="button" className="btn btn-ghost !min-h-11 !text-mute" onClick={() => actions.removeGoal(g.id)}>삭제</button>
+              </div>
+            </article>
+          );
+        })}
+
+        <form
+          className="mt-5 rounded-[16px] border border-line p-5"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!plan.length) return;
+            const g = newTimelineGoal(tlKind, tlDate, tlName);
+            if (open.some((x) => x.title === g.title)) { setTlMsg(`${g.title}, 이미 넣은 날이에요.`); return; }
+            actions.addGoal(g);
+            setTlMsg(`${g.title} 준비를 시작했어요. 오늘 화면에서도 볼 수 있어요.`);
+            setTlDate(""); setTlName("");
+          }}
+        >
+          <p className="font-bold">{timelines.length ? "다른 날 추가하기" : "어떤 날이에요?"}</p>
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="어떤 날">
+            {GROOMING_TEMPLATE_ORDER.map((id) => (
+              <button key={id} type="button" className="chip !h-11" aria-pressed={tlKind === id} onClick={() => { setTlPicked(id); setTlMsg(null); }}>{GROOMING_TEMPLATES[id].shortLabel}</button>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {tlKind === "day" && <input className="field max-w-[220px]" aria-label="이름 (선택)" placeholder="이름 (예: 면접)" maxLength={20} value={tlName} onChange={(e) => setTlName(e.target.value)} />}
+            <input type="date" aria-label="날짜" className="field max-w-[180px]" value={tlDate} min={today} onChange={(e) => { setTlDate(e.target.value); setTlMsg(null); }} />
+            {anchor && anchor.date >= today && anchor.date !== tlDate && ANCHOR_TEMPLATE[kind] === tlKind && (
+              <button type="button" className="chip !h-11" onClick={() => setTlDate(anchor.date)}>{ANCHOR_LABEL[kind]} {fmtDay(anchor.date)}</button>
+            )}
+          </div>
+          {(plan.length > 0 || !timelines.length) && <TimelineList rows={plan.length ? plan.map((x) => ({ id: String(x.step.daysBefore), step: x.step, date: x.date })) : GROOMING_TEMPLATES[tlKind].steps.map((step) => ({ id: String(step.daysBefore), step }))} />}
+          {plan.length > 0 && plan.length < GROOMING_TEMPLATES[tlKind].steps.length && <p className="small mt-3">남은 날에 맞춰 지금 할 수 있는 것만 골랐어요.</p>}
+          <button type="submit" className="btn btn-primary mt-5 w-full sm:w-auto" disabled={!plan.length}>이 순서로 준비하기</button>
+        </form>
+        <p className="mt-3 text-[15px] font-semibold" role="status">{tlMsg}</p>
+        <p className="small mt-1">RE:BOOT 편집 제안이에요. 시술이나 특정 관리를 권하지 않아요.</p>
+      </section>
+
       {/* 지금 단계 */}
       {phase && (
         <section className="mt-10">
@@ -112,45 +184,6 @@ export function GoalsView() {
         </section>
       )}
 
-      {/* 휴가 · 전역 그루밍 타임라인 */} 
-      <section className="mt-12 rounded-[16px] border border-line p-5" aria-label="휴가·전역 그루밍 타임라인">
-        <p className="eyebrow !text-[11px]">TIMELINE TEMPLATE</p>
-        <h2 className="h3 mt-1">휴가 · 전역 그루밍 타임라인</h2>
-        <p className="small mt-1">{GROOMING_TEMPLATES[tlKind].desc}</p>
-        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="타임라인 종류">
-          {GROOMING_TEMPLATE_ORDER.map((id) => (
-            <button key={id} type="button" className="chip" aria-pressed={tlKind === id} onClick={() => setTlKind(id)}>
-              {GROOMING_TEMPLATES[id].shortLabel}
-            </button>
-          ))}
-        </div>
-        <ul className="mt-3 grid gap-1 text-[13.5px] leading-relaxed text-[#3d3d3a]">
-          {GROOMING_TEMPLATES[tlKind].steps.map((st) => (
-            <li key={st.daysBefore}>· {st.label}</li>
-          ))}
-        </ul>
-        <form
-          className="mt-4 flex flex-wrap items-center gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (!tlDate) return;
-            const g = newTimelineGoal(tlKind, tlDate);
-            actions.addGoal(g);
-            setTlAdded(`${g.title} (${fmtDate(tlDate)})`);
-            setTlDate("");
-          }}
-        >
-          <label className="sr-only" htmlFor="tl-date">기준 날짜</label>
-          <input id="tl-date" type="date" className="field max-w-[180px]" value={tlDate} min={today} onChange={(e) => setTlDate(e.target.value)} />
-          {anchor && anchor.date >= today && (
-            <button type="button" className="chip" onClick={() => setTlDate(anchor.date)}>{ANCHOR_LABEL[kind]} 쓰기</button>
-          )}
-          <button type="submit" className="btn btn-dark !min-h-11" disabled={!tlDate}>내 목표에 추가</button>
-        </form>
-        {tlAdded && <p className="small mt-2" role="status">&lsquo;{tlAdded}&rsquo; 일정을 넣었어요. 아래 내 목표에서 캘린더로 보낼 수 있어요.</p>}
-        <p className="small mt-2">시술이나 특정 관리를 권유하지 않아요. 이미 계획한 일정이 있다면 회복·정착 기간을 감안해 역산하는 참고용이에요.</p>
-      </section>
-
       {/* 내 목표 */}
       <section className="mt-12">
         <h2 className="sec-head h3">내 버킷리스트 · 목표 <span className="small font-normal">{done.length}/{goals.length}</span></h2>
@@ -163,9 +196,9 @@ export function GoalsView() {
         </form>
         <p className="small mt-2">날짜를 넣으면 D-300 · 200 · 100 · 30 · 7 점검 일정을 자동으로 만들어요. (지난 시점은 빼요)</p>
 
-        {open.length > 0 && (
+        {others.length > 0 && (
           <ul className="mt-6 grid gap-3">
-            {open.map((g) => {
+            {others.map((g) => {
               const gl = g.date ? daysUntil(g.date) : null;
               return (
                 <li key={g.id} className="card p-4">

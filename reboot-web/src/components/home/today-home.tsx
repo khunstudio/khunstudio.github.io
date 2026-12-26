@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Check } from "@/components/chrome";
 import { Photo } from "@/components/photo";
+import { fmtDay } from "@/components/timeline";
 import { track } from "@/lib/analytics";
 import { CONDITION_ORDER, CONDITIONS, evaluateConditions } from "@/lib/conditions";
 import { crewOpen } from "@/lib/crew-config";
 import { dayKey, dPlus, recommendedGuides, streak, visibleItems } from "@/lib/engine";
-import { toDate } from "@/lib/goals";
+import { daysUntil, stepOf, toDate } from "@/lib/goals";
 import { actions } from "@/lib/store";
-import { fmtTotal, nextDate, pickDaily, slotFill, slotFor } from "@/lib/today";
+import { fmtTotal, nextDate, pickDaily, slotFill, slotFor, timelineToday } from "@/lib/today";
 import type { Slot, Store } from "@/lib/types";
 import { ColonStage } from "./colon-stage";
 
@@ -58,7 +59,11 @@ export function TodayHome({ s, guides }: { s: Store; guides: GuideLite[] }) {
 
   const slugs = recommendedGuides(profile);
   const guide = guides.find((g) => g.slug === pickDaily(slugs));
-  const next = nextDate(s);
+  const tl = timelineToday(s);
+  const next = nextDate(tl ? { ...s, goals: s.goals!.filter((g) => g.id !== tl.goal.id) } : s);
+  // 일주일 안쪽이고, 실제로 쉬게 할 항목이 있을 때만 권한다
+  const canSoften = !!tl && tl.left <= 7 && !tags.includes("important_soon")
+    && evaluateConditions([...tags, "important_soon"], visible).pausedItemIds.length > paused.size;
 
   return (
     <div className="td">
@@ -78,6 +83,37 @@ export function TodayHome({ s, guides }: { s: Store; guides: GuideLite[] }) {
 
       <div className="wrap td-body">
         <div className="td-col">
+          {tl && (
+            <section className="td-tl band-ink" aria-label="다가오는 날 준비">
+              <Link href="/goals/#timeline" className="flex items-center justify-between gap-4">
+                <span className="min-w-0">
+                  <span className="block text-[17px] font-bold leading-snug">{tl.goal.title}</span>
+                  <span className="td-blocks" aria-hidden="true">{tl.goal.checkpoints!.map((c) => <i key={c.id} className={c.done ? "on" : ""} />)}</span>
+                  <span className="sr-only">준비 {tl.goal.checkpoints!.filter((c) => c.done).length}/{tl.goal.checkpoints!.length}</span>
+                </span>
+                <span className="display flex-none whitespace-nowrap text-[34px]">{tl.left === 0 ? "오늘" : `D-${tl.left}`}</span>
+              </Link>
+              {tl.due.map((c) => {
+                const step = stepOf(c.id), ago = -daysUntil(c.date);
+                return step && (
+                  <div key={c.id} className="td-due">
+                    <button type="button" className={`td-item ${c.done ? "on" : ""}`} aria-pressed={c.done}
+                      onClick={() => actions.toggleCheckpoint(tl.goal.id, c.id)}>
+                      <span className="td-check"><Check /></span>
+                      <span className="min-w-0">
+                        <span className="td-title">{step.title}</span>
+                        <span className="block text-[14px] leading-snug text-ink-mute">{step.why}</span>
+                      </span>
+                      {ago > 0 && <span className="whitespace-nowrap text-[13px] text-ink-mute">{ago}일 전 할 일</span>}
+                    </button>
+                    {step.guide && !c.done && <Link href={`/care/${step.guide.slug}/`} className="link td-due-link !text-white">{step.guide.label}</Link>}
+                  </div>
+                );
+              })}
+              {tl.next && !tl.due.some((c) => !c.done) && <p className="mt-3 text-[14.5px] leading-snug text-ink-mute">다음은 {fmtDay(tl.next.date)} · <span className="text-white">{stepOf(tl.next.id)?.title}</span></p>}
+              {canSoften && <button type="button" className="btn btn-line mt-4 w-full !min-h-11 !text-[14.5px]" onClick={() => actions.toggleCondition("important_soon")}>오늘 루틴에서 자극 성분 쉬기</button>}
+            </section>
+          )}
           <section aria-label="지금 할 루틴">
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="text-[22px] font-bold leading-snug tracking-tight" aria-live="polite">
@@ -148,6 +184,15 @@ export function TodayHome({ s, guides }: { s: Store; guides: GuideLite[] }) {
                 <span className="small">{toDate(next.date).toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" })}</span>
               </span>
               <span className="display flex-none whitespace-nowrap text-[34px]">{next.left === 0 ? "오늘" : `D-${next.left}`}</span>
+            </Link>
+          )}
+          {!tl && (
+            <Link href="/goals/#timeline" className="flex items-center justify-between gap-4 rounded-[16px] border border-line px-5 py-4">
+              <span className="min-w-0">
+                <span className="block font-bold leading-snug">다가오는 날이 있어요?</span>
+                <span className="small">날짜를 넣으면 준비할 일을 그날그날 알려줘요</span>
+              </span>
+              <span aria-hidden="true" className="text-[20px] font-bold">→</span>
             </Link>
           )}
           {crewOpen && <CrewLatest />}
