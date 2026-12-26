@@ -1177,10 +1177,10 @@ body { padding-bottom: 44px; }
 .kw-work__link { display: inline-block; margin-top: 20px; padding: 10px 14px; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .12em; color: var(--bg); background: var(--acc); text-decoration: none; }
 @media (max-width: 767px) { .kw-svc { grid-template-columns: 1fr 1fr; } .kw-web { grid-template-columns: 1fr 1fr; } .kw-work { grid-template-columns: 1fr; } }
 @media (max-width: 767px) { .kw-svc, .kw-web { grid-template-columns: 1fr; } }
-/* 로고 모음: 휴대폰에서는 가운데만 정사각형으로 보여 로고가 작아지지 않게 */
-.kw-logos { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; margin: 48px 0 0; padding: 0; background: #E3E8E5; }
+/* 로고 모음: 16개. 컴퓨터 4칸, 휴대폰 2칸 (빈칸이 생기지 않게) */
+.kw-logos { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 48px 0 0; padding: 0; background: #E3E8E5; }
 .kw-logos img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
-@media (max-width: 767px) { .kw-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kw-logos img { aspect-ratio: 1; } }
+@media (max-width: 767px) { .kw-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* 모각 로고 적용 사진: 세로 두 장 + 가로 두 장 */
 .mg-use { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 12px; margin: 16px 0 0; padding: 0; }
