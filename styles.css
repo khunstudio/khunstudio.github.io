@@ -1201,12 +1201,15 @@ body { padding-bottom: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .kw-phone__screen img { animation: none; } }
 
-/* 로고 모음: 로고 16개는 컴퓨터 4칸, 휴대폰 2칸. 마지막 KHUN 심볼은 한 줄 전체 (빈칸이 생기지 않게) */
+/* 로고 모음: 로고 16개는 컴퓨터 4칸. 마지막 둘(코어스코어, KHUN 심볼)은 한 줄을 반씩 (빈칸이 생기지 않게). 휴대폰은 18개 모두 2칸 */
 .kw-logos { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 48px 0 0; padding: 0; background: #E3E8E5; }
 .kw-logos img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
-.kw-logos li:last-child { grid-column: 1 / -1; background: #0A140E; }
-.kw-logos li:last-child img { aspect-ratio: 32 / 5; object-fit: contain; }
-@media (max-width: 767px) { .kw-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kw-logos li:last-child img { aspect-ratio: 16 / 5; } }
+@media (min-width: 768px) {
+  .kw-logos li:nth-last-child(-n+2) { grid-column: span 2; background: #0A140E; }
+  .kw-logos li:nth-last-child(2) { background: #064C38; }
+  .kw-logos li:nth-last-child(-n+2) img { aspect-ratio: 16 / 5; object-fit: contain; }
+}
+@media (max-width: 767px) { .kw-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* 모각 로고 적용 사진: 세로 두 장 + 가로 두 장 */
 .mg-use { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 12px; margin: 16px 0 0; padding: 0; }
