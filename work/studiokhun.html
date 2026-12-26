@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
-  <link rel="stylesheet" href="../styles.css?v=205">
+  <link rel="stylesheet" href="../styles.css?v=206">
 </head>
 <body class="chart">
   <header class="hud">
@@ -215,6 +215,28 @@
         <li><span>03</span><b>Detail Page</b>상세페이지 기획 · 디자인</li>
         <li><span>04</span><b>Web &amp; Contents</b>웹 · SNS · 촬영 디렉션</li>
       </ul>
+      <!-- 제작 중: 영목항 특산물 상세페이지 5종 (로고와 패키지는 의뢰처의 기존 디자인) -->
+      <div class="kw-dp" id="yeongmok">
+        <div class="cp-cols">
+          <div>
+            <p class="kw-work__no">DETAIL PAGE · 2026 · 제작 중</p>
+            <h3 class="cp-h">영목항 특산물<br><b>상세페이지 5종</b></h3>
+          </div>
+          <div class="cp-body">
+            <p>충남 태안 영목항의 마을기업이 만드는 생강청, 고구마말랭이, 식혜, 바지락 쌈장과 비빔장의 상세페이지를 만들고 있습니다. 로고와 패키지는 이미 있던 디자인이고, 저는 <b>상세페이지 디자인</b>을 맡았습니다.</p>
+            <p>제품은 달라도 한 마을에서 온 것으로 보이도록 <b>다섯 장의 화면 순서와 글자 규칙을 같게</b> 맞췄습니다. 색은 제품 라벨에서 가져와 제품마다 다르게 쓰고, 라벨에 그려진 전망대와 다리도 본문 그림으로 이어 썼습니다.</p>
+          </div>
+        </div>
+        <ul class="kw-phones" tabindex="0" aria-label="영목항 상세페이지 5종 휴대폰 화면">
+          <li style="--c:#AA7C35"><div class="kw-phone"><div class="kw-phone__screen"><img decoding="async" loading="lazy" src="../assets/studiokhun/yeongmok/ginger.webp" width="480" height="6448" alt="생강청 상세페이지"></div></div><p><b>생강청</b>태안영목 해풍이 키운</p></li>
+          <li style="--c:#662B3C"><div class="kw-phone"><div class="kw-phone__screen"><img decoding="async" loading="lazy" src="../assets/studiokhun/yeongmok/dried.webp" width="480" height="7265" alt="군달구마 말랭이 상세페이지"></div></div><p><b>군달구마 말랭이</b>구워서 달콤한 고구마</p></li>
+          <li style="--c:#D98A12"><div class="kw-phone"><div class="kw-phone__screen"><img decoding="async" loading="lazy" src="../assets/studiokhun/yeongmok/sikhye.webp" width="480" height="6745" alt="군고구마 식혜 상세페이지"></div></div><p><b>군고구마 식혜</b>군고구마를 갈아 넣은 식혜</p></li>
+          <li style="--c:#197FC4"><div class="kw-phone"><div class="kw-phone__screen"><img decoding="async" loading="lazy" src="../assets/studiokhun/yeongmok/ssamjang.webp" width="480" height="5595" alt="바지락 쌈장 상세페이지"></div></div><p><b>바지락 쌈장</b>한 숟가락에 담은 바다 풍미</p></li>
+          <li style="--c:#4D7A66"><div class="kw-phone"><div class="kw-phone__screen"><img decoding="async" loading="lazy" src="../assets/studiokhun/yeongmok/bibimjang.webp" width="480" height="5830" alt="바지락 비빔장 상세페이지"></div></div><p><b>바지락 비빔장</b>한 숟가락에 담은 바다 풍미</p></li>
+        </ul>
+        <div class="kw-wall" aria-hidden="true"><div class="kw-wall__in"><img decoding="async" loading="lazy" src="../assets/studiokhun/yeongmok/ginger.webp" width="480" height="6448" alt=""><img decoding="async" loading="lazy" src="../assets/studiokhun/yeongmok/dried.webp" width="480" height="7265" alt=""><img decoding="async" loading="lazy" src="../assets/studiokhun/yeongmok/sikhye.webp" width="480" height="6745" alt=""><img decoding="async" loading="lazy" src="../assets/studiokhun/yeongmok/ssamjang.webp" width="480" height="5595" alt=""><img decoding="async" loading="lazy" src="../assets/studiokhun/yeongmok/bibimjang.webp" width="480" height="5830" alt=""></div></div>
+        <p class="kw-dp__note">제작 중인 시안이라 최종 화면과 다를 수 있습니다. 영목항 전경 사진: 한국관광공사, 공공누리 제1유형</p>
+      </div>
     </section>
 
     <!-- 07 LOGOS: 로고 모음 -->
@@ -259,6 +281,14 @@
   <script src="../vital.js?v=11" defer></script>
   <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <script type="module" src="../symbol.js?v=10"></script>
+  <script>
+    // 상세페이지 목업: 화면에 들어왔을 때만 휴대폰 속 페이지가 천천히 내려갑니다
+    (function () {
+      var el = document.querySelector('.kw-phones');
+      if (!el || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function (es) { es.forEach(function (e) { el.classList.toggle('is-on', e.isIntersecting); }); }, { threshold: 0.25 }).observe(el);
+    })();
+  </script>
   <script type="module">
     // 메인 페이지와 같은 크롬(리퀴드 메탈) 심볼
     import { mountLogo, loadImage } from '../main.js?v=15';

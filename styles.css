@@ -1177,6 +1177,30 @@ body { padding-bottom: 44px; }
 .kw-work__link { display: inline-block; margin-top: 20px; padding: 10px 14px; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .12em; color: var(--bg); background: var(--acc); text-decoration: none; }
 @media (max-width: 767px) { .kw-svc { grid-template-columns: 1fr 1fr; } .kw-web { grid-template-columns: 1fr 1fr; } .kw-work { grid-template-columns: 1fr; } }
 @media (max-width: 767px) { .kw-svc, .kw-web { grid-template-columns: 1fr; } }
+/* 상세페이지 목업: 제품 색 칸 위의 휴대폰 5대 + 펼친 페이지 */
+.kw-dp { margin-top: clamp(72px, 8vw, 120px); padding-top: clamp(40px, 4vw, 64px); border-top: 1px solid var(--line); }
+.kw-phones { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 48px 0 0; padding: 0; }
+.kw-phones li { display: flex; flex-direction: column; align-items: center; padding: clamp(32px, 3.4vw, 56px) 0 clamp(24px, 2vw, 32px); background: var(--c); color: #fff; }
+.kw-phones p { margin: clamp(24px, 2.4vw, 36px) 0 0; padding: 0 12px; text-align: center; font-size: var(--fs-caption); line-height: 1.5; color: rgba(255, 255, 255, .86); word-break: keep-all; }
+.kw-phones b { display: block; font-weight: 600; font-size: var(--fs-lead); color: #fff; }
+.kw-phone { width: 74%; padding: 6px; border-radius: 30px; background: #101412; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 28px 48px -16px rgba(0, 0, 0, .55); }
+.kw-phone__screen { position: relative; overflow: hidden; aspect-ratio: 9 / 19; border-radius: 24px; background: #fff; container-type: size; }
+.kw-phone__screen img { display: block; width: 100%; height: auto; animation: kw-page 60s ease-in-out infinite alternate paused; }
+.kw-phones.is-on img { animation-play-state: running; }
+.kw-phones li:nth-child(even) img { animation-delay: 1.2s; }
+@keyframes kw-page { 0%, 4% { transform: none; } 96%, 100% { transform: translateY(calc(-100% + 100cqh)); } }
+.kw-wall { position: relative; overflow: hidden; height: clamp(320px, 42vw, 640px); background: #E9E2D3; }
+.kw-wall__in { position: absolute; left: 50%; top: 50%; display: flex; align-items: flex-start; gap: 1.4vw; transform: translate(-45%, -30%) rotate(-12deg); }
+.kw-wall img { flex: none; display: block; width: 17.5vw; height: auto; box-shadow: 0 12px 32px rgba(60, 40, 10, .18); }
+.kw-wall img:nth-child(1) { margin-top: -20vw; } .kw-wall img:nth-child(2) { margin-top: -76vw; } .kw-wall img:nth-child(3) { margin-top: -46vw; } .kw-wall img:nth-child(4) { margin-top: -19vw; } .kw-wall img:nth-child(5) { margin-top: -56vw; }
+.kw-dp__note { margin: 14px 0 0; color: var(--muted); font-size: var(--fs-caption); }
+@media (max-width: 767px) {
+  .kw-phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .kw-phones li { flex: 0 0 72%; scroll-snap-align: start; }
+  .kw-wall img { width: 38vw; }
+}
+@media (prefers-reduced-motion: reduce) { .kw-phone__screen img { animation: none; } }
+
 /* 로고 모음: 16개. 컴퓨터 4칸, 휴대폰 2칸 (빈칸이 생기지 않게) */
 .kw-logos { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 48px 0 0; padding: 0; background: #E3E8E5; }
 .kw-logos img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
