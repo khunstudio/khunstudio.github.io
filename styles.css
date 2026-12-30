@@ -1235,14 +1235,15 @@ body { padding-bottom: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .kw-phone__screen img, .tl-web__screen img { animation: none; } }
 
-/* 로고 모음 15개: 컴퓨터 5칸 3줄, 태블릿 3칸 5줄. 휴대폰은 2칸이라 첫 칸(HomV)만 두 칸을 써서 빈칸이 생기지 않게 */
+/* 로고 모음 15개: 컴퓨터 5칸 3줄, 태블릿 3칸 5줄. 휴대폰은 2칸이라 짝을 맞추려고 마지막 KHUN 심볼까지 16개 */
 .kw-logos { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; margin: 48px 0 0; padding: 0; background: #E3E8E5; }
 .kw-logos img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+@media (min-width: 768px) { .kw-logos li:last-child { display: none; } }
 @media (max-width: 1199px) { .kw-logos { grid-template-columns: var(--grid-3); } }
 @media (max-width: 767px) {
-  .kw-logos { grid-template-columns: var(--grid-2); }
-  .kw-logos li:first-child { grid-column: span 2; background: #1230FF; }
-  .kw-logos li:first-child img { aspect-ratio: 16 / 5; object-fit: contain; }
+  .kw-logos { grid-template-columns: var(--grid-2); grid-auto-flow: dense; }
+  /* 흰 칸이 오른쪽에만 몰리지 않게 iDJO, 결온, 커넥트커피는 오른쪽 칸으로 */
+  .kw-logos li:is(:nth-child(5), :nth-child(9), :nth-child(13)) { grid-column: 2; }
 }
 
 /* 모각 로고 적용 사진: 세로 두 장 + 가로 두 장 */
