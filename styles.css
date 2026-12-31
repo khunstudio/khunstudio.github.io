@@ -1165,6 +1165,11 @@ body { padding-bottom: 44px; }
 @media (min-width: 1200px) { .mg-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .mg-flow { grid-template-columns: var(--grid-2); } }
 @media (max-width: 767px) { .mg-board__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rl-board { background: #ece4ff; }
+.rl-board .mg-board__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cp-out .rl-board img { display: block; width: 100%; height: auto; border: 0; box-shadow: 0 10px 30px rgba(40, 20, 110, .14); }
+.rl-board figcaption, .rl-board figcaption a { color: #4b2f8f; }
+@media (max-width: 767px) { .rl-board .mg-board__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* KHUN studio: 서비스 · 클라이언트 작업 · 사이트 설명 */
 .kw-svc, .kw-web { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 48px 0 0; padding: 0; }
