@@ -1203,7 +1203,6 @@ body { padding-bottom: 44px; }
 .kw-phone__screen { position: relative; overflow: hidden; aspect-ratio: 9 / 19; border-radius: 24px; background: #fff; container-type: size; }
 .kw-phone__screen img { display: block; width: 100%; height: auto; animation: kw-page 60s ease-in-out infinite alternate paused; }
 .kw-phones.is-on img { animation-play-state: running; }
-.kw-phones li:nth-child(even) img { animation-delay: 1.2s; }
 @keyframes kw-page { 0%, 4% { transform: none; } 96%, 100% { transform: translateY(calc(-100% + 100cqh)); } }
 .kw-wall { position: relative; overflow: hidden; height: clamp(320px, 42vw, 640px); background: #E9E2D3; }
 .kw-wall__in { position: absolute; left: 50%; top: 50%; display: flex; align-items: flex-start; gap: 1.4vw; transform: translate(-45%, -30%) rotate(-12deg); }
