@@ -1269,7 +1269,7 @@ body { padding-bottom: 44px; }
 .mgl__door--r { left: 50%; transform-origin: 100% 50%; transform: translateZ(1px); transition-delay: .12s; }
 .mgl.is-open .mgl__door--l { transform: translateZ(1px) rotateY(-180deg); }
 .mgl.is-open .mgl__door--r { transform: translateZ(1px) rotateY(180deg); }
-.mgl__face { position: absolute; inset: 0; background: #eee3cb center / 100% 100% no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mgl__face { position: absolute; inset: 0; background: #ebe8dc center / 100% 100% no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .mgl__face--back { transform: rotateY(180deg); }
 .mgl__c .mgl__face { box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .45); }
 .mgl__door .mgl__face::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
